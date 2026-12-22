@@ -28,3 +28,6 @@ Type Roman Hindi in the phonetic editor; Space commits, Enter selects, arrows na
 
 ## Phase 4
 Keyboard Reference and Typing Practice are now available. Import a legally obtained Kruti Dev 010 font for glyph display. Reverse lookup depends on the unverified Phase 2 adapter. See PHASE-4-REPORT.md for limitations and test status.
+
+## Phase 5 (provisional)
+Use My Documents to create, edit, save, import and export local documents. Workspace can save a Unicode snapshot. Browser storage can be cleared; back up regularly. Install dependencies and run lint, typecheck, test and build before use. See PHASE-5-REPORT.md for incomplete features and verification blockers. Kruti Dev exports require the recipient to install the font; no font is bundled.

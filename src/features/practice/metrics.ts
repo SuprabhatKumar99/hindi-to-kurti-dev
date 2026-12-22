@@ -1,0 +1,1 @@
+export function metrics(target:string,typed:string,seconds:number){let correct=0;const missed:Record<string,number>={};Array.from(typed).forEach((c,i)=>{if(c===target[i])correct++;else{const key=target[i]??'(extra)';missed[key]=(missed[key]??0)+1}});return {accuracy:typed.length?100*correct/typed.length:100,errors:typed.length-correct,wpm:seconds>0?correct/5*60/seconds:0,missed}}

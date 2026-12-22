@@ -25,3 +25,6 @@ Run npm install, npm run lint, npm run typecheck, npm test, npm run build and np
 
 ## Phase 3 (provisional)
 Type Roman Hindi in the phonetic editor; Space commits, Enter selects, arrows navigate, Escape dismisses. Use English toggle for literal typing, or [[literal text]] for protected preview spans. Settings contains personal dictionary JSON import/export. See PHASE-3-REPORT.md for evaluation and verification blockers. No external transliteration service is used.
+
+## Phase 4
+Keyboard Reference and Typing Practice are now available. Import a legally obtained Kruti Dev 010 font for glyph display. Reverse lookup depends on the unverified Phase 2 adapter. See PHASE-4-REPORT.md for limitations and test status.

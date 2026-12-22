@@ -1,0 +1,7 @@
+export interface Key {code:string; normal:string; shifted:string}
+const row=(codes:string[],normal:string,shifted:string):Key[]=>codes.map((code,i)=>({code,normal:normal[i],shifted:shifted[i]}));
+export const rows=[row(['Backquote',...Array.from('1234567890',x=>'Digit'+x),'Minus','Equal'],'`1234567890-=','~!@#$%^&*()_+'),row([...Array.from('QWERTYUIOP',x=>'Key'+x),'BracketLeft','BracketRight','Backslash'],'qwertyuiop[]\\','QWERTYUIOP{}|'),row([...Array.from('ASDFGHJKL',x=>'Key'+x),'Semicolon','Quote'],"asdfghjkl;'",'ASDFGHJKL:"'),row([...Array.from('ZXCVBNM',x=>'Key'+x),'Comma','Period','Slash'],'zxcvbnm,./','ZXCVBNM<>?')];
+export const keys=rows.flat();
+export function keyValue(key:Key,shift:boolean,caps:boolean){return (key.code.startsWith('Key')?shift!==caps:shift)?key.shifted:key.normal}
+export function instructions(text:string){return Array.from(text,char=>{const key=keys.find(k=>k.normal===char||k.shifted===char);return {char,code:key?.code??(char===' '?'Space':char==='\n'?'Enter':char==='\t'?'Tab':null),shift:!!key&&key.shifted===char}})}
+export function editSelection(text:string,start:number,end:number,key:string){if(key==='Backspace'&&start===end)start=Math.max(0,start-1);if(key==='Delete'&&start===end)end=Math.min(text.length,end+1);const insert=key==='Backspace'||key==='Delete'?'':key;return {text:text.slice(0,start)+insert+text.slice(end),cursor:start+insert.length}}

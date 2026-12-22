@@ -19,3 +19,6 @@ Three independent source buffers, session-only editing, undo/redo, copy, clear, 
 
 ## Architecture
 Feature-based workspace, shared editor and UI components, history hook, sample fixtures and typed future service contracts in src/types. Empty feature directories are reserved for later implementation. Hash routing supports static hosting. Responsive CSS stacks panels on narrow screens. No font files are distributed.
+
+## Phase 2 provisional integration
+Run npm install, npm run lint, npm run typecheck, npm test, npm run build and npm run bench. See PHASE-2-REPORT.md and MAPPING-SOURCES.md. Select Unicode or Kruti mode for live conversion. Reverse input treats unmarked text as legacy; wrap literal English in [[...]]. Import a legally obtained Kruti Dev 010 font for preview. No font is bundled. Do not apply Kruti Dev to mixed English runs in Word. Phase 2 is not yet acceptance-tested.

@@ -1,0 +1,4 @@
+import {describe,it,expect} from 'vitest';
+import {candidates,transliterate,compositionAt} from '../engine';
+import {validate} from '../dictionary/repository';
+describe('offline phonetics',()=>{it('converts common sentences',()=>{expect(transliterate('mera bharat mahan hai\naap kaise hain')).toBe('मेरा भारत महान है\nआप कैसे हैं')});it('offers ambiguity and personal overrides',()=>{expect(candidates('kal').map(c=>c.text)).toContain('काल');expect(candidates('kal',{kal:'काल'})[0].text).toBe('काल')});it('preserves protected text',()=>{expect(transliterate('bharat [[Microsoft Word]] https://example.com a@b.com')).toBe('भारत Microsoft Word https://example.com a@b.com')});it('locates only current word',()=>{expect(compositionAt('मेरा bharat है',8)).toEqual({start:5,end:11,word:'bharat'})});it('validates dictionary import',()=>{expect(()=>validate({bad:42})).toThrow();expect(validate({namaste:'नमस्ते'}).namaste).toBe('नमस्ते')})});

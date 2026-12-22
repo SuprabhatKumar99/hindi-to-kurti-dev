@@ -1,0 +1,13 @@
+import {vocabulary} from '../dictionary/words';
+export type Preferences = Record<string,string>;
+export interface Candidate {text:string; source:'personal'|'dictionary'|'phonetic'|'literal'}
+const dictionary=new Map<string,string[]>(vocabulary.map(([r,h])=>[r,[h]]));
+dictionary.set('kal',['कल','काल']); dictionary.set('main',['मैं','में']); dictionary.set('ki',['की','कि']); dictionary.set('hai',['है','हैं']);
+const consonants:Record<string,string>={kh:'ख',gh:'घ',chh:'छ',ch:'च',jh:'झ',th:'थ',dh:'ध',ph:'फ',bh:'भ',sh:'श',ng:'ङ',ny:'ञ',k:'क',g:'ग',j:'ज',t:'त',d:'द',n:'न',p:'प',b:'ब',m:'म',y:'य',r:'र',l:'ल',v:'व',w:'व',s:'स',h:'ह',f:'फ़',z:'ज़',q:'क़',x:'क्ष'};
+const vowels:Record<string,[string,string]>={aa:['आ','ा'],ai:['ऐ','ै'],au:['औ','ौ'],ee:['ई','ी'],ii:['ई','ी'],oo:['ऊ','ू'],uu:['ऊ','ू'],a:['अ',''],i:['इ','ि'],u:['उ','ु'],e:['ए','े'],o:['ओ','ो']};
+const keys=[...Object.keys(consonants),...Object.keys(vowels)].sort((a,b)=>b.length-a.length);
+export function fallback(word:string):string {let out='',pending=false;for(let i=0;i<word.length;){const key=keys.find(k=>word.startsWith(k,i));if(!key)return word;i+=key.length;const v=vowels[key];if(v){out+=v[pending?1:0];pending=false;}else{out+=(pending?'्':'')+consonants[key];pending=true;}}return out.normalize('NFC');}
+export function candidates(word:string,preferences:Preferences={}):Candidate[]{const key=word.toLowerCase();if(!/^[a-z]+$/u.test(key))return [{text:word,source:'literal'}];const list:Candidate[]=[];const add=(text:string,source:Candidate['source'])=>{if(text&&!list.some(c=>c.text===text))list.push({text,source});};if(Object.hasOwn(preferences,key))add(preferences[key],'personal');for(const h of dictionary.get(key)??[])add(h,'dictionary');add(fallback(key),'phonetic');add(word,'literal');return list;}
+// Non-whitespace tokens preserve URLs, emails, punctuation and explicit literal spans.
+export function transliterate(input:string,preferences:Preferences={}):string{return input.replace(/\[\[[\s\S]*?\]\]|\S+/gu,token=>{if(token.startsWith('[[')&&token.endsWith(']]'))return token.slice(2,-2);if(/[@/:\\]|www\.|\.[a-z]{2,}$/iu.test(token))return token;return token.replace(/[a-z]+/giu,w=>candidates(w,preferences)[0].text);});}
+export function compositionAt(text:string,cursor:number){if(text.lastIndexOf("[[",cursor)>text.lastIndexOf("]]",cursor))return null;const start=text.slice(0,cursor).search(/[a-z]+$/iu);if(start<0)return null;const end=cursor+(text.slice(cursor).match(/^[a-z]*/iu)?.[0].length??0);const token=text.slice(0,start).match(/\S*$/u)?.[0]??'';const tail=text.slice(end).match(/^\S*/u)?.[0]??'';if(/[@/:.\[\]]/u.test(token+tail))return null;return {start,end,word:text.slice(start,end)};}

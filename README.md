@@ -22,3 +22,6 @@ Feature-based workspace, shared editor and UI components, history hook, sample f
 
 ## Phase 2 provisional integration
 Run npm install, npm run lint, npm run typecheck, npm test, npm run build and npm run bench. See PHASE-2-REPORT.md and MAPPING-SOURCES.md. Select Unicode or Kruti mode for live conversion. Reverse input treats unmarked text as legacy; wrap literal English in [[...]]. Import a legally obtained Kruti Dev 010 font for preview. No font is bundled. Do not apply Kruti Dev to mixed English runs in Word. Phase 2 is not yet acceptance-tested.
+
+## Phase 3 (provisional)
+Type Roman Hindi in the phonetic editor; Space commits, Enter selects, arrows navigate, Escape dismisses. Use English toggle for literal typing, or [[literal text]] for protected preview spans. Settings contains personal dictionary JSON import/export. See PHASE-3-REPORT.md for evaluation and verification blockers. No external transliteration service is used.

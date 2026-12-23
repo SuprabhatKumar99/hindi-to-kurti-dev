@@ -1,0 +1,6 @@
+# Deployment (not deployed)
+Use Node 22. Run npm install to generate package-lock.json, review dependencies, commit the lockfile, then npm ci. Run npm run lint, npm run typecheck, npm test, npm run build, npx playwright install chromium firefox, npm run test:e2e. Do not deploy until checks pass. Use npm run preview to test production locally. Vite relative base and hash routing support project subpaths. The post-build script generates dist/sw.js with a scope-relative manifest and cache. HTTPS or localhost is required.
+## GitHub Pages
+Push to your repository, select GitHub Actions as Pages source in Settings. Set repository variable ENABLE_PAGES_DEPLOY=true only when ready for public hosting, then manually dispatch the workflow. CI runs checks first. Static code is public on public hosting; local documents are not uploaded by design. No deployment URL has been created.
+## Cloudflare Pages
+Connect your repository manually, set build command npm run build and output directory dist, Node 22. Alternatively upload verified dist manually. The included _headers file configures basic headers. Hash routing needs no SPA rewrite. Test service worker scope, refresh and offline mode at the actual HTTPS origin. Keep a backup before switching origin.

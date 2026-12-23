@@ -1,0 +1,4 @@
+6 standalone assertions passed
+{"characters":1000,"medianMs":0.6234549999999999}
+{"characters":10000,"medianMs":2.5592280000000045}
+{"characters":100000,"medianMs":27.07088300000001}

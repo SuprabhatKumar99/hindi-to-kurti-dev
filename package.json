@@ -1,16 +1,18 @@
 {
   "name": "hinditype",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node scripts/pwa.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
     "format": "prettier --write .",
-    "bench": "vitest run src/features/converter/engine/benchmark.test.ts"
+    "bench": "vitest run src/features/converter/engine/benchmark.test.ts",
+    "preview": "vite preview",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@kovapdf/krutidev-unicode": "1.0.1",
@@ -35,6 +37,7 @@
     "typescript": "5.8.3",
     "typescript-eslint": "8.33.1",
     "vite": "6.3.5",
-    "vitest": "3.2.0"
+    "vitest": "3.2.0",
+    "@playwright/test": "1.52.0"
   }
 }

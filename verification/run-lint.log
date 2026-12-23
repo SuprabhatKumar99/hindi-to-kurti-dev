@@ -1,0 +1,5 @@
+
+> hinditype@0.6.0 lint
+> eslint .
+
+sh: 1: eslint: not found

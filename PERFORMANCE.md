@@ -1,0 +1,2 @@
+# Performance
+Standalone Node 22 phonetic engine, repeated known phrase, 1 warmup and 10 timed iterations per size, median milliseconds: 1,000 = 0.623; 10,000 = 2.559; 100,000 = 27.071. See verification/core-runtime.log. This is not browser latency or independent accuracy. Duplicate reverse conversion removed by memoizing the result; no before/after measurements available. Bundle size, startup, conversion, IndexedDB, export, keyboard responsiveness and large editor rendering unmeasured. No worker introduced.

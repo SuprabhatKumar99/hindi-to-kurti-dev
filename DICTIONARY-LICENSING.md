@@ -1,0 +1,3 @@
+# Dictionary research and licensing
+
+Candidate: Debian hunspell-hi / LibreOffice dictionaries, https://packages.debian.org/en/forky/hunspell-hi . Fedora packaging identifies the Hindi resource as GPL-2.0-or-later: https://openkoji.iscas.ac.cn/koji/rpminfo?rpmID=1099352 . Exact upstream copyright, version and affix files must be inspected before redistribution. No external dictionary is bundled because download DNS failed. SymSpell is an indexing algorithm, not a lexicon. Indic NLP and frequency resources have not been license-verified and are not bundled. Current vocabulary is existing project data plus 125 distinct task-supplied or newly authored administrative examples; not independently validated or comprehensive. No corpus frequencies are claimed.

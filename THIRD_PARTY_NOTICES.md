@@ -1,0 +1,2 @@
+# Third-party notices
+See package.json for declared dependencies and MAPPING-SOURCES.md for conversion provenance. Exact installed dependency licenses and transitive notices cannot be verified without installation and a lockfile. React, Vite, Tailwind, Lucide, docx and Playwright are declared dependencies; consult their distributed license files after installation. No proprietary font bundled. Original curated dictionary and new PWA generator are project source. Do not treat this inventory as a complete license audit.

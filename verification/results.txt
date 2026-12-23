@@ -1,0 +1,7 @@
+ci: 1
+run lint: 127
+run typecheck: 2
+run test: 127
+run build: 2
+run test:e2e: 1
+standalone tsc: 0

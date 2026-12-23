@@ -31,3 +31,14 @@ Keyboard Reference and Typing Practice are now available. Import a legally obtai
 
 ## Phase 5 (provisional)
 Use My Documents to create, edit, save, import and export local documents. Workspace can save a Unicode snapshot. Browser storage can be cleared; back up regularly. Install dependencies and run lint, typecheck, test and build before use. See PHASE-5-REPORT.md for incomplete features and verification blockers. Kruti Dev exports require the recipient to install the font; no font is bundled.
+
+## Phase 6 provisional release
+See PHASE-6-REPORT.md, USER_GUIDE.md, DEPLOYMENT.md, PRIVACY.md, TEST_REPORT.md and KNOWN_LIMITATIONS.md. Generate and commit a real npm lockfile before CI. Production build and browser acceptance remain blocked. No public deployment performed.
+
+## Phase 7 preview
+See [PHASE-7-REPORT.md](PHASE-7-REPORT.md) for scope and blockers. Suggestions are default; automatic mode is limited to curated pairs in direct Unicode input. Review suggestions before official use.
+
+### GitHub Pages
+Generate and commit a lockfile (`npm install --package-lock-only`), then run `npm ci` and the verification scripts. Push to GitHub. Under Settings → Pages choose GitHub Actions; under Settings → Secrets and variables → Actions → Variables set `ENABLE_PAGES_DEPLOY` to `true`. Run the existing workflow manually. Deployment occurs only after verification succeeds. A public repository can use free Pages; locally stored documents are not uploaded. The application itself is publicly accessible on public Pages.
+
+Phase 7 follow-up: personal spelling words are included in complete JSON backups; review is available in saved documents. Highlighting and phonetic autocorrection are experimental pending browser verification. See PHASE-7-REPORT.md and DICTIONARY-LICENSING.md.

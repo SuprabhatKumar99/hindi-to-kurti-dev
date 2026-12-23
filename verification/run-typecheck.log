@@ -1,0 +1,441 @@
+
+> hinditype@0.6.0 typecheck
+> tsc --noEmit
+
+src/app/App.tsx(5,34): error TS2307: Cannot find module 'react' or its corresponding type declarations.
+src/app/App.tsx(6,59): error TS2307: Cannot find module 'react-router-dom' or its corresponding type declarations.
+src/app/App.tsx(7,92): error TS2307: Cannot find module 'lucide-react' or its corresponding type declarations.
+src/app/App.tsx(12,451): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+src/app/App.tsx(12,453): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,590): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,613): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,638): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,655): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,661): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,693): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,752): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/app/App.tsx(12,782): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,813): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,821): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,1050): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,1075): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,1098): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,1142): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,1176): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,1182): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,1332): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,1345): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,1364): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,1370): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,1413): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,1435): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,1441): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,1449): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,1455): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,1636): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,1821): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,1854): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,1931): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,1937): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,1948): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,1973): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,1980): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,2028): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/app/App.tsx(12,2070): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,2079): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,2164): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,2211): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,2259): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,2263): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,2287): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/App.tsx(12,2294): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/OfflineStatus.tsx(1,34): error TS2307: Cannot find module 'react' or its corresponding type declarations.
+src/app/OfflineStatus.tsx(2,374): error TS2339: Property 'env' does not exist on type 'ImportMeta'.
+src/app/OfflineStatus.tsx(2,1021): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/OfflineStatus.tsx(2,1021): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+src/app/OfflineStatus.tsx(2,1115): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/OfflineStatus.tsx(2,1398): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/app/OfflineStatus.tsx(2,1408): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/components/editor/Panel.tsx(1,20): error TS2307: Cannot find module 'lucide-react' or its corresponding type declarations.
+src/components/editor/Panel.tsx(3,30): error TS2307: Cannot find module 'react' or its corresponding type declarations.
+src/components/editor/Panel.tsx(4,150): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/components/editor/Panel.tsx(4,150): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+src/components/editor/Panel.tsx(4,177): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/components/editor/Panel.tsx(4,205): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/components/editor/Panel.tsx(4,210): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/components/editor/Panel.tsx(4,221): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/components/editor/Panel.tsx(4,226): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/components/editor/Panel.tsx(4,241): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/components/editor/Panel.tsx(4,249): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/components/editor/Panel.tsx(4,356): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/components/editor/Panel.tsx(4,372): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/components/ui/Tool.tsx(1,41): error TS2307: Cannot find module 'react' or its corresponding type declarations.
+src/components/ui/Tool.tsx(2,90): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/components/ui/Tool.tsx(2,90): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+src/components/ui/Tool.tsx(2,150): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/converter/engine/benchmark.test.ts(1,18): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/features/converter/engine/conversion.test.ts(1,34): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/features/converter/engine/index.ts(1,51): error TS2307: Cannot find module '@kovapdf/krutidev-unicode' or its corresponding type declarations.
+src/features/documents/Documents.tsx(1,41): error TS2307: Cannot find module 'react' or its corresponding type declarations.
+src/features/documents/Documents.tsx(18,8): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,8): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+src/features/documents/Documents.tsx(18,39): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,55): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,60): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,140): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,144): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,169): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,237): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,246): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,295): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/documents/Documents.tsx(18,377): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,409): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,449): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,468): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,479): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,488): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,549): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/documents/Documents.tsx(18,579): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,628): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/documents/Documents.tsx(18,656): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,697): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,706): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,739): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,748): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,774): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,783): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,792): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,799): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,848): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/documents/Documents.tsx(18,886): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,894): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,900): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,925): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,989): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/documents/Documents.tsx(18,1021): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,1056): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,1065): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,1100): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,1109): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,1118): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,1215): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/documents/Documents.tsx(18,1292): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,1491): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,1500): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,1506): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,1544): error TS7006: Parameter 'd' implicitly has an 'any' type.
+src/features/documents/Documents.tsx(18,1625): error TS7006: Parameter 'a' implicitly has an 'any' type.
+src/features/documents/Documents.tsx(18,1627): error TS7006: Parameter 'b' implicitly has an 'any' type.
+src/features/documents/Documents.tsx(18,1779): error TS7006: Parameter 'd' implicitly has an 'any' type.
+src/features/documents/Documents.tsx(18,1782): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,1868): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,1879): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,1885): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,1910): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,1922): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,1948): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,1973): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,2044): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/documents/Documents.tsx(18,2089): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,2135): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,2144): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,2252): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,2261): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,2371): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,2380): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,2478): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,2487): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,2494): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,2542): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/documents/Documents.tsx(18,2655): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,2663): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,2669): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,2694): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,2706): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,2749): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/documents/Documents.tsx(18,2784): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,2792): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,2804): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,2878): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/documents/Documents.tsx(18,2914): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,2971): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,2986): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,3045): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/documents/Documents.tsx(18,3084): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,3094): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,3162): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/documents/Documents.tsx(18,3260): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,3279): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,3290): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,3299): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,3366): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/documents/Documents.tsx(18,3418): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,3428): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,3437): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,3451): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,3460): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,3516): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,3534): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,3601): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/documents/Documents.tsx(18,3636): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,3646): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,3652): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,4030): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/documents/Documents.tsx(18,4091): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,4273): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,4329): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,4340): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,4346): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,4477): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,4481): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/Documents.tsx(18,4493): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/documents/export.ts(1,63): error TS2307: Cannot find module 'docx' or its corresponding type declarations.
+src/features/documents/model.test.ts(1,34): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/features/keyboard/Keyboard.tsx(1,34): error TS2307: Cannot find module 'react' or its corresponding type declarations.
+src/features/keyboard/Keyboard.tsx(6,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Keyboard.tsx(6,9): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+src/features/keyboard/Keyboard.tsx(6,74): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Keyboard.tsx(6,208): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Keyboard.tsx(6,231): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Keyboard.tsx(6,275): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Keyboard.tsx(6,454): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/keyboard/Keyboard.tsx(6,540): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Keyboard.tsx(6,571): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Keyboard.tsx(6,592): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Keyboard.tsx(6,641): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Keyboard.tsx(6,649): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Keyboard.tsx(6,660): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Keyboard.tsx(6,668): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Keyboard.tsx(6,692): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Keyboard.tsx(6,774): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Keyboard.tsx(6,783): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Keyboard.tsx(6,866): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Keyboard.tsx(6,974): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Keyboard.tsx(6,1079): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/keyboard/Keyboard.tsx(6,1137): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Keyboard.tsx(6,1148): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Keyboard.tsx(6,1154): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(1,41): error TS2307: Cannot find module 'react' or its corresponding type declarations.
+src/features/keyboard/Reference.tsx(6,382): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/features/keyboard/Reference.tsx(6,738): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,738): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+src/features/keyboard/Reference.tsx(6,771): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,793): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,798): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,891): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,895): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,914): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,972): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/keyboard/Reference.tsx(6,1015): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,1023): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,1044): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,1063): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,1070): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,1074): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,1159): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,1163): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,1208): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,1380): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,1391): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,1397): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,1422): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,1468): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/features/keyboard/Reference.tsx(6,1511): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,1520): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,1577): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,1586): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,1593): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,1641): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/keyboard/Reference.tsx(6,1694): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,1702): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,1708): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,1741): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,1808): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/keyboard/Reference.tsx(6,2069): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,2155): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,2180): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,2256): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/keyboard/Reference.tsx(6,2292): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,2300): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,2325): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,2405): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,2414): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,2494): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,2503): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,2516): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,2572): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/Reference.tsx(6,2577): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/keyboard/keys.test.ts(1,34): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/features/practice/Practice.tsx(1,34): error TS2307: Cannot find module 'react' or its corresponding type declarations.
+src/features/practice/Practice.tsx(7,1185): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/practice/Practice.tsx(7,1185): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+src/features/practice/Practice.tsx(7,1218): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/practice/Practice.tsx(7,1246): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/practice/Practice.tsx(7,1251): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/practice/Practice.tsx(7,1397): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/practice/Practice.tsx(7,1401): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/practice/Practice.tsx(7,1417): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/practice/Practice.tsx(7,1478): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/practice/Practice.tsx(7,1517): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/practice/Practice.tsx(7,1540): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/practice/Practice.tsx(7,1567): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/practice/Practice.tsx(7,1586): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/practice/Practice.tsx(7,1597): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/practice/Practice.tsx(7,1606): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/practice/Practice.tsx(7,1614): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/practice/Practice.tsx(7,1712): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/practice/Practice.tsx(7,1752): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/practice/Practice.tsx(7,1816): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/practice/Practice.tsx(7,1899): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/practice/Practice.tsx(7,1908): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/practice/Practice.tsx(7,1914): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/practice/Practice.tsx(7,2001): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/practice/Practice.tsx(7,2174): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/practice/Practice.tsx(7,2323): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/practice/Practice.tsx(7,2327): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/practice/Practice.tsx(7,2415): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/practice/Practice.tsx(7,2419): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/practice/Practice.tsx(7,2467): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/practice/Practice.tsx(7,2476): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/practice/Practice.tsx(7,2496): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/practice/Practice.tsx(7,2515): error TS7006: Parameter 'x' implicitly has an 'any' type.
+src/features/practice/Practice.tsx(7,2517): error TS7006: Parameter 'i' implicitly has an 'any' type.
+src/features/practice/Practice.tsx(7,2521): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/practice/Practice.tsx(7,2535): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/practice/Practice.tsx(7,2541): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/DictionaryManager.tsx(1,24): error TS2307: Cannot find module 'react' or its corresponding type declarations.
+src/features/transliteration/components/DictionaryManager.tsx(2,391): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/DictionaryManager.tsx(2,391): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+src/features/transliteration/components/DictionaryManager.tsx(2,400): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/DictionaryManager.tsx(2,423): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/DictionaryManager.tsx(2,428): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/DictionaryManager.tsx(2,450): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/DictionaryManager.tsx(2,481): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/transliteration/components/DictionaryManager.tsx(2,511): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/DictionaryManager.tsx(2,519): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/DictionaryManager.tsx(2,537): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/DictionaryManager.tsx(2,568): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/transliteration/components/DictionaryManager.tsx(2,598): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/DictionaryManager.tsx(2,606): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/DictionaryManager.tsx(2,673): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/DictionaryManager.tsx(2,720): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/DictionaryManager.tsx(2,743): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/DictionaryManager.tsx(2,795): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/DictionaryManager.tsx(2,805): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/DictionaryManager.tsx(2,885): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/DictionaryManager.tsx(2,894): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/DictionaryManager.tsx(2,902): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/DictionaryManager.tsx(2,1013): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/DictionaryManager.tsx(2,1022): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/DictionaryManager.tsx(2,1044): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/DictionaryManager.tsx(2,1077): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/transliteration/components/DictionaryManager.tsx(2,1106): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/DictionaryManager.tsx(2,1114): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/DictionaryManager.tsx(2,1187): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/DictionaryManager.tsx(2,1196): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/DictionaryManager.tsx(2,1358): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/DictionaryManager.tsx(2,1367): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/DictionaryManager.tsx(2,1392): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/DictionaryManager.tsx(2,1396): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/PhoneticEditor.tsx(1,41): error TS2307: Cannot find module 'react' or its corresponding type declarations.
+src/features/transliteration/components/PhoneticEditor.tsx(4,1656): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/PhoneticEditor.tsx(4,1656): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+src/features/transliteration/components/PhoneticEditor.tsx(4,1661): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/PhoneticEditor.tsx(4,1820): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/PhoneticEditor.tsx(4,1829): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/PhoneticEditor.tsx(4,2026): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/transliteration/components/PhoneticEditor.tsx(4,2099): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/transliteration/components/PhoneticEditor.tsx(4,2207): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/transliteration/components/PhoneticEditor.tsx(4,2574): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/transliteration/components/PhoneticEditor.tsx(4,2876): error TS7006: Parameter 'i' implicitly has an 'any' type.
+src/features/transliteration/components/PhoneticEditor.tsx(4,3056): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/PhoneticEditor.tsx(4,3148): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/PhoneticEditor.tsx(4,3239): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/transliteration/components/PhoneticEditor.tsx(4,3295): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/PhoneticEditor.tsx(4,3346): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/PhoneticEditor.tsx(4,3354): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/PhoneticEditor.tsx(4,3365): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/PhoneticEditor.tsx(4,3372): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/PhoneticEditor.tsx(4,3484): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/components/PhoneticEditor.tsx(4,3492): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/transliteration/tests/engine.test.ts(1,34): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/features/workspace/Workspace.tsx(6,49): error TS2307: Cannot find module 'react' or its corresponding type declarations.
+src/features/workspace/Workspace.tsx(7,61): error TS2307: Cannot find module 'lucide-react' or its corresponding type declarations.
+src/features/workspace/Workspace.tsx(25,81): error TS7006: Parameter 'text' implicitly has an 'any' type.
+src/features/workspace/Workspace.tsx(32,9): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,9): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+src/features/workspace/Workspace.tsx(32,62): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,97): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,102): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,156): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,162): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,182): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,187): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,225): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,229): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,235): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,657): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,663): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,669): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,858): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,864): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,963): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,1098): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,1109): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,1115): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,1401): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,1430): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,1447): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,1478): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/workspace/Workspace.tsx(32,1542): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,1561): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,1572): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,1581): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,1589): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,1627): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,1714): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/workspace/Workspace.tsx(32,1745): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,1896): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,1902): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,2046): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type 'Record<Mode, string>'.
+src/features/workspace/Workspace.tsx(32,2263): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,2382): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/workspace/Workspace.tsx(32,2418): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/workspace/Workspace.tsx(32,2680): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,2763): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/workspace/Workspace.tsx(32,3050): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,3348): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,3386): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,3447): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/features/workspace/Workspace.tsx(32,3515): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,3523): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,3595): error TS7006: Parameter 'run' implicitly has an 'any' type.
+src/features/workspace/Workspace.tsx(32,3599): error TS7006: Parameter 'i' implicitly has an 'any' type.
+src/features/workspace/Workspace.tsx(32,3603): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,3717): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,3789): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,3803): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,3834): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,3951): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,4289): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,4423): error TS7006: Parameter 'c' implicitly has an 'any' type.
+src/features/workspace/Workspace.tsx(32,4459): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,4585): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,4589): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,4595): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,4629): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,4748): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,4755): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,4822): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,4829): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/features/workspace/Workspace.tsx(32,4838): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+src/hooks/useHistory.ts(1,24): error TS2307: Cannot find module 'react' or its corresponding type declarations.
+src/hooks/useHistory.ts(5,29): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/hooks/useHistory.ts(6,20): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/hooks/useHistory.ts(7,20): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/main.tsx(1,26): error TS2307: Cannot find module 'react-dom/client' or its corresponding type declarations.
+src/main.tsx(4,53): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+src/tests/app.test.tsx(1,58): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/tests/app.test.tsx(2,55): error TS2307: Cannot find module '@testing-library/react' or its corresponding type declarations.
+src/tests/app.test.tsx(5,86): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+src/tests/security.test.ts(1,25): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.

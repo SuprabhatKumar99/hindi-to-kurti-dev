@@ -1,0 +1,85 @@
+import {
+  candidates,
+  compositionAt,
+  transliterate,
+} from '../transliteration/engine';
+import { repository } from '../transliteration/dictionary/repository';
+import { settings, writeUsage } from '../intelligent-typing/preferences';
+import type { EditorView } from '@tiptap/pm/view';
+import type { ResolvedPos } from '@tiptap/pm/model';
+
+export function romanAt(pos: ResolvedPos) {
+  const line = pos.parent.textBetween(0, pos.parent.content.size, '', '\n');
+  const token = compositionAt(line, pos.parentOffset);
+  if (!token || token.end !== pos.parentOffset || token.word.length > 100)
+    return null;
+  return token.word;
+}
+export function optionsFor(word: string, left: string) {
+  const prefs = repository.load();
+  const list = candidates(word, prefs).map((c) => c.text);
+  if (
+    word.toLowerCase() === 'hai' &&
+    !Object.hasOwn(prefs, 'hai') &&
+    /(?:^|\s)(?:हम|आप|वे)\s+$/u.test(left.slice(0, -word.length))
+  )
+    return ['हैं', ...list.filter((v) => v !== 'हैं')];
+  return list;
+}
+export function remember(word: string, choice: string, explicit: boolean) {
+  if (!settings().learning || !choice || choice === word) return;
+  void writeUsage(choice).catch(() => {});
+  if (
+    explicit &&
+    candidates(word).some((c) => c.text === choice && c.source !== 'literal')
+  ) {
+    try {
+      repository.save({ ...repository.load(), [word.toLowerCase()]: choice });
+    } catch {
+      /* session only */
+    }
+  }
+}
+export function commit(
+  view: EditorView,
+  separator: string,
+  selected?: string,
+  explicit = false,
+) {
+  const { state } = view,
+    { $from, empty } = state.selection;
+  if (!empty || view.composing) return false;
+  const word = romanAt($from);
+  if (!word) return false;
+  const text =
+    selected ??
+    optionsFor(
+      word,
+      $from.parent.textBetween(0, $from.parentOffset, '', '\n'),
+    )[0];
+  const tr = state.tr.insertText(
+    text + separator,
+    $from.pos - word.length,
+    $from.pos,
+  );
+  view.dispatch(tr.scrollIntoView());
+  remember(word, text, explicit);
+  return true;
+}
+
+export function pasteHindi(text: string) {
+  const prefs = repository.load();
+  return text.replace(
+    /\[\[([\s\S]*?)\]\]|[^\[]+|\[/gu,
+    (part, protectedText) => {
+      if (protectedText !== undefined) return protectedText;
+      const adjusted = Object.hasOwn(prefs, 'hai')
+        ? part
+        : part.replace(
+            /(^|\s)(hum|ham|aap|ve|हम|आप|वे)([ \t]+)hai(?=\s|[?!,।]|$)/giu,
+            '$1$2$3हैं',
+          );
+      return transliterate(adjusted, prefs);
+    },
+  );
+}

@@ -1,0 +1,7 @@
+HindiType 1.2 language and media assets
+Prediction counts derived from Hindi sentences by contributors to Tatoeba, https://tatoeba.org, CC BY 2.0 FR https://creativecommons.org/licenses/by/2.0/fr/
+Sentence identifiers and usernames in train-credits.tsv and test-credits.tsv. Sentences shuffled, split, normalized and counted as Hindi 1–3 word sequences.
+Hindi Hunspell dictionary from https://github.com/LibreOffice/dictionaries/tree/master/hi_IN. Expanded words distributed under GPL-2.0-or-later. See COPYING, Copyright and README_hi_IN.txt, hi_IN.aff and hi_IN.dic plus train.py.txt here.
+Mukta, Hind and Khand under SIL OFL, notices under ../fonts/.
+Tesseract.js, Tesseract.js-core and tessdata_fast Hindi and English under Apache 2.0. See ../ocr/LICENSE.txt.
+Third-party component attribution in dependencies.txt.

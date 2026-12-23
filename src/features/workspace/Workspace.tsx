@@ -22,13 +22,36 @@ import { Tool } from '../../components/ui/Tool';
 import { unicodeToKrutiDev, krutiDevToUnicode } from '../converter/engine';
 
 import { Panel } from '../../components/editor/Panel';
-export function Workspace({ routeMode }: { routeMode?: Mode }) {
-  const [mode, setMode] = useState<Mode>('phonetic');
-  const history = useHistory({ ...samples });
+export function Workspace({
+  routeMode,
+  title,
+}: {
+  routeMode?: Mode;
+  title: string;
+}) {
+  const [stored] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('ht-workspace') ?? 'null');
+    } catch {
+      return null;
+    }
+  });
+  const [mode, setMode] = useState<Mode>(stored?.mode ?? 'phonetic');
+  const history = useHistory<typeof samples>({ ...samples, ...stored?.values });
   const [size, setSize] = useState(24);
   const [full, setFull] = useState(false);
   const [split, setSplit] = useState(50);
   const [notice, setNotice] = useState('');
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        'ht-workspace',
+        JSON.stringify({ values: history.value, mode, title }),
+      );
+    } catch {
+      setNotice('Draft not saved. Export before closing.');
+    }
+  }, [mode, title, history.value]);
   const [font, setFont] = useState(false);
   const sourceRef = useRef<HTMLTextAreaElement>(null);
   const [keyboardOpen, setKeyboardOpen] = useState(false);
@@ -54,16 +77,14 @@ export function Workspace({ routeMode }: { routeMode?: Mode }) {
   const encoded = activeMode === 'kruti' ? source : result.text;
   const previewRuns =
     activeMode === 'kruti'
-      ? source
-          .split(/(\[\[[\s\S]*?\]\])/u)
-          .map((text) => ({
-            text:
-              text.startsWith('[[') && text.endsWith(']]')
-                ? text.slice(2, -2)
-                : text,
-            font:
-              text.startsWith('[[') && text.endsWith(']]') ? 'plain' : 'kruti',
-          }))
+      ? source.split(/(\[\[[\s\S]*?\]\])/u).map((text) => ({
+          text:
+            text.startsWith('[[') && text.endsWith(']]')
+              ? text.slice(2, -2)
+              : text,
+          font:
+            text.startsWith('[[') && text.endsWith(']]') ? 'plain' : 'kruti',
+        }))
       : result.runs;
   const importFont = async (file: File) => {
     try {
@@ -124,7 +145,7 @@ export function Workspace({ routeMode }: { routeMode?: Mode }) {
     <div className={'workspace ' + (full ? 'fullscreen' : '')}>
       <div className="workspace-heading">
         <div>
-          <div className="eyebrow">PERSONAL WORKSPACE / PHASE 09</div>
+          <div className="eyebrow">PERSONAL WORKSPACE / QUICK TYPING</div>
           <h1>Typing workspace</h1>
           <p>Write in your preferred input mode.</p>
         </div>
@@ -132,7 +153,7 @@ export function Workspace({ routeMode }: { routeMode?: Mode }) {
           <Tool
             onClick={() => {
               void save({
-                ...createDoc('Untitled document', unicode),
+                ...createDoc(title || 'Untitled document', unicode),
                 mode: activeMode,
                 legacy: activeMode === 'kruti' ? source : undefined,
               })
@@ -144,8 +165,20 @@ export function Workspace({ routeMode }: { routeMode?: Mode }) {
           </Tool>
           <Tool
             onClick={() => {
-              void word(createDoc('HindiType', unicode), false)
-                .then((b) => download(b, 'HindiType.docx'))
+              try {
+                sessionStorage.setItem('writer-incoming', unicode);
+                window.location.hash = '/studio';
+              } catch {
+                setNotice('Session storage unavailable');
+              }
+            }}
+          >
+            Open in Hindi Writer
+          </Tool>
+          <Tool
+            onClick={() => {
+              void word(createDoc(title, unicode), false)
+                .then((b) => download(b, (title || 'HindiType') + '.docx'))
                 .catch((e) => setNotice(String(e)));
             }}
           >

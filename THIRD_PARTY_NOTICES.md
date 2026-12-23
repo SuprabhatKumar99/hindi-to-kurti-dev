@@ -1,2 +1,9 @@
 # Third-party notices
-See package.json for declared dependencies and MAPPING-SOURCES.md for conversion provenance. Exact installed dependency licenses and transitive notices cannot be verified without installation and a lockfile. React, Vite, Tailwind, Lucide, docx and Playwright are declared dependencies; consult their distributed license files after installation. No proprietary font bundled. Original curated dictionary and new PWA generator are project source. Do not treat this inventory as a complete license audit.
+See package-lock.json for resolved versions and public/notices/dependencies.txt for collected notices. This is a dependency inventory. Review upstream terms for your distribution.
+
+## Phase 10
+
+- Tiptap editor packages from https://github.com/ueberdosis/tiptap under MIT. See the lockfile for versions.
+- Tesseract.js and Tesseract.js-core from https://github.com/naptha/tesseract.js and https://github.com/naptha/tesseract.js-core under Apache-2.0. The worker and embedded WASM core are copied into public/ocr. See data/Tesseract-js-LICENSE.md and data/Tesseract-core-LICENSE.
+- Hindi and English LSTM language files from https://github.com/tesseract-ocr/tessdata_fast under Apache-2.0. See public/ocr/LICENSE.txt.
+- Mukta, Hind and Khand from https://github.com/google/fonts/tree/main/ofl with their respective SIL Open Font License files in public/fonts.

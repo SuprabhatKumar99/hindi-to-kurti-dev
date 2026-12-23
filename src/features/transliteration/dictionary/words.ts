@@ -111,6 +111,7 @@ wo वो
 kya क्या
 kyon क्यों
 kaun कौन
+kon कौन
 kahan कहाँ
 kab कब
 nahi नहीं

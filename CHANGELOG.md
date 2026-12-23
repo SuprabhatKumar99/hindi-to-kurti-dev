@@ -1,2 +1,0 @@
-# 0.6.0 (provisional)
-Added static PWA manifest/icons, build-time service worker generation, offline status and update prompt, relative base, CI and deployment configuration, initial Playwright scenarios, import limits and dictionary key checks. Fixed duplicate reverse conversion call, malformed practice history handling, code-point practice metrics and stale navigation test selectors. Earlier phases retained. Full acceptance blocked.

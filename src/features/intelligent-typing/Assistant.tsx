@@ -1,3 +1,4 @@
+import { expansion } from '../studio/tools';
 import {
   useEffect,
   useRef,
@@ -61,6 +62,17 @@ export function Assistant({
   const [usage, setUsage] = useState<Usage>({}),
     [personal, setPersonal] = useState(repository.load),
     [spelling, setSpelling] = useState(loadPersonal);
+  useEffect(() => {
+    const sync = () => {
+      setConfig(settings());
+      setCustom(customPhrases());
+      void readUsage()
+        .then(setUsage)
+        .catch(() => {});
+    };
+    window.addEventListener('ht-profile-refresh', sync);
+    return () => window.removeEventListener('ht-profile-refresh', sync);
+  }, []);
   const [cursor, setCursor] = useState(value.length),
     [selected, select] = useState(0),
     [paused, pause] = useState(false),
@@ -102,19 +114,26 @@ export function Assistant({
   }, []);
   const left = value.slice(0, cursor),
     right = value.slice(cursor);
+  const [accepted, markAccepted] = useState<{
+    value: string;
+    pos: number;
+  } | null>(null);
+  const afterChoice = accepted?.value === value && accepted.pos === cursor;
   const blocked =
     paused ||
     english ||
     ime ||
     left.lastIndexOf('[[') > left.lastIndexOf(']]') ||
     cursor > value.length;
-  const comp = phon && !blocked ? compositionAt(value, cursor) : null;
-  const raw =
-    comp?.word ??
-    (phon
-      ? ''
-      : (left.match(legacy ? /\S+$/u : /[\p{Script=Devanagari}]+$/u)?.[0] ??
-        ''));
+  const comp =
+    phon && !blocked && !afterChoice ? compositionAt(value, cursor) : null;
+  const raw = afterChoice
+    ? ''
+    : (comp?.word ??
+      (phon
+        ? ''
+        : (left.match(legacy ? /\S+$/u : /[\p{Script=Devanagari}]+$/u)?.[0] ??
+          '')));
   const start = comp?.start ?? cursor - raw.length,
     end = comp?.end ?? cursor;
   const decode = (s: string) => (legacy ? krutiDevToUnicode(s).text : s);
@@ -128,7 +147,7 @@ export function Assistant({
     !blocked &&
     (!!comp ||
       ((!right || /^\s/.test(right)) &&
-        (!!prefix || (/\s$/.test(left) && !!context.trim()))));
+        (!!prefix || ((afterChoice || /\s$/.test(left)) && !!context.trim()))));
   const composingRoman = !!comp;
   const base = comp ? candidates(raw, personal) : [];
   const key = JSON.stringify([
@@ -180,7 +199,22 @@ export function Assistant({
   const options =
     enabled && answer.key === key
       ? answer.list
-      : base.map((c) => c.text).slice(0, config.limit);
+      : enabled && !prefix
+        ? rank(
+            [],
+            {},
+            {
+              prefix,
+              context,
+              config,
+              custom,
+              personal,
+              usage,
+              spelling,
+              exact: [],
+            },
+          )
+        : base.map((c) => c.text).slice(0, config.limit);
   const chosen = options[selected] ?? options[0];
   useEffect(() => {
     if (phon)
@@ -198,12 +232,14 @@ export function Assistant({
         .then(setUsage)
         .catch(() => message('Could not save learning'));
   }
-  function insert(text: string, a: number, b: number) {
+  function insert(text: string, a: number, b: number, chosenWord = false) {
     const pos = a + text.length;
-    change(value.slice(0, a) + text + value.slice(b));
+    const next = value.slice(0, a) + text + value.slice(b);
+    markAccepted(chosenWord && !/\s$/.test(text) ? { value: next, pos } : null);
+    change(next);
     setCursor(pos);
     select(0);
-    pause(!/\s$/.test(text));
+    pause(!chosenWord && !/\s$/.test(text));
     requestAnimationFrame(() => {
       ref.current?.focus();
       ref.current?.setSelectionRange(pos, pos);
@@ -227,7 +263,14 @@ export function Assistant({
         message('Could not save mapping');
       }
     }
-    insert(encode(w) + (space || (!raw && !right) ? ' ' : ''), start, end);
+    insert(
+      (afterChoice ? ' ' : '') +
+        encode(w) +
+        (space || (!raw && !right) ? ' ' : ''),
+      start,
+      end,
+      true,
+    );
   }
   function keydown(e: KeyboardEvent<HTMLTextAreaElement>) {
     if (ime || e.nativeEvent.isComposing) return;
@@ -238,6 +281,12 @@ export function Assistant({
         if (e.shiftKey) redo();
         else undo();
       }
+      return;
+    }
+    const short = expansion(left);
+    if (!blocked && !legacy && short && [' ', 'Tab'].includes(e.key)) {
+      e.preventDefault();
+      insert(short.text + ' ', cursor - short.key.length, cursor);
       return;
     }
     if (chosen && e.key === 'Escape') {
@@ -271,7 +320,7 @@ export function Assistant({
   const ghost =
     chosen && config.ghost && !right && end === cursor
       ? encode(chosen).startsWith(raw)
-        ? encode(chosen).slice(raw.length)
+        ? (afterChoice ? ' ' : '') + encode(chosen).slice(raw.length)
         : ' → ' + encode(chosen)
       : '';
   function update(next: string[]) {
@@ -298,6 +347,31 @@ export function Assistant({
           {english ? 'English passthrough' : 'Hindi phonetic'} · toggle
         </button>
       )}
+      {options.length > 0 && (
+        <div
+          role="listbox"
+          aria-live="polite"
+          aria-label="Hindi candidates"
+          className="choices"
+        >
+          <strong>{prefix ? 'Complete' : 'Next word · अगला शब्द'}</strong>
+          {options.map((w) => (
+            <button
+              type="button"
+              role="option"
+              aria-selected={chosen === w}
+              style={
+                chosen === w ? { background: '#245b52', color: 'white' } : {}
+              }
+              key={w}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => accept(w)}
+            >
+              {w}
+            </button>
+          ))}
+        </div>
+      )}
       <HighlightedEditor
         ghost={ghost}
         editorRef={ref}
@@ -317,6 +391,7 @@ export function Assistant({
           else if (cursor !== t.selectionStart) pause(false);
         }}
         onChange={(e) => {
+          markAccepted(null);
           change(e.target.value);
           setCursor(e.target.selectionStart);
           pause(false);
@@ -333,25 +408,6 @@ export function Assistant({
         }}
         onKeyDown={keydown}
       />
-      {options.length > 0 && (
-        <div role="listbox" aria-label="Hindi candidates" className="toolbar">
-          {options.map((w) => (
-            <button
-              type="button"
-              role="option"
-              aria-selected={chosen === w}
-              style={
-                chosen === w ? { background: '#245b52', color: 'white' } : {}
-              }
-              key={w}
-              onMouseDown={(e) => e.preventDefault()}
-              onClick={() => accept(w)}
-            >
-              {w}
-            </button>
-          ))}
-        </div>
-      )}
       <small>
         {phon ? 'Space commits · Enter selects · ' : ''}↑ ↓ choose · Tab accepts
         · Esc dismisses

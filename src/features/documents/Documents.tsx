@@ -1,8 +1,4 @@
-import {
-  profile,
-  restore,
-  validateProfile,
-} from '../intelligent-typing/preferences';
+import { restore, validateProfile } from '../intelligent-typing/preferences';
 import { savePersonal, validatePersonal } from '../spellcheck/personal';
 import { Review } from '../spellcheck/Review';
 import type { Mode as SpellMode } from '../spellcheck/engine';
@@ -14,7 +10,8 @@ import {
   type Doc,
   type Format,
 } from './model';
-import { list, save } from './storage';
+import { backup, maxBytes, maxCount } from './backup';
+import { list, save, importCopies } from './storage';
 import { download, word } from './export';
 import { unicodeToKrutiDev, krutiDevToUnicode } from '../converter/engine';
 import { repository, validate } from '../transliteration/dictionary/repository';
@@ -61,6 +58,7 @@ export function Documents() {
       .catch((e) => setStatus(String(e)));
   }, []);
   function change(d: Doc) {
+    if (draft?.rich && d.id === draft.id && d.text !== draft.text) return;
     setDraft(d);
     setDirty(true);
     setStatus('Unsaved changes');
@@ -112,6 +110,18 @@ export function Documents() {
     if (!draft) return;
     try {
       const name = draft.title.replace(/[^\p{L}\p{N} _-]/gu, '_') || 'document';
+      if (kind === 'word' && draft.rich) {
+        const { exportWord } = await import('../studio/export');
+        await exportWord(
+          draft.rich,
+          name,
+          draft.format.font,
+          draft.format.size,
+          draft.format.line,
+          draft.format.margin,
+        );
+        return;
+      }
       if (kind === 'word' || kind === 'legacyWord')
         download(await word(draft, kind === 'legacyWord'), name + '.docx');
       else if (kind === 'json')
@@ -140,28 +150,34 @@ export function Documents() {
   }
   async function importFile(file: File) {
     try {
-      if (file.size > 20_000_000) throw Error('File too large');
+      if (file.size > maxBytes) throw Error('File too large');
       const text = await file.text();
       if (file.name.endsWith('.json')) {
         const data = JSON.parse(text);
         if (data.version !== 1 || !Array.isArray(data.documents))
           throw Error('Unsupported backup');
-        if (data.documents.length > 1000) throw Error('Too many documents');
-        const incoming = data.documents.map(validateDoc) as Doc[];
+        if (
+          !Array.isArray(data.drafts ?? []) ||
+          data.documents.length + (data.drafts?.length ?? 0) > maxCount
+        )
+          throw Error('Too many documents');
+        const incoming = [...data.documents, ...(data.drafts ?? [])].map(
+          validateDoc,
+        ) as Doc[];
         const dictionary =
           data.dictionary === undefined ? null : validate(data.dictionary);
         const spelling =
           data.spelling === undefined ? null : validatePersonal(data.spelling);
         const typing =
           data.typing === undefined ? null : validateProfile(data.typing);
-        for (const d of incoming)
-          await save({ ...d, id: crypto.randomUUID(), revision: 0 });
+        await importCopies(incoming, data.versions);
         if (typing) await restore(typing);
         else {
           if (dictionary) repository.save(dictionary);
           if (spelling) savePersonal(spelling);
         }
         await refresh();
+        window.dispatchEvent(new Event('ht-profile-refresh'));
         setStatus('Imported as copies');
       } else {
         const d = createDoc(
@@ -247,15 +263,9 @@ export function Documents() {
         />
         <button
           onClick={() =>
-            void profile()
-              .then((typing) =>
-                download(
-                  new Blob(
-                    [JSON.stringify({ version: 1, documents: docs, typing })],
-                    { type: 'application/json' },
-                  ),
-                  'hinditype-backup.json',
-                ),
+            void backup()
+              .then(() =>
+                setStatus('Backup downloaded including active drafts'),
               )
               .catch((e) => setStatus(String(e)))
           }
@@ -268,7 +278,9 @@ export function Documents() {
           .filter(
             (d) =>
               d.deleted === trash &&
-              d.title.toLowerCase().includes(query.toLowerCase()),
+              (d.title + ' ' + d.text)
+                .toLowerCase()
+                .includes(query.toLowerCase()),
           )
           .sort((a, b) =>
             sort === 'title'
@@ -285,6 +297,18 @@ export function Documents() {
           ))}
       </div>
       <p role="status">{status}</p>
+      {draft?.rich && !draft.deleted && (
+        <button
+          className="tool"
+          disabled={dirty || busy}
+          onClick={() => {
+            sessionStorage.setItem('ht-open', draft.id);
+            location.hash = '/studio';
+          }}
+        >
+          Edit formatted document in Writer
+        </button>
+      )}
       {draft && (
         <fieldset disabled={busy}>
           <div className="toolbar">
@@ -312,7 +336,10 @@ export function Documents() {
               Duplicate
             </button>
             <button
-              onClick={() => change({ ...draft, deleted: !draft.deleted })}
+              onClick={() => {
+                if (draft.deleted || confirm('Move to trash?'))
+                  change({ ...draft, deleted: !draft.deleted });
+              }}
             >
               {draft.deleted ? 'Restore' : 'Delete'}
             </button>
@@ -397,9 +424,10 @@ export function Documents() {
             replace={(text) => change({ ...draft, text, legacy: undefined })}
             mode={spellMode}
             setMode={setSpellMode}
-            editable
+            editable={!draft.rich}
           />
           <textarea
+            readOnly={!!draft.rich}
             aria-label="Canonical document text"
             rows={15}
             style={{

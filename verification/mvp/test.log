@@ -1,0 +1,51 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> hinditype@1.2.0 test
+> vitest run
+
+
+ RUN  v3.2.0 /workspace/scratch/f695017c9d7a/app/HindiType
+
+ ✓ src/features/converter/engine/conversion.test.ts (23 tests) 110ms
+stdout | src/features/converter/engine/benchmark.test.ts > reports conversion timings
+{
+  characters: 1000,
+  forwardMs: 4.120094999999992,
+  reverseMs: 6.718559000000141
+}
+{
+  characters: 10000,
+  forwardMs: 25.541197999999895,
+  reverseMs: 53.171992000000046
+}
+{
+  characters: 100000,
+  forwardMs: 229.67395800000008,
+  reverseMs: 60.985995
+}
+
+ ✓ src/features/converter/engine/benchmark.test.ts (1 test) 455ms
+   ✓ reports conversion timings  452ms
+ ✓ src/features/transliteration/tests/engine.test.ts (5 tests) 87ms
+ ✓ src/features/intelligent-typing/rank.test.ts (3 tests) 40ms
+ ✓ src/features/studio/tools.test.ts (4 tests) 132ms
+ ✓ src/features/studio/phonetic.test.ts (2 tests) 66ms
+ ✓ src/features/intelligent-typing/engine.test.ts (2 tests) 24ms
+ ✓ src/features/intelligent-typing/preferences.test.ts (2 tests) 15ms
+ ✓ src/features/spellcheck/engine.test.ts (6 tests) 9ms
+ ✓ src/features/documents/model.test.ts (4 tests) 13ms
+ ✓ src/features/keyboard/keys.test.ts (7 tests) 8ms
+ ✓ src/tests/security.test.ts (3 tests) 14ms
+ ✓ src/tests/app.test.tsx (7 tests) 978ms
+stdout | scripts/accuracy.test.js > held-out next words and prefix completions
+{"prefixMode":false,"n":1298,"first":239,"hits":471,"top1":0.18412942989214176,"top5":0.3628659476117103,"p50ms":0.24185399999987567,"p95ms":4.9734410000000935}
+{"prefixMode":true,"n":939,"first":511,"hits":771,"top1":0.54419595314164,"top5":0.8210862619808307,"p50ms":1.7440859999996974,"p95ms":12.022216000000299}
+
+ ✓ scripts/accuracy.test.js (1 test) 5544ms
+   ✓ held-out next words and prefix completions  5542ms
+
+ Test Files  14 passed (14)
+      Tests  70 passed (70)
+   Start at  20:24:01
+   Duration  7.57s (transform 2.56s, setup 0ms, collect 6.75s, tests 7.49s, environment 13.83s, prepare 2.93s)
+

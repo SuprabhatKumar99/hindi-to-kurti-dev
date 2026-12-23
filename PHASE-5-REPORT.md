@@ -1,7 +1,0 @@
-# Phase 5 — provisional implementation
-
-Added native IndexedDB v1 document store, transaction-scoped revision comparison, document CRUD/soft deletion, search/sort, templates, document-wide formatting, debounced saving, local recovery, TXT/JSON import and export, and docx 9.5.1 export source. Existing workspace can save a snapshot and export Unicode Word. Existing phases retained.
-
-Verification: standalone strict TypeScript compilation of model and storage passed; three Node model assertions passed. npm install timed out; lint and Vitest unavailable; full typecheck and build failed due to missing dependencies. No lockfile generated. DOCX generation, XML inspection, Word visual compatibility, IndexedDB browser behavior and regression tests not verified. No sample DOCX generated.
-
-Limitations: separate document editor rather than fully unified workspace; document-wide formatting only; language runs inferred at export rather than persisted explicitly; original legacy text retained on import until edit, not used for lossless export. Recovery uses one localStorage slot shared across tabs; revision comparison protects database writes but recovery may conflict. Initial schema only; future migration tests pending. Backup imports create new IDs, are not atomic and include dictionary but not application settings. Print preview and default export/page/font settings not implemented. Header save status remains workspace-session status. No independent verification of inherited conversion library. Do not treat this release as production-ready.

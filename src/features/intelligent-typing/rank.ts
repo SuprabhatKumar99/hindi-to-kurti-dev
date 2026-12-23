@@ -82,6 +82,25 @@ export function rank(words: string[], grams: Model, q: Query) {
   exact.forEach((w, i) =>
     offer(w, (personal[prefix] === w ? 100 : w === prefix ? 10 : 55) - i, true),
   );
+  if (!prefix && c.prediction) {
+    const hints: Record<string, string[]> = {
+      मैं: ['हूँ', 'आज', 'आपसे', 'अपने'],
+      आप: ['कैसे', 'क्या', 'कब', 'से'],
+      भारत: ['में', 'के', 'का', 'एक'],
+      मेरा: ['नाम', 'देश', 'घर'],
+      नमस्ते: ['आप', 'जी', 'मित्र'],
+      कृपया: ['मुझे', 'इस', 'ध्यान'],
+      'आप कैसे': ['हैं'],
+      'मेरा नाम': ['है'],
+      'मैं एक': ['छात्र', 'छात्रा'],
+      'आज का': ['दिन', 'मौसम'],
+    };
+    for (const k of new Set([history.join(' '), history.at(-1) ?? '']))
+      if (Object.hasOwn(hints, k))
+        hints[k].forEach((w, i) => offer(w, 39 - i * 3));
+    for (const w of ['के', 'ने', 'को', 'से', 'में', 'है', 'और', 'का', 'की'])
+      if (!scores.has(w)) scores.set(w, -10);
+  }
   return [...scores]
     .sort((a, b) => b[1] - a[1])
     .slice(0, c.limit)

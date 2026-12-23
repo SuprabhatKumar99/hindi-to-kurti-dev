@@ -1,29 +1,38 @@
-# HindiType • Phase 9
+# HindiType 1.2 • Offline Hindi office MVP
 
-An offline-capable local Hindi typing workspace. Start with Node 22 or 24 and npm. Open a terminal in this folder.
+[Deploy to GitHub Pages](DEPLOYMENT.md) · [Asset licences](DICTIONARY-LICENSING.md) · [Verification](RELEASE.md)
+
+## Run locally
+
+Use Node 24 and a current browser. In the folder containing package.json, run the following.
 
 ```sh
 npm ci
-npm run dev
+npm run build
+npm run preview
 ```
 
-Open the local address Vite prints. For the offline version use npm run build followed by npm run preview. The ready-built dist folder can also be served with python -m http.server 8080 --directory dist on localhost. Opening index.html directly from disk will prevent worker and service worker operation. Allow the first online load to finish before going offline.
+Open the localhost link. Do not open index.html as a file. For development use npm run dev. Offline installation is enabled in production builds. The first visit needs all assets including the OCR engine and fonts. Install through the browser when offered.
 
-**Noncommercial corpus included.** Read DICTIONARY-LICENSING.md before deploying or sharing. The older numbered reports and original guidance describe previous releases.
+## Main workflows
 
-## Try it
+- Quick typing starts at the root. Type Roman Hindi and press Space. Use arrows, Tab, Esc and the suggestion buttons. Direct Unicode and Kruti Dev use the same prediction model. The three source buffers and document title recover after reload. Use Open in Hindi Writer and insert the incoming text.
+- Home has a tutorial, recent documents, full-text search, links to OCR, templates and number tools, storage controls and backup. The header language switch changes navigation, the dashboard and common Writer actions. Some technical controls remain in English.
+- Hindi Writer handles formatted documents. Type hum hai kon? to get हम हैं कौन? Choose English for literal English content. Ctrl+/ toggles modes. A pending Roman word at the caret is committed before saving or exporting in Hindi mode. Esc keeps the current spelling. Verify the preview, particularly when mixing languages.
+- Save updates the current document. Save copy creates a separate document. Save as prompts for a new name. Ctrl+S saves, Ctrl+Shift+S saves as, Ctrl+O opens the document selector, Ctrl+N starts a new draft, Ctrl+P prints. Some browsers reserve shortcuts. Use Tools to restore an earlier saved version, then Save to commit. Up to five prior versions are retained.
+- Page layout includes A4 margins, selection styling, editable tables and local images. A4 preview shows the writing width. Use Print / PDF for native browser pagination and selectable text. PDF downloads rendered pages as images. Word downloads a DOCX. Font substitution, wide tables, oversized images and pagination may vary. Check the final file before submitting official documents.
+- Tools includes 12 editable example templates, three bundled Hindi fonts, find and replace within formatting runs, digits, rupees, shortcuts and image OCR. Use clear printed images and review errors. Examples include /sv, /kr, /dh, /av, /ref and /date followed by Space.
+- My Documents handles saved copies, trash and backups. Open rich text in Writer for editing. Restore JSON backups as new copies, including draft snapshots. Importing a full backup replaces included typing preferences. Keep exported files private. Backup and import limits are 100 MB and 10,000 documents plus drafts combined. Settings allows pausing usage learning and clearing usage.
+- Unsaved working copies use localStorage. Saved documents and versions use IndexedDB. Large documents or many images can exceed draft storage. Use Save and keep external backups. The app does not synchronize between devices or tabs. If a revision conflict appears, use Save copy.
 
-- English to Hindi accepts Roman input. Type namaste and press Space. Use double square brackets to protect English.
-- Unicode Hindi accepts direct Hindi input. Type विश्वविद्या and press Tab to accept the highlighted suggestion. The pale inline text appears at the end of the source and stays outside document content until accepted. For replacements it shows an arrow and the proposed word. In the middle of a document, use the suggestion buttons.
-- Kruti Dev 010 accepts encoded input. Type Hkkj and select भारत to insert Hkkjr. Import your licensed Kruti Dev 010 font for the rendered preview. The encoder can interpret punctuation ambiguously. A final question mark is treated as punctuation.
-- Use up/down arrows to select, Escape to dismiss and Tab to accept. Open Intelligent typing settings below the source to control predictions, ghost text and learning. Add, edit or delete Hindi phrases of at least two words. Try सादर धन्यवाद मित्र and enter सादर followed by a space.
-- Export preferences for a portable JSON profile. Import replaces local typing settings, phrases, learned usage, personal spelling and transliteration mappings. Reset learned usage clears frequency history only. Disable learning to stop new learning. Saved mappings remain available.
-- My documents → Backup all saved documents includes that profile. Import creates document copies and restores included preferences. Older version 1 backups remain readable. Backups contain private text in plain JSON. Keep them secure. Storage is local to the browser and origin. Full imports are not transactional across browser stores.
+## Development checks
 
-## Rebuild and verify
+```sh
+npm run lint
+npm test
+npx playwright install chromium
+npm run build
+npm run verify:pages
+```
 
-The production app reads public/words.txt and public/grams.json through a module worker. Both are precached for offline use. The worker ranks exact transliterations, prefix matches, contextual counts, curated and personal phrases, and decaying usage. Initial suggestions use the small built-in vocabulary while the worker loads. The original spelling review uses its own smaller correction list.
-
-Run python scripts/train.py from this folder with Python 3.10+ to regenerate assets. Input is one UTF-8 sentence per line. Only training text contributes to counts. The expander handles the supplied single-character flags, strip and add instructions, conditions, cross-products and a second suffix level. It is specific to this dictionary and does not implement every Hunspell directive.
-
-Run npm test, npm run lint and npm run build. See verification/phase9 for recorded results. For browser checks run npx playwright install chromium, serve dist at http://127.0.0.1:4382 using python -m http.server 4382 --directory dist and run node scripts/browser-smoke.mjs from a second terminal. The CHROME environment variable optionally specifies a Chromium executable. The separate Playwright suite uses npm run test:e2e with its configured browsers installed.
+The Pages check starts a temporary static server. The other scripts ending in -smoke.mjs expect the dist folder served on 127.0.0.1 port 4382. CHROME can point to a local Chromium executable. Python 3 is needed only to rebuild language assets with python scripts/train.py.

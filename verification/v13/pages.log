@@ -1,0 +1,11 @@
+Offline landing, demo, language and responsive checks passed
+Subpath /HindiType/, offline reload, workspace recovery and save passed
+Final word, save and Ctrl+S update passed
+Word 10900
+PDF 31781
+Rich document safety, versions and backup roundtrip passed
+Viewport 320 320
+Viewport 390 390
+Viewport 768 768
+Viewport 1280 1280
+PASS

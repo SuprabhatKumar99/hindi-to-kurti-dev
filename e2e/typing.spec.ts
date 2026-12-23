@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 test('worker, ghost, phrases and legacy acceptance', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#/');
   const input = page.getByLabel('Source text');
   await page
     .getByRole('button', { name: 'Unicode Hindi', exact: true })

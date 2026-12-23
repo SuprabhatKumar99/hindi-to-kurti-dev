@@ -1,3 +1,4 @@
+import { samples } from '../../lib/demo';
 import { snapshot } from './storage';
 import { profile } from '../intelligent-typing/preferences';
 import { createDoc, validateDoc, type Doc } from './model';
@@ -11,7 +12,14 @@ export function collectDrafts() {
     quick = read('ht-workspace'),
     recovery = read('hinditype-recovery-v1');
   const drafts: Doc[] = [];
-  if (writer?.content) {
+  if (
+    writer?.content &&
+    (writer.text?.trim() ||
+      writer.content.content?.some(
+        (v: { type: string }) => v.type !== 'paragraph',
+      ) ||
+      writer.text === undefined)
+  ) {
     const d = createDoc(
       ('Draft · ' + writer.title).slice(0, 500),
       writer.text ?? '',
@@ -36,7 +44,7 @@ export function collectDrafts() {
     });
   for (const mode of ['phonetic', 'unicode', 'kruti'] as const) {
     const text = quick?.values?.[mode];
-    if (text)
+    if (text && (quick.edited?.[mode] ?? text !== samples[mode]))
       drafts.push({
         ...createDoc(
           ('Workspace · ' + quick.title + ' · ' + mode).slice(0, 500),

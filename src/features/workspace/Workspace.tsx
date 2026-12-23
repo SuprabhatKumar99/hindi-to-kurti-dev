@@ -37,6 +37,15 @@ export function Workspace({
     }
   });
   const [mode, setMode] = useState<Mode>(stored?.mode ?? 'phonetic');
+  const edited = useRef<Record<string, boolean>>(
+    stored?.edited ??
+      Object.fromEntries(
+        Object.entries(samples).map(([k, v]) => [
+          k,
+          !!stored?.values && stored.values[k] !== v,
+        ]),
+      ),
+  );
   const history = useHistory<typeof samples>({ ...samples, ...stored?.values });
   const [size, setSize] = useState(24);
   const [full, setFull] = useState(false);
@@ -46,7 +55,12 @@ export function Workspace({
     try {
       localStorage.setItem(
         'ht-workspace',
-        JSON.stringify({ values: history.value, mode, title }),
+        JSON.stringify({
+          values: history.value,
+          edited: edited.current,
+          mode,
+          title,
+        }),
       );
     } catch {
       setNotice('Draft not saved. Export before closing.');
@@ -131,6 +145,7 @@ export function Workspace({
     return () => window.removeEventListener('keydown', escape);
   }, []);
   const edit = (value: string) => {
+    edited.current[activeMode] = true;
     history.change({ ...history.value, [activeMode]: value });
   };
   const copy = async (value: string) => {

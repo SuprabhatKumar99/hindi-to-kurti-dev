@@ -48,9 +48,29 @@ try {
   });
   const button = (name) => p.getByRole('button', { name, exact: true });
   await p.goto(url);
-  await p.getByText(/Offline assets ready/).waitFor({ timeout: 25000 });
-  await p.reload();
+  await p
+    .getByRole('status')
+    .filter({ hasText: /Offline assets ready/ })
+    .waitFor({ timeout: 25000 });
   await p.context().setOffline(true);
+  await p.reload();
+  await expect(p.getByRole('heading', { level: 1 })).toContainText(
+    'Write in Hindi',
+  );
+  await p.locator('#demo').fill('namaste');
+  await expect(p.locator('output')).toHaveText('नमस्ते');
+  await p.locator('.lpLang').click();
+  await expect(p.locator('h1')).toContainText('हिंदी');
+  await p.locator('.lpLang').click();
+  for (const width of [320, 390, 768, 1366]) {
+    await p.setViewportSize({ width, height: 840 });
+    expect(
+      await p.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+  }
+  await p.getByRole('link', { name: 'Quick typing', exact: true }).click();
+  console.log('Offline landing, demo, language and responsive checks passed');
+
   const input = p.getByLabel('Source text');
   await input.fill('अधूरा पत्र');
   await p.getByLabel('Document title').fill('Office');
@@ -70,6 +90,7 @@ try {
   await p.getByLabel('Writer title').fill('Letter');
   await ed.click();
   await p.keyboard.type('mera bharat');
+  await p.keyboard.press('Home');
   await button('Save').click();
   await expect(ed).toHaveText('मेरा भारत');
   await p.locator('.saveStatus').filter({ hasText: 'Revision 1' }).waitFor();
@@ -112,16 +133,17 @@ try {
   const buffer = await readFile(await dl.path());
   const data = JSON.parse(buffer);
   expect(data.documents).toHaveLength(2);
+  expect(
+    data.drafts.filter((d) => d.title.startsWith('Workspace')),
+  ).toHaveLength(1);
   expect(data.documents.some((d) => d.title === 'Office')).toBeTruthy();
   expect(data.drafts.some((d) => d.rich)).toBeTruthy();
   expect(data.versions[0].items.length).toBe(2);
-  await p
-    .getByLabel('Import file')
-    .setInputFiles({
-      name: 'backup.json',
-      mimeType: 'application/json',
-      buffer,
-    });
+  await p.getByLabel('Import file').setInputFiles({
+    name: 'backup.json',
+    mimeType: 'application/json',
+    buffer,
+  });
   await p.getByText('Imported as copies').waitFor();
   console.log('Rich document safety, versions and backup roundtrip passed');
   await p.goto(url + '#/home');

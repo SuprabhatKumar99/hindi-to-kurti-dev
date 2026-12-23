@@ -1,3 +1,4 @@
+import { Landing } from './Landing';
 import {
   settings,
   saveSettings,
@@ -46,6 +47,12 @@ const pages = [
   ['/settings', 'Settings', Settings],
 ] as const;
 function Shell() {
+  const [bare, setBare] = useState(() => !window.location.hash);
+  useEffect(() => {
+    const sync = () => setBare(!window.location.hash);
+    window.addEventListener('hashchange', sync);
+    return () => window.removeEventListener('hashchange', sync);
+  }, []);
   const [dark, setDark] = useState(() => {
     try {
       return localStorage.getItem('hinditype-theme') === 'dark';
@@ -80,6 +87,17 @@ function Shell() {
   };
 
   const location = useLocation();
+  const landing =
+    location.pathname === '/welcome' || (location.pathname === '/' && bare);
+  useEffect(() => {
+    document.title = landing
+      ? 'HindiType • Write Hindi with an English keyboard'
+      : 'HindiType • ' +
+        (pages.find(([path]) => path === location.pathname)?.[1] ??
+          'Workspace');
+    if (document.scrollingElement) document.scrollingElement.scrollTop = 0;
+  }, [location.pathname, landing]);
+
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
     try {
@@ -88,6 +106,16 @@ function Shell() {
       /* storage unavailable */
     }
   }, [dark]);
+  if (landing)
+    return (
+      <Landing
+        hi={hi}
+        toggle={() => {
+          localStorage.setItem('ht-ui', hi ? 'en' : 'hi');
+          language(!hi);
+        }}
+      />
+    );
   return (
     <>
       <header>
@@ -98,9 +126,13 @@ function Shell() {
         >
           <PanelLeft size={20} />
         </Tool>
-        <div className="brand">
+        <NavLink
+          to="/welcome"
+          aria-label="HindiType start page"
+          className="brand"
+        >
           <span className="logo">हि</span> HindiType
-        </div>
+        </NavLink>
         {location.pathname === '/studio' ? (
           <div className="document-title">Hindi Writer · Local draft</div>
         ) : (
@@ -154,7 +186,7 @@ function Shell() {
             ))}
           </nav>
           <div className="side-bottom">
-            HindiType v1.2
+            HindiType v1.3
             <br />
             Private by design
           </div>

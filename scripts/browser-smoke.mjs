@@ -5,7 +5,7 @@ try {
   const page = await browser.newPage();
   page.setDefaultTimeout(6500);
   page.on('pageerror', (e) => console.log(e.message));
-  await page.goto('http://127.0.0.1:4382/');
+  await page.goto('http://127.0.0.1:4382/#/');
   const input = page.getByLabel('Source text');
   await input.fill('namaste');
   await input.press('Space');

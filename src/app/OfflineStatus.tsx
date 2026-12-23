@@ -19,6 +19,10 @@ export function OfflineStatus() {
     window.addEventListener('online', sync);
     window.addEventListener('offline', sync);
     let active = true;
+    const controlled = () => {
+      if (active && navigator.serviceWorker.controller)
+        setStatus('Offline assets ready');
+    };
     if (import.meta.env.PROD && 'serviceWorker' in navigator) {
       void navigator.serviceWorker
         .register(new URL('sw.js', document.baseURI))
@@ -32,7 +36,13 @@ export function OfflineStatus() {
             reg.installing?.addEventListener('statechange', inspect);
           });
           return navigator.serviceWorker.ready.then(() => {
-            if (active) setStatus('Offline assets ready');
+            if (!active) return;
+            navigator.serviceWorker.addEventListener(
+              'controllerchange',
+              controlled,
+            );
+            setStatus('Reload once online to finish offline setup');
+            controlled();
           });
         })
         .catch(() => {
@@ -41,6 +51,10 @@ export function OfflineStatus() {
     } else setStatus('Offline installation unavailable in this mode');
     return () => {
       active = false;
+      navigator.serviceWorker?.removeEventListener(
+        'controllerchange',
+        controlled,
+      );
       window.removeEventListener('online', sync);
       window.removeEventListener('offline', sync);
     };

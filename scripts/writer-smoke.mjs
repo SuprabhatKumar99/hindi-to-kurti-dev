@@ -9,7 +9,7 @@ try {
     if (m.type() === 'error') console.log(m.text().slice(0, 200));
   });
   p.on('dialog', (d) => d.accept());
-  await p.goto('http://127.0.0.1:4382/');
+  await p.goto('http://127.0.0.1:4382/#/');
   await p.evaluate(() => navigator.serviceWorker.ready.then(() => true));
   await p.reload();
   await p.context().setOffline(true);

@@ -1,4 +1,4 @@
-# HindiType 1.2 • Offline Hindi office MVP
+# HindiType 1.3 • Offline Hindi office MVP
 
 [Deploy to GitHub Pages](DEPLOYMENT.md) · [Asset licences](DICTIONARY-LICENSING.md) · [Verification](RELEASE.md)
 
@@ -16,9 +16,9 @@ Open the localhost link. Do not open index.html as a file. For development use n
 
 ## Main workflows
 
-- Quick typing starts at the root. Type Roman Hindi and press Space. Use arrows, Tab, Esc and the suggestion buttons. Direct Unicode and Kruti Dev use the same prediction model. The three source buffers and document title recover after reload. Use Open in Hindi Writer and insert the incoming text.
+- The root and #/welcome show a bilingual landing page. Its demo is temporary. Quick typing opens at #/ and Writer at #/studio. Type Roman Hindi and press Space. Use arrows, Tab, Esc and the suggestion buttons. Direct Unicode and Kruti Dev use the same prediction model. The three source buffers and document title recover after reload. Use Open in Hindi Writer and insert the incoming text.
 - Home has a tutorial, recent documents, full-text search, links to OCR, templates and number tools, storage controls and backup. The header language switch changes navigation, the dashboard and common Writer actions. Some technical controls remain in English.
-- Hindi Writer handles formatted documents. Type hum hai kon? to get हम हैं कौन? Choose English for literal English content. Ctrl+/ toggles modes. A pending Roman word at the caret is committed before saving or exporting in Hindi mode. Esc keeps the current spelling. Verify the preview, particularly when mixing languages.
+- Hindi Writer handles formatted documents. Type hum hai kon? to get हम हैं कौन? Choose English for literal English content. Ctrl+/ toggles modes. The last pending Roman word is committed before saving or exporting in Hindi mode. Esc keeps the current spelling. Verify the preview, particularly when mixing languages.
 - Save updates the current document. Save copy creates a separate document. Save as prompts for a new name. Ctrl+S saves, Ctrl+Shift+S saves as, Ctrl+O opens the document selector, Ctrl+N starts a new draft, Ctrl+P prints. Some browsers reserve shortcuts. Use Tools to restore an earlier saved version, then Save to commit. Up to five prior versions are retained.
 - Page layout includes A4 margins, selection styling, editable tables and local images. A4 preview shows the writing width. Use Print / PDF for native browser pagination and selectable text. PDF downloads rendered pages as images. Word downloads a DOCX. Font substitution, wide tables, oversized images and pagination may vary. Check the final file before submitting official documents.
 - Tools includes 12 editable example templates, three bundled Hindi fonts, find and replace within formatting runs, digits, rupees, shortcuts and image OCR. Use clear printed images and review errors. Examples include /sv, /kr, /dh, /av, /ref and /date followed by Space.

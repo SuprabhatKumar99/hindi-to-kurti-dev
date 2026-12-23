@@ -154,7 +154,14 @@ export default function Studio() {
     selection = useRef<string[]>([]),
     autoref = useRef(false);
   const pasting = useRef(false);
+  const pending = useRef<{ pos: number; word: string } | null>(null);
   const editor = useEditor({
+    onUpdate({ editor: current, transaction }) {
+      if (!transaction.docChanged) return;
+      const { selection } = current.state;
+      const word = mode.current && selection.empty && romanAt(selection.$from);
+      pending.current = word ? { pos: selection.from, word } : null;
+    },
     extensions: [
       StarterKit.configure({ heading: { levels: [1, 2] } }),
       Ghost,
@@ -253,6 +260,7 @@ export default function Studio() {
           romanAt(point);
         if (roman) {
           if (e.key === 'Escape') {
+            pending.current = null;
             skip.current = point.pos;
             dismiss(point.pos);
             selection.current = [];
@@ -494,8 +502,28 @@ export default function Studio() {
     text = ed.getText(),
     out = amount(num, money);
   function finish() {
-    if (mode.current && skip.current !== ed.state.selection.from)
+    const last = pending.current;
+    if (
+      !mode.current ||
+      !last ||
+      ed.view.composing ||
+      last.pos > ed.state.doc.content.size
+    )
+      return;
+    const point = ed.state.doc.resolve(last.pos);
+    if (romanAt(point) !== last.word) return;
+    if (ed.state.selection.empty && last.pos === ed.state.selection.from)
       commit(ed.view, '');
+    else {
+      const chosen = optionsFor(
+        last.word,
+        point.parent.textBetween(0, point.parentOffset, '', '\n'),
+      )[0];
+      ed.view.dispatch(
+        ed.state.tr.insertText(chosen, last.pos - last.word.length, last.pos),
+      );
+    }
+    pending.current = null;
   }
   function openDoc(d: Doc) {
     if (!setDocument(d.text, d.title, d.rich)) return;
@@ -567,6 +595,7 @@ export default function Studio() {
       window.print();
     }
     if (k === '/') {
+      pending.current = null;
       mode.current = !mode.current;
       setPhonetic(mode.current);
       ed.view.focus();
@@ -599,6 +628,7 @@ export default function Studio() {
       true,
     );
     link(null);
+    pending.current = null;
     name(t);
     tell('Draft opened');
     return true;
@@ -762,6 +792,7 @@ export default function Studio() {
           <button
             aria-pressed={!phonetic}
             onClick={() => {
+              pending.current = null;
               mode.current = false;
               setPhonetic(false);
               ed.view.focus();

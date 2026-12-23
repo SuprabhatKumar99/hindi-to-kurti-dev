@@ -5,3 +5,9 @@ Open Typing Workspace, choose English to Hindi, type namaste and select a candid
 Choose Suggestions only, open Review suggestions, and select a replacement. Add valid names to the personal dictionary. Automatic (limited) applies four curated pairs on direct Unicode word commitment. Use the existing Undo control to revert. Legacy mode is review-only. The dictionary is small and suggestions may be wrong; proofread official documents.
 
 Spelling review: use Suggestions only for official documents. Open Personal dictionary to add, delete, reset, import or export Hindi words. Ignore once lasts until the text changes. Complete document backups include personal spelling words. Automatic phonetic correction is experimental and limited to default fallback candidates committed with Space.
+
+## Experimental Phase 8
+Type pradha or aave in phonetic mode and explicitly select a completion. After committing Hindi text with a space, matching curated phrases may appear as clickable suggestions. These are not corpus predictions.
+
+### Intelligent typing follow-up
+Open Intelligent typing settings beneath the phonetic editor to toggle autocomplete, prediction, phrases, completion hints, learning and Tab acceptance. Reset learned usage clears accepted-suggestion statistics (not the separate transliteration dictionary). Predictions are curated, not corpus-trained.

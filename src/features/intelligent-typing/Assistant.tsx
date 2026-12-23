@@ -1,0 +1,474 @@
+import {
+  useEffect,
+  useRef,
+  useState,
+  type RefObject,
+  type KeyboardEvent,
+} from 'react';
+import {
+  settings,
+  saveSettings,
+  readUsage,
+  writeUsage,
+  customPhrases,
+  savePhrases,
+  restore,
+  profile,
+  type Usage,
+} from './preferences';
+import { repository } from '../transliteration/dictionary/repository';
+import {
+  compositionAt,
+  candidates,
+  transliterate,
+} from '../transliteration/engine';
+import { HighlightedEditor } from '../spellcheck/HighlightedEditor';
+import { loadPersonal } from '../spellcheck/personal';
+import { autoCorrect, type Mode } from '../spellcheck/engine';
+import { unicodeToKrutiDev, krutiDevToUnicode } from '../converter/engine';
+import { download } from '../documents/export';
+import { rank } from './rank';
+type Props = {
+  value: string;
+  change: (s: string) => void;
+  size: number;
+  undo: () => void;
+  redo: () => void;
+  onPreview: (s: string) => void;
+  spellMode: Mode;
+  kind: 'phonetic' | 'unicode' | 'kruti';
+  editorRef: RefObject<HTMLTextAreaElement | null>;
+  directKey: (e: KeyboardEvent<HTMLTextAreaElement>) => void;
+};
+export function Assistant({
+  value,
+  change,
+  size,
+  undo,
+  redo,
+  onPreview,
+  spellMode,
+  kind,
+  editorRef: ref,
+  directKey,
+}: Props) {
+  const phon = kind === 'phonetic',
+    legacy = kind === 'kruti';
+  const [config, setConfig] = useState(settings),
+    [custom, setCustom] = useState(customPhrases),
+    [draft, setDraft] = useState(''),
+    [editing, setEditing] = useState(-1);
+  const [usage, setUsage] = useState<Usage>({}),
+    [personal, setPersonal] = useState(repository.load),
+    [spelling, setSpelling] = useState(loadPersonal);
+  const [cursor, setCursor] = useState(value.length),
+    [selected, select] = useState(0),
+    [paused, pause] = useState(false),
+    [english, toggle] = useState(false),
+    [ime, setIme] = useState(false);
+  const [status, message] = useState(''),
+    [failed, fail] = useState(false);
+  const worker = useRef<Worker | null>(null),
+    seq = useRef(0);
+  const [answer, show] = useState<{ key: string; list: string[] }>({
+    key: '',
+    list: [],
+  });
+  useEffect(() => {
+    const refresh = () => {
+      setPersonal(repository.load());
+      setSpelling(loadPersonal());
+    };
+    window.addEventListener('hinditype-dictionary', refresh);
+    window.addEventListener('hinditype-spelling-change', refresh);
+    void readUsage()
+      .then(setUsage)
+      .catch(() => message('Learning storage unavailable'));
+    try {
+      const w = new Worker(new URL('./language.worker.ts', import.meta.url), {
+        type: 'module',
+      });
+      worker.current = w;
+      w.onerror = () => fail(true);
+      w.postMessage({ base: new URL('./', document.baseURI).href });
+    } catch {
+      fail(true);
+    }
+    return () => {
+      worker.current?.terminate();
+      window.removeEventListener('hinditype-dictionary', refresh);
+      window.removeEventListener('hinditype-spelling-change', refresh);
+    };
+  }, []);
+  const left = value.slice(0, cursor),
+    right = value.slice(cursor);
+  const blocked =
+    paused ||
+    english ||
+    ime ||
+    left.lastIndexOf('[[') > left.lastIndexOf(']]') ||
+    cursor > value.length;
+  const comp = phon && !blocked ? compositionAt(value, cursor) : null;
+  const raw =
+    comp?.word ??
+    (phon
+      ? ''
+      : (left.match(legacy ? /\S+$/u : /[\p{Script=Devanagari}]+$/u)?.[0] ??
+        ''));
+  const start = comp?.start ?? cursor - raw.length,
+    end = comp?.end ?? cursor;
+  const decode = (s: string) => (legacy ? krutiDevToUnicode(s).text : s);
+  const encode = (s: string) => (legacy ? unicodeToKrutiDev(s).text : s);
+  const prefix = decode(raw),
+    context =
+      decode(value.slice(Math.max(0, start - 300), start))
+        .split(/[।!?\n]/)
+        .at(-1) ?? '';
+  const enabled =
+    !blocked &&
+    (!!comp ||
+      ((!right || /^\s/.test(right)) &&
+        (!!prefix || (/\s$/.test(left) && !!context.trim()))));
+  const composingRoman = !!comp;
+  const base = comp ? candidates(raw, personal) : [];
+  const key = JSON.stringify([
+    cursor,
+    raw,
+    context,
+    enabled,
+    config,
+    custom,
+    composingRoman,
+  ]);
+  useEffect(() => {
+    const id = ++seq.current;
+    if (!enabled) return;
+    const q = {
+      prefix,
+      context,
+      config,
+      custom,
+      personal,
+      usage,
+      spelling,
+      exact: composingRoman ? candidates(raw, personal).map((c) => c.text) : [],
+    };
+    const w = worker.current;
+    if (!w || failed) {
+      show({ key, list: rank([], {}, q) });
+      return;
+    }
+    w.onmessage = ({ data }) => {
+      if (data.error) fail(true);
+      else if (data.id === seq.current) show({ key, list: data.list });
+    };
+    w.postMessage({ id, q });
+  }, [
+    key,
+    enabled,
+    prefix,
+    context,
+    config,
+    custom,
+    personal,
+    usage,
+    spelling,
+    failed,
+    raw,
+    composingRoman,
+  ]);
+  const options =
+    enabled && answer.key === key
+      ? answer.list
+      : base.map((c) => c.text).slice(0, config.limit);
+  const chosen = options[selected] ?? options[0];
+  useEffect(() => {
+    if (phon)
+      onPreview(
+        (composingRoman && chosen
+          ? value.slice(0, start) + chosen + value.slice(end)
+          : value
+        ).replace(/\[\[([\s\S]*?)\]\]/gu, '$1'),
+      );
+  }, [phon, value, chosen, start, end, composingRoman, onPreview]);
+  function learn(w: string) {
+    if (config.learning && w.length <= 200 && /^[\u0900-\u097f ]+$/u.test(w))
+      void writeUsage(w)
+        .then(readUsage)
+        .then(setUsage)
+        .catch(() => message('Could not save learning'));
+  }
+  function insert(text: string, a: number, b: number) {
+    const pos = a + text.length;
+    change(value.slice(0, a) + text + value.slice(b));
+    setCursor(pos);
+    select(0);
+    pause(!/\s$/.test(text));
+    requestAnimationFrame(() => {
+      ref.current?.focus();
+      ref.current?.setSelectionRange(pos, pos);
+    });
+  }
+  function accept(w: string, space = false) {
+    const source = base.find((c) => c.text === w)?.source;
+    if (space && spellMode === 'automatic' && source === 'phonetic')
+      w = autoCorrect(w, spelling).text;
+    if (source !== 'literal') learn(w);
+    if (
+      comp &&
+      config.learning &&
+      source &&
+      source !== 'literal' &&
+      raw.length <= 100
+    ) {
+      try {
+        repository.save({ ...personal, [raw.toLowerCase()]: w });
+      } catch {
+        message('Could not save mapping');
+      }
+    }
+    insert(encode(w) + (space || (!raw && !right) ? ' ' : ''), start, end);
+  }
+  function keydown(e: KeyboardEvent<HTMLTextAreaElement>) {
+    if (ime || e.nativeEvent.isComposing) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) {
+      if (!phon) directKey(e);
+      else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+        e.preventDefault();
+        if (e.shiftKey) redo();
+        else undo();
+      }
+      return;
+    }
+    if (chosen && e.key === 'Escape') {
+      e.preventDefault();
+      e.stopPropagation();
+      pause(true);
+      return;
+    }
+    if (chosen && ['ArrowUp', 'ArrowDown'].includes(e.key)) {
+      e.preventDefault();
+      select(
+        (selected + (e.key === 'ArrowDown' ? 1 : -1) + options.length) %
+          options.length,
+      );
+      return;
+    }
+    if (
+      chosen &&
+      ((config.tab && e.key === 'Tab') ||
+        (comp && ['Enter', ' '].includes(e.key)))
+    ) {
+      e.preventDefault();
+      accept(chosen, e.key === ' ');
+      return;
+    }
+    if (!phon) {
+      if (!blocked && [' ', 'Enter'].includes(e.key) && prefix) learn(prefix);
+      directKey(e);
+    }
+  }
+  const ghost =
+    chosen && config.ghost && !right && end === cursor
+      ? encode(chosen).startsWith(raw)
+        ? encode(chosen).slice(raw.length)
+        : ' → ' + encode(chosen)
+      : '';
+  function update(next: string[]) {
+    try {
+      savePhrases(next);
+      setCustom(customPhrases());
+      setDraft('');
+      setEditing(-1);
+      message('Saved');
+    } catch (e) {
+      message(String(e));
+    }
+  }
+  return (
+    <div style={{ minWidth: 0 }}>
+      {phon && (
+        <button
+          aria-pressed={english}
+          onClick={() => {
+            toggle(!english);
+            pause(false);
+          }}
+        >
+          {english ? 'English passthrough' : 'Hindi phonetic'} · toggle
+        </button>
+      )}
+      <HighlightedEditor
+        ghost={ghost}
+        editorRef={ref}
+        mode={legacy ? 'disabled' : spellMode}
+        aria-label="Source text"
+        aria-autocomplete="both"
+        spellCheck={false}
+        style={{ fontSize: size }}
+        value={value}
+        onCompositionStart={() => setIme(true)}
+        onCompositionEnd={() => setIme(false)}
+        onSelect={(e) => {
+          const t = e.currentTarget;
+          setCursor(t.selectionStart);
+          select(0);
+          if (t.selectionStart !== t.selectionEnd) pause(true);
+          else if (cursor !== t.selectionStart) pause(false);
+        }}
+        onChange={(e) => {
+          change(e.target.value);
+          setCursor(e.target.selectionStart);
+          pause(false);
+          select(0);
+        }}
+        onPaste={(e) => {
+          if (!phon || english) return;
+          e.preventDefault();
+          insert(
+            transliterate(e.clipboardData.getData('text'), personal),
+            e.currentTarget.selectionStart,
+            e.currentTarget.selectionEnd,
+          );
+        }}
+        onKeyDown={keydown}
+      />
+      {options.length > 0 && (
+        <div role="listbox" aria-label="Hindi candidates" className="toolbar">
+          {options.map((w) => (
+            <button
+              type="button"
+              role="option"
+              aria-selected={chosen === w}
+              style={
+                chosen === w ? { background: '#245b52', color: 'white' } : {}
+              }
+              key={w}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => accept(w)}
+            >
+              {w}
+            </button>
+          ))}
+        </div>
+      )}
+      <small>
+        {phon ? 'Space commits · Enter selects · ' : ''}↑ ↓ choose · Tab accepts
+        · Esc dismisses
+      </small>
+      {failed && <p>Language files unavailable. Using built-in suggestions.</p>}
+      <details>
+        <summary>Intelligent typing settings</summary>
+        {(
+          [
+            'autocomplete',
+            'prediction',
+            'phrases',
+            'ghost',
+            'learning',
+            'tab',
+          ] as const
+        ).map((k) => (
+          <label key={k} style={{ display: 'block' }}>
+            <input
+              type="checkbox"
+              checked={config[k]}
+              onChange={() => {
+                const next = { ...config, [k]: !config[k] };
+                setConfig(next);
+                try {
+                  saveSettings(next);
+                } catch {
+                  message('Settings could not be saved');
+                }
+              }}
+            />
+            {k}
+          </label>
+        ))}
+        <h4>Custom phrases</h4>
+        <input
+          aria-label="Hindi phrase"
+          placeholder="सादर धन्यवाद"
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+        />
+        <button
+          onClick={() => {
+            const next = [...custom];
+            next[editing < 0 ? next.length : editing] = draft
+              .trim()
+              .replace(/\s+/g, ' ');
+            update(next);
+          }}
+        >
+          {editing < 0 ? 'Add phrase' : 'Save phrase'}
+        </button>
+        {custom.map((p, i) => (
+          <div key={p}>
+            {p}{' '}
+            <button
+              onClick={() => {
+                setDraft(p);
+                setEditing(i);
+              }}
+            >
+              Edit
+            </button>
+            <button onClick={() => update(custom.filter((x) => x !== p))}>
+              Delete
+            </button>
+          </div>
+        ))}
+        <button
+          onClick={() =>
+            void writeUsage()
+              .then(() => setUsage({}))
+              .catch((e) => message(String(e)))
+          }
+        >
+          Reset learned usage
+        </button>
+        <button
+          onClick={() =>
+            void profile()
+              .then((p) =>
+                download(
+                  new Blob([JSON.stringify(p)], { type: 'application/json' }),
+                  'typing-profile.json',
+                ),
+              )
+              .catch((e) => message(String(e)))
+          }
+        >
+          Export preferences
+        </button>
+        <label>
+          Import and replace preferences{' '}
+          <input
+            type="file"
+            accept=".json"
+            onChange={async (e) => {
+              const file = e.target.files?.[0];
+              e.target.value = '';
+              if (!file) return;
+              try {
+                if (file.size > 20000000) throw Error('File too large');
+                const p = await restore(JSON.parse(await file.text()));
+                setConfig(p.config);
+                setUsage(p.usage);
+                setCustom(p.custom);
+                setEditing(-1);
+                setDraft('');
+                message('Preferences restored');
+              } catch (err) {
+                message(String(err));
+              }
+            }}
+          />
+        </label>
+        <p role="status">{status}</p>
+      </details>
+    </div>
+  );
+}

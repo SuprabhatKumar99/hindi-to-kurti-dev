@@ -1,0 +1,89 @@
+import { complete, predict, phrases } from './engine';
+import { rankUsage, type Usage, type TypingSettings } from './preferences';
+import { fallback } from '../transliteration/engine';
+export type Model = Record<string, Record<string, number>>;
+export type Query = {
+  prefix: string;
+  context: string;
+  config: TypingSettings;
+  custom: string[];
+  usage: Usage;
+  personal: Record<string, string>;
+  exact: string[];
+  spelling: string[];
+};
+export function rank(words: string[], grams: Model, q: Query) {
+  const { config: c, usage, personal, exact } = q;
+  const prefix = q.prefix.normalize().toLowerCase();
+  const roman = /^[a-z]+$/.test(prefix);
+  const key = roman ? fallback(prefix) : prefix;
+  const history = q.context.normalize().trim().split(/\s+/).slice(-2);
+  const uni = grams[''] ?? {},
+    bi = grams[history.at(-1) ?? ' '] ?? {},
+    tri = history.length === 2 ? (grams[history.join(' ')] ?? {}) : {};
+  const scores = new Map<string, number>();
+  function offer(w: string, bonus = 0, force = false) {
+    if (
+      !w ||
+      (!force && prefix && !w.startsWith(key)) ||
+      (!roman && w === prefix)
+    )
+      return;
+    const first = w.split(' ')[0];
+    const s =
+      bonus +
+      Math.log1p(uni[first] ?? 0) +
+      3 * Math.log1p(bi[first] ?? 0) +
+      6 * Math.log1p(tri[first] ?? 0) +
+      (c.learning ? 8 * rankUsage(w, usage) : 0) -
+      first.length * 0.12;
+    if (s > (scores.get(w) ?? -Infinity)) scores.set(w, s);
+  }
+  if (prefix && c.autocomplete) {
+    let l = 0,
+      r = words.length;
+    while (l < r) {
+      const m = (l + r) >> 1;
+      if (words[m] < key) l = m + 1;
+      else r = m;
+    }
+    for (; l < words.length && words[l].startsWith(key); l++) offer(words[l]);
+    for (const w of complete(prefix, personal, 100)) offer(w, 4, true);
+    for (const w of q.spelling) offer(w, 6);
+    for (const [r, w] of Object.entries(personal))
+      if (r.startsWith(prefix) || w.startsWith(key)) offer(w, 9, true);
+  }
+  if ((prefix && c.autocomplete) || (!prefix && c.prediction)) {
+    for (const w of Object.keys(bi)) offer(w);
+    for (const w of Object.keys(tri)) offer(w);
+    for (const w of predict(q.context)) {
+      const matched = phrases.some((p) =>
+        (' ' + p + ' ').includes(' ' + history.join(' ') + ' ' + w + ' '),
+      );
+      offer(w, matched ? 32 : 2);
+    }
+    if (c.learning)
+      for (const w of Object.keys(usage))
+        if (!w.includes(' ') || c.phrases) offer(w);
+  }
+  if (c.phrases && (!prefix || c.autocomplete)) {
+    for (const p of [...phrases, ...q.custom]) {
+      const parts = p.split(' '),
+        ctx = q.context.trim().split(/\s+/);
+      for (let n = Math.min(ctx.length, parts.length - 1); n >= 0; n--) {
+        if (n && ctx.slice(-n).join(' ') !== parts.slice(0, n).join(' '))
+          continue;
+        if (n || prefix)
+          offer(parts.slice(n).join(' '), q.custom.includes(p) ? 38 : 16);
+        break;
+      }
+    }
+  }
+  exact.forEach((w, i) =>
+    offer(w, (personal[prefix] === w ? 100 : w === prefix ? 10 : 55) - i, true),
+  );
+  return [...scores]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, c.limit)
+    .map(([w]) => w);
+}

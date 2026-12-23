@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- accepts CommonJS modules from CLI */
 const {candidates,transliterate}=require(process.argv[2]);
 const {vocabulary}=require(process.argv[3]);
 const sentences=`mera bharat mahan hai|मेरा भारत महान है

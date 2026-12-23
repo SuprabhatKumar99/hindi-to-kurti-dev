@@ -23,7 +23,8 @@ export function krutiDevToUnicode(input:string):ConversionResult {
   if(!part)continue;
   if(part.startsWith('[[')&&part.endsWith(']]')){runs.push({text:part.slice(2,-2),font:'plain'});continue;}
   const report=convertWithReport(part,'kruti-to-unicode',{keepEnglish:false});
-  const converted=toUnicode(part,{keepEnglish:false});
+  const question=part.match(/\?(?=\s*$)/u);
+  const converted=question?toUnicode(part.slice(0,question.index),{keepEnglish:false})+part.slice(question.index):toUnicode(part,{keepEnglish:false});
   // Report shape is upstream-owned; retain textual diagnostics without assuming item schema.
   for(const item of report.unknown ?? [])unknown.add(typeof item==='string'?item:JSON.stringify(item));
   runs.push({text:converted,font:'plain'});

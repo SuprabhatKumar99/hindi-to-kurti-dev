@@ -1,0 +1,6 @@
+npm ci: 1
+npm run lint: 127
+npm run typecheck: 2
+npm run test: 127
+npm run build: 2
+npm run test:e2e: 1

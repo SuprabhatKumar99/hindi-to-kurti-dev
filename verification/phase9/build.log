@@ -1,0 +1,21 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> hinditype@0.6.0 build
+> tsc --noEmit && vite build && node scripts/pwa.mjs
+
+vite v6.3.5 building for production...
+transforming...
+✓ 1670 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                            0.74 kB │ gzip:   0.43 kB
+dist/assets/language.worker-CSf-6k34.js   13.23 kB
+dist/assets/index-Bc73JWJF.css            12.42 kB │ gzip:   3.55 kB
+dist/assets/index-BlRiMTA8.js            704.30 kB │ gzip: 226.90 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 6.38s
+PWA precache: 9 assets e817b220dc05799e

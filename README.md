@@ -1,44 +1,29 @@
-# HindiType — Phase 1
-Local-first Hindi typing workspace prototype. No backend or API.
+# HindiType • Phase 9
 
-## Start
-Use Node.js 22 and npm 10 or newer.
+An offline-capable local Hindi typing workspace. Start with Node 22 or 24 and npm. Open a terminal in this folder.
 
 ```sh
-npm install
+npm ci
 npm run dev
-npm run lint
-npm run typecheck
-npm test
-npm run build
 ```
-Commit the generated package-lock.json after installation. Subsequent installations should use npm ci. Dependency versions are pinned but have not been resolved in the delivery environment.
 
-## Scope
-Three independent source buffers, session-only editing, undo/redo, copy, clear, font sizing, adjustable panel proportions, full-screen workspace, persistent theme and navigation. Sample outputs appear only for the exact demonstration source. Direct Unicode or legacy input is displayed without conversion. Install a legitimately obtained Kruti Dev 010 font locally for the legacy preview; otherwise the preview explicitly shows a Unicode reference when available. Clipboard requires a secure context such as localhost. Word export, conversion, practice and document storage are deferred. Reloading loses drafts. Character count measures Unicode code points, not grapheme clusters.
+Open the local address Vite prints. For the offline version use npm run build followed by npm run preview. The ready-built dist folder can also be served with python -m http.server 8080 --directory dist on localhost. Opening index.html directly from disk will prevent worker and service worker operation. Allow the first online load to finish before going offline.
 
-## Architecture
-Feature-based workspace, shared editor and UI components, history hook, sample fixtures and typed future service contracts in src/types. Empty feature directories are reserved for later implementation. Hash routing supports static hosting. Responsive CSS stacks panels on narrow screens. No font files are distributed.
+**Noncommercial corpus included.** Read DICTIONARY-LICENSING.md before deploying or sharing. The older numbered reports and original guidance describe previous releases.
 
-## Phase 2 provisional integration
-Run npm install, npm run lint, npm run typecheck, npm test, npm run build and npm run bench. See PHASE-2-REPORT.md and MAPPING-SOURCES.md. Select Unicode or Kruti mode for live conversion. Reverse input treats unmarked text as legacy; wrap literal English in [[...]]. Import a legally obtained Kruti Dev 010 font for preview. No font is bundled. Do not apply Kruti Dev to mixed English runs in Word. Phase 2 is not yet acceptance-tested.
+## Try it
 
-## Phase 3 (provisional)
-Type Roman Hindi in the phonetic editor; Space commits, Enter selects, arrows navigate, Escape dismisses. Use English toggle for literal typing, or [[literal text]] for protected preview spans. Settings contains personal dictionary JSON import/export. See PHASE-3-REPORT.md for evaluation and verification blockers. No external transliteration service is used.
+- English to Hindi accepts Roman input. Type namaste and press Space. Use double square brackets to protect English.
+- Unicode Hindi accepts direct Hindi input. Type विश्वविद्या and press Tab to accept the highlighted suggestion. The pale inline text appears at the end of the source and stays outside document content until accepted. For replacements it shows an arrow and the proposed word. In the middle of a document, use the suggestion buttons.
+- Kruti Dev 010 accepts encoded input. Type Hkkj and select भारत to insert Hkkjr. Import your licensed Kruti Dev 010 font for the rendered preview. The encoder can interpret punctuation ambiguously. A final question mark is treated as punctuation.
+- Use up/down arrows to select, Escape to dismiss and Tab to accept. Open Intelligent typing settings below the source to control predictions, ghost text and learning. Add, edit or delete Hindi phrases of at least two words. Try सादर धन्यवाद मित्र and enter सादर followed by a space.
+- Export preferences for a portable JSON profile. Import replaces local typing settings, phrases, learned usage, personal spelling and transliteration mappings. Reset learned usage clears frequency history only. Disable learning to stop new learning. Saved mappings remain available.
+- My documents → Backup all saved documents includes that profile. Import creates document copies and restores included preferences. Older version 1 backups remain readable. Backups contain private text in plain JSON. Keep them secure. Storage is local to the browser and origin. Full imports are not transactional across browser stores.
 
-## Phase 4
-Keyboard Reference and Typing Practice are now available. Import a legally obtained Kruti Dev 010 font for glyph display. Reverse lookup depends on the unverified Phase 2 adapter. See PHASE-4-REPORT.md for limitations and test status.
+## Rebuild and verify
 
-## Phase 5 (provisional)
-Use My Documents to create, edit, save, import and export local documents. Workspace can save a Unicode snapshot. Browser storage can be cleared; back up regularly. Install dependencies and run lint, typecheck, test and build before use. See PHASE-5-REPORT.md for incomplete features and verification blockers. Kruti Dev exports require the recipient to install the font; no font is bundled.
+The production app reads public/words.txt and public/grams.json through a module worker. Both are precached for offline use. The worker ranks exact transliterations, prefix matches, contextual counts, curated and personal phrases, and decaying usage. Initial suggestions use the small built-in vocabulary while the worker loads. The original spelling review uses its own smaller correction list.
 
-## Phase 6 provisional release
-See PHASE-6-REPORT.md, USER_GUIDE.md, DEPLOYMENT.md, PRIVACY.md, TEST_REPORT.md and KNOWN_LIMITATIONS.md. Generate and commit a real npm lockfile before CI. Production build and browser acceptance remain blocked. No public deployment performed.
+Run python scripts/train.py from this folder with Python 3.10+ to regenerate assets. Input is one UTF-8 sentence per line. Only training text contributes to counts. The expander handles the supplied single-character flags, strip and add instructions, conditions, cross-products and a second suffix level. It is specific to this dictionary and does not implement every Hunspell directive.
 
-## Phase 7 preview
-See [PHASE-7-REPORT.md](PHASE-7-REPORT.md) for scope and blockers. Suggestions are default; automatic mode is limited to curated pairs in direct Unicode input. Review suggestions before official use.
-
-### GitHub Pages
-Generate and commit a lockfile (`npm install --package-lock-only`), then run `npm ci` and the verification scripts. Push to GitHub. Under Settings → Pages choose GitHub Actions; under Settings → Secrets and variables → Actions → Variables set `ENABLE_PAGES_DEPLOY` to `true`. Run the existing workflow manually. Deployment occurs only after verification succeeds. A public repository can use free Pages; locally stored documents are not uploaded. The application itself is publicly accessible on public Pages.
-
-Phase 7 follow-up: personal spelling words are included in complete JSON backups; review is available in saved documents. Highlighting and phonetic autocorrection are experimental pending browser verification. See PHASE-7-REPORT.md and DICTIONARY-LICENSING.md.
+Run npm test, npm run lint and npm run build. See verification/phase9 for recorded results. For browser checks run npx playwright install chromium, serve dist at http://127.0.0.1:4382 using python -m http.server 4382 --directory dist and run node scripts/browser-smoke.mjs from a second terminal. The CHROME environment variable optionally specifies a Chromium executable. The separate Playwright suite uses npm run test:e2e with its configured browsers installed.

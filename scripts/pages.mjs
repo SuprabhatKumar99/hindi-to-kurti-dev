@@ -15,6 +15,7 @@ const server = createServer(async (req, res) => {
         'Content-Type':
           {
             '.js': 'application/javascript',
+            '.mjs': 'application/javascript',
             '.html': 'text/html',
             '.css': 'text/css',
             '.webmanifest': 'application/manifest+json',

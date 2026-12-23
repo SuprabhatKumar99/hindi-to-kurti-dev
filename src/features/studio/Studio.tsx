@@ -1045,7 +1045,7 @@ export default function Studio() {
               }}
             >
               <option value="">
-                {hi ? '१२ कार्यालय प्रारूप' : '12 office templates'}
+                {hi ? '१३ कार्यालय प्रारूप' : '13 office templates'}
               </option>
               {Object.keys(letters).map((t) => (
                 <option key={t}>{t}</option>
@@ -1086,7 +1086,7 @@ export default function Studio() {
           </details>
           <details open={panel === 'ocr'}>
             <summary>
-              {hi ? 'चित्र से हिंदी · OCR' : 'Image to Hindi · OCR'}
+              {hi ? 'पीडीएफ, वर्ड और चित्र से हिंदी · OCR' : 'PDF, Word & Image to Hindi · OCR'}
             </summary>
             <Ocr insert={insert} />
           </details>

@@ -419,3 +419,6 @@
     font-size: 17px;
   }
 }
+.officeImport{display:grid;min-width:0;gap:.65rem;overflow-wrap:anywhere}
+.officeImport :is(input[type=file],textarea,select){max-width:100%;min-width:0;width:100%}
+.officeImport textarea{padding:.65rem;line-height:1.6;font-size:17px}

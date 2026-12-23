@@ -1,4 +1,6 @@
-# HindiType 1.3 • Offline Hindi office MVP
+# HindiType 1.4 • Offline Hindi office MVP
+[PDF, Word and image import guide](IMPORT.md)
+
 
 [Deploy to GitHub Pages](DEPLOYMENT.md) · [Asset licences](DICTIONARY-LICENSING.md) · [Verification](RELEASE.md)
 
@@ -21,7 +23,7 @@ Open the localhost link. Do not open index.html as a file. For development use n
 - Hindi Writer handles formatted documents. Type hum hai kon? to get हम हैं कौन? Choose English for literal English content. Ctrl+/ toggles modes. The last pending Roman word is committed before saving or exporting in Hindi mode. Esc keeps the current spelling. Verify the preview, particularly when mixing languages.
 - Save updates the current document. Save copy creates a separate document. Save as prompts for a new name. Ctrl+S saves, Ctrl+Shift+S saves as, Ctrl+O opens the document selector, Ctrl+N starts a new draft, Ctrl+P prints. Some browsers reserve shortcuts. Use Tools to restore an earlier saved version, then Save to commit. Up to five prior versions are retained.
 - Page layout includes A4 margins, selection styling, editable tables and local images. A4 preview shows the writing width. Use Print / PDF for native browser pagination and selectable text. PDF downloads rendered pages as images. Word downloads a DOCX. Font substitution, wide tables, oversized images and pagination may vary. Check the final file before submitting official documents.
-- Tools includes 12 editable example templates, three bundled Hindi fonts, find and replace within formatting runs, digits, rupees, shortcuts and image OCR. Use clear printed images and review errors. Examples include /sv, /kr, /dh, /av, /ref and /date followed by Space.
+- Tools includes 13 editable example templates, three bundled Hindi fonts, find and replace within formatting runs, digits, rupees, shortcuts and image OCR. Use clear printed images and review errors. Examples include /sv, /kr, /dh, /av, /ref and /date followed by Space.
 - My Documents handles saved copies, trash and backups. Open rich text in Writer for editing. Restore JSON backups as new copies, including draft snapshots. Importing a full backup replaces included typing preferences. Keep exported files private. Backup and import limits are 100 MB and 10,000 documents plus drafts combined. Settings allows pausing usage learning and clearing usage.
 - Unsaved working copies use localStorage. Saved documents and versions use IndexedDB. Large documents or many images can exceed draft storage. Use Save and keep external backups. The app does not synchronize between devices or tabs. If a revision conflict appears, use Save copy.
 

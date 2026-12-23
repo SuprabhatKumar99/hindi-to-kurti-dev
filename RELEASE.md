@@ -1,3 +1,9 @@
+# HindiType 1.4 • Offline office import
+
+See [IMPORT.md](IMPORT.md) for instructions. This version adds PDF text extraction and scanned-page OCR, DOCX body import, font selection and a transport office reply template. The static bundle is about 29 MB. Both CI jobs use Ubuntu 24.04. Enable Pages with GitHub Actions in the repository.
+
+Offline Chromium recovered 1,051 characters from a one-page private test scan. The printed heading and recipient were recognizable, but the handwritten reference and date were unreliable. Character count is not an accuracy score. The source PDF and its recognized contents are excluded. The synthetic mixed-script Word test checks that a Latin registration code and Hindi survive a Kruti Dev 010 DOCX export and reimport. Actual Word rendering depends on installed fonts. See verification/v14 for checks.
+
 # HindiType 1.3 • Product review and release notes
 
 This beta is prepared for GitHub Pages. No remote repository has been modified. The production build is static, uses relative URLs and hash routes, and caches application assets under its service worker scope. The initial unpacked deployment is about 28 MB. Vite reports a main JavaScript chunk above its 500 kB recommendation.

@@ -10,7 +10,7 @@
 git init -b main
 git add .
 git status
-git commit -m "Release HindiType offline MVP 1.3"
+git commit -m "Release HindiType offline MVP 1.4"
 git remote add origin https://github.com/YOUR_USERNAME/HindiType.git
 git push -u origin main
 ```

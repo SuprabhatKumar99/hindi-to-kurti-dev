@@ -13,7 +13,7 @@ export async function word(doc: Doc, legacy: boolean): Promise<Blob> {
   const f = doc.format;
   const children = doc.text.split(/\r?\n/u).map((line) => {
     const result = legacy ? unicodeToKrutiDev(line) : null;
-    if (result?.unsupportedCharacters.length)
+    if (result?.unsupportedCharacters.some(c => /[ऀ-ॿ]/u.test(c)))
       throw Error(
         'Unsupported characters: ' + result.unsupportedCharacters.join(' '),
       );

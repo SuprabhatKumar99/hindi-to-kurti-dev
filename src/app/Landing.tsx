@@ -52,16 +52,16 @@ export function Landing({ hi, toggle }: { hi: boolean; toggle: () => void }) {
       '#/studio?panel=templates',
       'Letters & forms',
       'पत्र और आवेदन',
-      'Start with one of 12 editable office templates.',
-      '१२ कार्यालय प्रारूपों में से चुनें।',
+      'Start with one of 13 editable office templates.',
+      '१३ कार्यालय प्रारूपों में से चुनें।',
       FileText,
     ],
     [
       '#/studio?panel=ocr',
-      'Image to text',
-      'चित्र से पाठ',
-      'Extract printed Hindi or English from a photo.',
-      'फ़ोटो से छपी हिंदी या अंग्रेज़ी निकालें।',
+      'PDF, Word & image OCR',
+      'पीडीएफ, वर्ड और चित्र',
+      'Review text and export a Kruti Dev 010 Word file.',
+      'पाठ जाँचें और कृति देव 010 में सहेजें।',
       ScanText,
     ],
     [
@@ -236,14 +236,14 @@ export function Landing({ hi, toggle }: { hi: boolean; toggle: () => void }) {
         <details className="lpRelease">
           <summary>
             {t(
-              'Version 1.3 · Changes and limitations',
-              'संस्करण 1.3 · बदलाव और सीमाएँ',
+              'Version 1.4 · Changes and limitations',
+              'संस्करण 1.4 · बदलाव और सीमाएँ',
             )}
           </summary>
           <p>
             {t(
-              'This release adds the bilingual start page and typing preview, keeps untouched examples out of backups, and fixes saving a pending Hindi word after moving the cursor.',
-              'इस संस्करण में द्विभाषी आरंभ पृष्ठ और टाइपिंग पूर्वावलोकन हैं। नमूना पाठ बैकअप में नहीं जुड़ता और कर्सर हटाने के बाद अंतिम शब्द सहेजने की समस्या ठीक हुई है।',
+              'Import PDF, Word and images locally, review Hindi text and download a Kruti Dev 010 or Unicode Word file.',
+              'पीडीएफ, वर्ड और चित्र से पाठ निकालें और कृति देव 010 या यूनिकोड में सहेजें।',
             )}
           </p>
           <p>
@@ -254,7 +254,7 @@ export function Landing({ hi, toggle }: { hi: boolean; toggle: () => void }) {
           </p>
         </details>
         <div className="lpFooter">
-          <b>HindiType 1.3</b>
+          <b>HindiType 1.4</b>
           <a href="#/practice">{t('Typing practice', 'अभ्यास')}</a>
           <a href="#/help">{t('Help & privacy', 'सहायता और गोपनीयता')}</a>
         </div>

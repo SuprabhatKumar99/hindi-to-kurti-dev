@@ -33,7 +33,7 @@ export function Home({ hi }: { hi: boolean }) {
     .slice(0, 8);
   return (
     <section className="workspace home">
-      <div className="eyebrow">HINDITYPE / 1.8</div>
+      <div className="eyebrow">HINDITYPE / 2.0 Beta</div>
       <h1>{hi ? 'आज क्या लिखना है?' : 'What would you like to write?'}</h1>
       <div className="cards">
         {(
@@ -154,7 +154,7 @@ export function Help() {
   const [note, set] = useState('');
   return (
     <section className="workspace home">
-      <div className="eyebrow">HINDITYPE 1.8 / HELP</div>
+      <div className="eyebrow">HINDITYPE 2.0 Beta / HELP</div>
       <h1>Help & privacy · सहायता</h1>
       <div className="homePanel">
         <h2>Start writing</h2>
@@ -219,7 +219,7 @@ export function Help() {
         <button
           className="tool"
           onClick={() =>
-            download(new Blob(['HindiType 1.8\n' + note]), 'feedback.txt')
+            download(new Blob(['HindiType 2.0 Beta\n' + note]), 'feedback.txt')
           }
         >
           Download feedback

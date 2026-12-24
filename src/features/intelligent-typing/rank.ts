@@ -1,3 +1,4 @@
+import { categories } from './domains';
 import { englishSuggestions, romanMatches } from './bilingual';
 import { complete, predict, phrases } from './engine';
 import { rankUsage, type Usage, type TypingSettings } from './preferences';
@@ -5,6 +6,7 @@ import { fallback } from '../transliteration/engine/fallback';
 export type Model = Record<string, Record<string, number>>;
 export type Query = {
   english?: boolean;
+  domain?: string;
   prefix: string;
   context: string;
   config: TypingSettings;
@@ -30,6 +32,8 @@ export function rank(
   const uni = grams[''] ?? {},
     bi = grams[history.at(-1) ?? ' '] ?? {},
     tri = history.length === 2 ? (grams[history.join(' ')] ?? {}) : {};
+  const topic =
+    q.domain && Object.hasOwn(categories, q.domain) ? categories[q.domain] : [];
   const scores = new Map<string, number>();
   function offer(w: string, bonus = 0, force = false) {
     if (
@@ -41,6 +45,7 @@ export function rank(
     const first = w.split(' ')[0];
     const s =
       bonus +
+      (topic.includes(w) ? 14 : 0) +
       Math.log1p(uni[first] ?? 0) +
       3 * Math.log1p(bi[first] ?? 0) +
       6 * Math.log1p(tri[first] ?? 0) +
@@ -51,6 +56,7 @@ export function rank(
   if (prefix && c.autocomplete) {
     if (roman)
       for (const w of romanMatches(romanData, words, prefix)) offer(w, 7, true);
+    for (const term of topic) offer(term, 8);
     let l = 0,
       r = words.length;
     while (l < r) {
@@ -78,14 +84,26 @@ export function rank(
         if (/[ऀ-ॿ]/u.test(w) && (!w.includes(' ') || c.phrases)) offer(w);
   }
   if (c.phrases && (!prefix || c.autocomplete)) {
-    for (const p of [...phrases, ...q.custom]) {
+    for (const p of [
+      ...phrases,
+      ...topic,
+      ...q.custom,
+      ...(c.learning
+        ? Object.keys(usage).filter(
+            (w) => w.includes(' ') && usage[w].count > 1,
+          )
+        : []),
+    ]) {
       const parts = p.split(' '),
         ctx = q.context.trim().split(/\s+/);
       for (let n = Math.min(ctx.length, parts.length - 1); n >= 0; n--) {
         if (n && ctx.slice(-n).join(' ') !== parts.slice(0, n).join(' '))
           continue;
         if (n || prefix)
-          offer(parts.slice(n).join(' '), q.custom.includes(p) ? 38 : 16);
+          offer(
+            parts.slice(n).join(' '),
+            q.custom.includes(p) ? 38 : topic.includes(p) ? 33 : 16,
+          );
         break;
       }
     }

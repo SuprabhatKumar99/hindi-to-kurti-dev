@@ -17,3 +17,15 @@ public/roman.txt is an index derived from the Hindi list described above, under 
 - Roark, Brian, Lawrence Wolf-Sonkin, Christo Kirov, Sabrina J. Mielke, Cibu Johny, Işin Demirşahin and Keith Hall (2020). Processing South Asian Languages Written in the Latin Script: the Dakshina Dataset. https://aclanthology.org/2020.lrec-1.294/
 - Google Research Dakshina v1.0, https://github.com/google-research-datasets/dakshina . Source archive https://storage.googleapis.com/gresearch/dakshina/dakshina_dataset_v1.0.tar . Original Hindi train and test TSV files under data/dakshina and adapted attested.txt index are distributed under CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ . See public/notices/dakshina.txt. Only the training split is indexed. Changes include filtering, combining alternate spellings, weighting by annotation count and compressing by prefix.
 - The separate native.txt index uses the existing expanded Hindi dictionary under its original GPL-2.0-or-later terms and orders options using the existing Tatoeba unigram counts. See Hindi source files, scripts and credits above. Rebuild both indexes using python scripts/word-forms.py. Neither training nor Python is needed on the deployed site.
+
+## 2.0 local character model
+
+HindiType uses the Dakshina Dataset v1.0 by Google Research, Hindi romanization lexicon.
+Source https://github.com/google-research-datasets/dakshina
+https://storage.googleapis.com/gresearch/dakshina/dakshina_dataset_v1.0.tar
+See Roark et al. (2020), Processing South Asian Languages Written in the Latin Script.
+The original lexicons and the adapted Hindi spelling index are licensed CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+Changes include filtering, combining romanization variants, ranking by counts, grouping by prefix and compressing. No endorsement is implied.
+The 2.0 character model is adapted from the Hindi training lexicon using learned sequence alignments and contextual frequency counts. The model is distributed under CC BY-SA 4.0.
+The transformation is implemented in scripts/train-local.py.

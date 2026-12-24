@@ -1,3 +1,5 @@
+import { blank } from './office';
+import { Header, Footer, PageNumber, PageOrientation } from 'docx';
 import { unicodeToKrutiDev } from '../converter/engine';
 import type { JSONContent } from '@tiptap/react';
 import {
@@ -20,6 +22,8 @@ export async function exportWord(
   size: number,
   line: number,
   margin = 1,
+  office = blank,
+  returnOnly = false,
 ) {
   let children: (Paragraph | Table)[] = [];
   function add(node: JSONContent, prefix = '') {
@@ -123,6 +127,8 @@ export async function exportWord(
       children.push(
         new Paragraph({
           alignment,
+          indent: { firstLine: office.indent * 15 },
+          tabStops: [{ type: 'left', position: office.tab * 110 }],
           spacing: { line: Math.round(240 * line), after: 120 },
           children: [new TextRun(prefix), ...runs],
         }),
@@ -153,27 +159,57 @@ export async function exportWord(
   }
   await preload(root);
   add(root);
-  download(
-    await Packer.toBlob(
-      new Document({
-        sections: [
-          {
-            children,
-            properties: {
-              page: {
-                margin: {
-                  left: 1440 * margin,
-                  right: 1440 * margin,
-                  top: 1440 * margin,
-                  bottom: 1440 * margin,
-                },
-                size: { width: 11906, height: 16838 },
+  const blob = await Packer.toBlob(
+    new Document({
+      sections: [
+        {
+          children,
+          headers: {
+            default: new Header({
+              children: [
+                new Paragraph({
+                  text: office.header,
+                  alignment: AlignmentType.CENTER,
+                }),
+              ],
+            }),
+          },
+          footers: {
+            default: new Footer({
+              children: [
+                new Paragraph({
+                  alignment: AlignmentType.RIGHT,
+                  children: [
+                    new TextRun(office.footer + ' '),
+                    ...(office.numbered
+                      ? [new TextRun({ children: [PageNumber.CURRENT] })]
+                      : []),
+                  ],
+                }),
+              ],
+            }),
+          },
+          properties: {
+            page: {
+              margin: {
+                left: 1440 * margin,
+                right: 1440 * margin,
+                top: 1440 * margin,
+                bottom: 1440 * margin,
+              },
+              size: {
+                width: 11906,
+                height: 16838,
+                orientation: office.landscape
+                  ? PageOrientation.LANDSCAPE
+                  : PageOrientation.PORTRAIT,
               },
             },
           },
-        ],
-      }),
-    ),
-    title + '.docx',
+        },
+      ],
+    }),
   );
+  if (!returnOnly) download(blob, title + '.docx');
+  return blob;
 }

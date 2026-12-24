@@ -1,3 +1,4 @@
+import { revise } from '../transliteration/engine/smart';
 import {
   candidates,
   compositionAt,
@@ -52,13 +53,32 @@ export function commit(
       word,
       $from.parent.textBetween(0, $from.parentOffset, '', '\n'),
     )[0];
+  const previous =
+    $from.parent
+      .textBetween(0, $from.parentOffset - word.length, '', ' ')
+      .match(/काला\s+$/)?.[0] ?? '';
+  const fixed =
+    explicit || Object.hasOwn(repository.load(), 'kala')
+      ? previous
+      : revise(previous, text);
+  const correcting = previous !== fixed;
   const tr = state.tr.insertText(
-    text + separator,
-    $from.pos - word.length,
+    (correcting ? fixed : '') + text + separator,
+    $from.pos - word.length - (correcting ? previous.length : 0),
     $from.pos,
   );
   view.dispatch(tr.scrollIntoView());
   remember(word, text, explicit);
+  if (settings().learning) {
+    const prior = $from.parent
+      .textBetween(0, $from.parentOffset - word.length)
+      .trim()
+      .split(/\s+/)
+      .slice(-2);
+    const phrase = [...prior, text].join(' ').trim();
+    if (phrase.includes(' ') && phrase.length < 100 && /^[ऀ-ॿ ]+$/.test(phrase))
+      void writeUsage(phrase).catch(() => {});
+  }
   return true;
 }
 

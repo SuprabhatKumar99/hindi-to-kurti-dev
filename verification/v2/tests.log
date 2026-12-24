@@ -1,0 +1,59 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> hinditype@2.0.0-beta.1 test
+> vitest run
+
+
+ RUN  v3.2.0 /workspace/scratch/f695017c9d7a/HindiType
+
+stdout | src/features/converter/engine/benchmark.test.ts > reports conversion timings
+{
+  characters: 1000,
+  forwardMs: 3.5033720000001267,
+  reverseMs: 16.693037999999433
+}
+{
+  characters: 10000,
+  forwardMs: 5.72847400000046,
+  reverseMs: 50.256123999999545
+}
+{
+  characters: 100000,
+  forwardMs: 120.61624800000027,
+  reverseMs: 21.324678999999378
+}
+
+ ✓ src/features/converter/engine/benchmark.test.ts (1 test) 236ms
+stdout | scripts/accuracy.test.js > held-out next words and prefix completions
+{"prefixMode":false,"n":1298,"first":239,"hits":471,"top1":0.18412942989214176,"top5":0.3628659476117103,"p50ms":0.1975760000000264,"p95ms":1.6922099999997045}
+{"prefixMode":true,"n":939,"first":505,"hits":766,"top1":0.5378061767838126,"top5":0.8157614483493077,"p50ms":1.7086359999993874,"p95ms":9.26868100000047}
+
+ ✓ scripts/accuracy.test.js (1 test) 4396ms
+   ✓ held-out next words and prefix completions  4393ms
+ ✓ src/features/studio/tools.test.ts (4 tests) 64ms
+ ✓ src/features/studio/phonetic.test.ts (2 tests) 188ms
+ ✓ src/features/transliteration/tests/spellings.test.ts (2 tests) 260ms
+ ✓ src/features/transliteration/tests/engine.test.ts (5 tests) 227ms
+ ✓ src/features/studio/release.test.ts (4 tests) 403ms
+   ✓ applies context without changing protected text  394ms
+ ✓ src/features/transliteration/tests/word-forms.test.ts (2 tests) 599ms
+   ✓ keeps the intended vowel and common office honorifics  550ms
+ ✓ src/features/converter/engine/conversion.test.ts (23 tests) 21ms
+ ✓ src/features/spellcheck/engine.test.ts (6 tests) 19ms
+ ✓ src/features/documents/model.test.ts (4 tests) 28ms
+ ✓ src/features/intelligent-typing/bilingual.test.ts (3 tests) 23ms
+ ✓ src/features/intelligent-typing/rank.test.ts (3 tests) 9ms
+ ✓ src/features/studio/proof.test.ts (2 tests) 5ms
+ ✓ src/tests/security.test.ts (3 tests) 6ms
+ ✓ src/features/intelligent-typing/engine.test.ts (2 tests) 7ms
+ ✓ src/features/keyboard/keys.test.ts (7 tests) 18ms
+ ✓ src/features/intelligent-typing/preferences.test.ts (2 tests) 5ms
+ ✓ src/tests/app.test.tsx (7 tests) 2009ms
+   ✓ Phase 1 > renders demonstration and accessible source  916ms
+   ✓ Phase 1 > navigates and preserves input  518ms
+
+ Test Files  19 passed (19)
+      Tests  83 passed (83)
+   Start at  12:04:13
+   Duration  11.11s (transform 9.50s, setup 0ms, collect 30.81s, tests 8.52s, environment 22.98s, prepare 4.86s)
+

@@ -27,6 +27,7 @@ export function collectDrafts() {
     drafts.push({
       ...d,
       rich: writer.content,
+      office: writer.office,
       format: {
         ...d.format,
         font: writer.font,

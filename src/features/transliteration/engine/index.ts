@@ -1,3 +1,6 @@
+import { feedback } from '../../intelligent-typing/feedback';
+import { settings } from '../../intelligent-typing/preferences';
+import { infer, fuzzy, revise } from './smart';
 import { forms } from './forms';
 import { fallback } from './fallback';
 export { fallback };
@@ -15,6 +18,14 @@ dictionary.set('main', ['मैं', 'में']);
 dictionary.set('ki', ['की', 'कि']);
 dictionary.set('hai', ['है', 'हैं']);
 const common: Record<string, string> = {
+  kendra: 'केंद्र केन्द्र',
+  privahan: 'परिवहन',
+  adhikary: 'अधिकारी',
+  krpya: 'कृपया',
+  aaunga: 'आऊँगा',
+  raha: 'रहा',
+  koi: 'कोई',
+  ja: 'जा',
   kala: 'काला कला कल',
   kaala: 'काला कला',
   kaalaa: 'काला कला',
@@ -189,8 +200,37 @@ export function candidates(
   if (key === 'ki' && /(?:कहना|कहा|है|था|बताया)\s+$/u.test(context))
     add('कि', 'dictionary');
   for (const h of matches(key)) add(h, 'dictionary');
-  for (const h of forms(key, relaxedKey(key))) add(h, 'dictionary');
+  const found = forms(key, relaxedKey(key));
+  const predicted = infer(key);
+  const near = list.length ? [] : fuzzy(key);
+  if (!found.length && near[0]?.c <= 0.8) add(near[0].h, 'dictionary');
+  const scores = new Map<string, number>();
+  const weight = (s: string, n: number) =>
+    scores.set(s, (scores.get(s) ?? 0) + n);
+  found.forEach((w, i) => weight(w, 10 / (1 + i * 0.22)));
+  predicted.forEach((w, i) => weight(w, 5 / (1 + i * 0.4)));
+  near.forEach(({ h, c }) => weight(h, 6 - 2 * c));
+  for (const [h] of [...scores].sort((a, b) => b[1] - a[1]))
+    add(
+      h,
+      found.includes(h) || near.some((x) => x.h === h)
+        ? 'dictionary'
+        : 'phonetic',
+    );
+
   add(fallback(key), 'phonetic');
+  if (
+    list.length > 1 &&
+    settings().learning &&
+    !Object.hasOwn(preferences, key)
+  ) {
+    const counts = feedback().rejected;
+    list.sort(
+      (a, b) =>
+        Math.floor((counts[key + ':' + a.text] ?? 0) / 2) -
+        Math.floor((counts[key + ':' + b.text] ?? 0) / 2),
+    );
+  }
   add(word, 'literal');
   return list;
 }
@@ -200,7 +240,7 @@ export function transliterate(
   preferences: Preferences = {},
 ): string {
   let before = '';
-  return input.replace(/\[\[[\s\S]*?\]\]|\S+/gu, (token) => {
+  const output = input.replace(/\[\[[\s\S]*?\]\]|\S+/gu, (token) => {
     if (/^[a-z]+[.,!?।]*$/i.test(token)) {
       const next = token.replace(
         /^[a-z]+/i,
@@ -218,6 +258,12 @@ export function transliterate(
       (w) => candidates(w, preferences)[0].text,
     );
   });
+  if (!/[\[\]@/:]/.test(input) && !Object.hasOwn(preferences, 'kala'))
+    return output.replace(
+      /(काला?\s+)([ऀ-ॿ]+)/gu,
+      (_, prev, next) => revise(prev, next) + next,
+    );
+  return output;
 }
 export function compositionAt(text: string, cursor: number) {
   if (text.lastIndexOf('[[', cursor) > text.lastIndexOf(']]', cursor))

@@ -1,3 +1,35 @@
+# HindiType 2.0 Beta
+
+Back up your documents before upgrading. Open the site online once and wait for “Offline assets ready” before disconnecting. Clearing browser data can remove documents and learned preferences.
+
+## Typing
+
+Use Typing assistant to choose a writing category or switch the local model on or off. Try bhagalpur, sewa, kala rang and kala kendra. The following word can revise an ambiguous spelling in supported phrases. Use Ctrl+Z to undo a change. Select alternatives to teach preferences. Repeated Esc dismissals can lower a suggestion's rank. Category vocabulary, context rules and grammar checks cover selected examples only.
+
+The optional statistical model runs in JavaScript. No cloud account, paid API or GPU is required. Reproduce the model with python scripts/train-local.py. Training is unnecessary for deployment. Run npx vite-node scripts/word-evaluation.ts to evaluate the default engine. On 4,502 eligible Dakshina test pairs, exact first choices increased from 1,541 to 2,151. First five matches increased from 2,144 to 3,137. Dictionary entries may overlap with test words. These figures measure isolated spellings, not sentence accuracy. Both are below the proposed 80% and 95% goals.
+
+## Office
+
+Open Hindi Writer → Office. Set margins, orientation, header, footer and page numbers. Use the paginated proof for printing with a watermark or saving selectable PDF text in Chromium. Check page breaks, images and tables. Proof is limited to 60 pages. Direct PDF downloads are image based. The watermark is for proof and print only.
+
+Select text for a local comment. Start a review before editing to compare the previous and current text. Reverting restores plain text and can remove formatting. Comments and differences are local review aids and do not become Word comments or tracked changes.
+
+For mail merge, put {{name}} in the body. Supply CSV or XLSX with name in the first row and one recipient per subsequent row. Review the ZIP of Word letters. Limit batches to 100 recipients. Merge uses the text body, global font and page settings. Inline formatting, signature images and tables do not carry over to merged letters.
+
+Templates you save locally, the reference counter, category and model switch are browser settings outside the document backup. Keep separate copies of important templates.
+
+## OCR
+
+Enable enhanced cleanup for scanned print. Review uncertain words alongside the original, especially names, numbers and dates. Batch conversion accepts up to eight PDFs, 15 MB combined and 20 scanned pages. The ZIP contains unreviewed Word copies. Handwriting and exact page layout are unsupported.
+
+## Verification and deployment
+
+83 unit tests passed. Local Chromium checks covered offline typing, Word exports, CSV and Excel merge, two-page A4 proof, OCR, batch ZIP, backup, responsive widths and reload under /HindiType/. See verification/v2. Physical phones, other browsers, installed desktop fonts and live hosting still need validation.
+
+For Actions, put the contents of HindiType at the repository root including .github, select GitHub Actions in Settings → Pages and push to main. For branch deployment, extract the static Pages ZIP to the published folder with index.html at its root. Use one deployment method. See DEPLOYMENT.md.
+
+## Previous releases
+
 # HindiType 1.8 · Roman Hindi word formation
 
 Type sewa me shriman parwal wala kala and press Space after each word. Expected output is सेवा में श्रीमान परवल वाला काला. Try kalaa for कला, kal for कल and kaalaa or kala for काला. In a phrase such as lalit kala the intended sense is usually ललित कला. These defaults are choices for ambiguous spellings. Select a different suggestion to teach a preference. To remove an older learned entry, go to Settings → Personal dictionary and delete that entry. Existing preferences take priority and are not cleared by the update.

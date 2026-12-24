@@ -1,3 +1,10 @@
+import { reject } from '../intelligent-typing/feedback';
+import './office.css';
+import { ProofPages } from './ProofPages';
+import { OfficePanel } from './OfficePanel';
+import { blank, type Office } from './office';
+import { Coach } from '../intelligent-typing/Coach';
+import { writingMode } from '../intelligent-typing/domains';
 import { KrutiPreview } from './KrutiPreview';
 import { Ghost, hintKey } from './Ghost';
 import { Layout, Size } from './Layout';
@@ -77,6 +84,10 @@ export default function Studio() {
   );
   const [versions, historyList] = useState<Doc[]>([]);
   const [margin, setMargin] = useState<number>(init?.margin ?? 1);
+  const [office, setOffice] = useState<Office>(init?.office ?? blank);
+  const [focusMode, focus] = useState(false);
+  const [floating, float] = useState(false);
+  const [ruler, rulers] = useState(false);
   const [preview, previewing] = useState(false);
   const [savedDoc, rememberSaved] = useState<{
     doc: unknown;
@@ -261,6 +272,7 @@ export default function Studio() {
           romanAt(point);
         if (roman) {
           if (e.key === 'Escape') {
+            reject(roman, selection.current[0]);
             pending.current = null;
             skip.current = point.pos;
             dismiss(point.pos);
@@ -366,6 +378,7 @@ export default function Studio() {
     },
   });
   const doc = editor?.state.doc;
+  const [coach, bump] = useState(0);
   const opened = useRef(false),
     openCurrent = useRef<(d: Doc) => void>(() => {});
   useEffect(() => {
@@ -395,7 +408,7 @@ export default function Studio() {
     !!pos &&
     (roman || !pos.nodeAfter?.isText || /^\s/.test(pos.nodeAfter.text ?? '')) &&
     (!!prefix || (/\s$/.test(left) && !!context.trim()));
-  const id = JSON.stringify([prefix, context, enabled, roman, phonetic]);
+  const id = JSON.stringify([prefix, context, enabled, roman, phonetic, coach]);
   useEffect(() => {
     choose(0);
     skip.current = null;
@@ -411,7 +424,7 @@ export default function Studio() {
         ? roman
           ? [
               ...new Set([
-                ...exact.filter((w) => w !== roman),
+                ...exact.filter((w) => w !== roman).slice(0, 3),
                 ...answer.items.filter((w) => w !== roman),
                 roman,
               ]),
@@ -454,6 +467,7 @@ export default function Studio() {
     if (!enabled) return;
     let active = true;
     const q = {
+      domain: writingMode(),
       english: !phonetic,
       prefix,
       context,
@@ -494,6 +508,7 @@ export default function Studio() {
           line,
           margin,
           identity,
+          office,
           phonetic,
         }),
       );
@@ -531,7 +546,7 @@ export default function Studio() {
       review(found.slice(0, 30));
     }, 300);
     return () => clearTimeout(timer);
-  }, [doc, title, font, size, line, margin, identity, phonetic]);
+  }, [doc, title, font, size, line, margin, identity, phonetic, office]);
   if (!editor) return null;
   const ed = editor,
     text = ed.getText(),
@@ -563,6 +578,7 @@ export default function Studio() {
   function openDoc(d: Doc) {
     if (!setDocument(d.text, d.title, d.rich)) return;
     link({ id: d.id, revision: d.revision });
+    setOffice(d.office ?? blank);
     face(d.format.font);
     scale(d.format.size);
     space(d.format.line);
@@ -593,11 +609,12 @@ export default function Studio() {
         mode: 'unicode',
         legacy: undefined,
         format: { ...base.format, font, size, line, margin },
+        office,
         rich: ed.getJSON(),
       });
       rememberSaved({
         doc: snapshot,
-        format: JSON.stringify([filename, font, size, line, margin]),
+        format: JSON.stringify([filename, font, size, line, margin, office]),
       });
       link({ id: next.id, revision: next.revision });
       name(filename);
@@ -613,6 +630,7 @@ export default function Studio() {
   keys.current = (e) => {
     if (e.key === 'Escape') {
       previewing(false);
+      focus(false);
       return;
     }
     if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
@@ -662,6 +680,7 @@ export default function Studio() {
       },
       true,
     );
+    setOffice(blank);
     link(null);
     pending.current = null;
     name(t);
@@ -706,8 +725,38 @@ export default function Studio() {
     );
   }
   return (
-    <section className={'writer' + (preview ? ' previewing' : '')}>
-      <style>{'@page {size:A4;margin:' + margin + 'in}'}</style>
+    <section
+      className={
+        'writer' +
+        (preview ? ' previewing' : '') +
+        (focusMode ? ' focused' : '') +
+        (ruler ? ' ruled' : '')
+      }
+      style={
+        {
+          '--indent': office.indent + 'px',
+          '--tabs': String(office.tab),
+        } as React.CSSProperties
+      }
+    >
+      {preview && (
+        <ProofPages
+          ed={ed}
+          office={office}
+          font={font}
+          size={size}
+          margin={margin}
+          line={line}
+          close={() => previewing(false)}
+        />
+      )}
+      <style>
+        {preview
+          ? '@page {size:A4 ' +
+            (office.landscape ? 'landscape' : 'portrait') +
+            ';margin:0}'
+          : '@page {size:A4;margin:' + margin + 'in}'}
+      </style>
       <div className="writerHead">
         <div>
           <h1>{hi ? 'हिंदी लेखक' : 'Hindi Writer'}</h1>
@@ -759,9 +808,15 @@ export default function Studio() {
         <button
           onClick={() =>
             void (finish(),
-            exportWord(ed.getJSON(), title, font, size, line, margin)).catch(
-              (e) => tell(String(e)),
-            )
+            exportWord(
+              ed.getJSON(),
+              title,
+              font,
+              size,
+              line,
+              margin,
+              office,
+            )).catch((e) => tell(String(e)))
           }
         >
           <FileDown size={16} />
@@ -804,11 +859,27 @@ export default function Studio() {
       <div className="saveStatus">
         {msg} · {identity ? 'Revision ' + identity.revision : 'New draft'} ·{' '}
         {savedDoc?.doc === doc &&
-        savedDoc?.format === JSON.stringify([title, font, size, line, margin])
+        savedDoc?.format ===
+          JSON.stringify([title, font, size, line, margin, office])
           ? 'Saved'
           : 'Local draft'}{' '}
         · Ctrl+S save · Ctrl+/ language
       </div>
+      <OfficePanel
+        ed={ed}
+        options={office}
+        set={setOffice}
+        insert={insert}
+        docs={docs.filter((d) => !d.deleted)}
+        text={text}
+        margin={margin}
+        font={font}
+        size={size}
+        line={line}
+        notify={tell}
+        finish={finish}
+      />
+      <Coach refresh={() => bump((v) => v + 1)} />
       <Layout ed={ed} margin={margin} change={setMargin} error={tell} />
       <div className="writingControls">
         <div className="languageMode" role="group" aria-label="Typing language">
@@ -836,6 +907,15 @@ export default function Studio() {
             English
           </button>
         </div>
+        <button onClick={() => focus(!focusMode)}>
+          {focusMode ? 'Exit focus' : 'Focus'}
+        </button>
+        <button aria-pressed={ruler} onClick={() => rulers(!ruler)}>
+          Rulers
+        </button>
+        <button aria-pressed={floating} onClick={() => float(!floating)}>
+          At caret
+        </button>
         <button
           aria-expanded={formatting}
           aria-controls="format-strip"
@@ -964,7 +1044,43 @@ export default function Studio() {
           ed.isActive('orderedList'),
         )}
       </div>
-      <div className="choices writerHints" aria-live="polite">
+      <div
+        className="choices writerHints"
+        ref={(node) => {
+          if (!node || !floating || !items.length || preview || !ed.isFocused)
+            return;
+          requestAnimationFrame(() => {
+            if (node.isConnected && !ed.isDestroyed) {
+              const r = ed.view.coordsAtPos(ed.state.selection.from);
+              node.style.left =
+                Math.max(
+                  6,
+                  Math.min(r.left, window.innerWidth - node.offsetWidth - 8),
+                ) + 'px';
+              node.style.top =
+                Math.max(
+                  8,
+                  r.bottom + node.offsetHeight + 8 > innerHeight
+                    ? r.top - node.offsetHeight - 6
+                    : r.bottom + 6,
+                ) + 'px';
+            }
+          });
+        }}
+        style={
+          floating && items.length && !preview && ed.isFocused
+            ? {
+                position: 'fixed',
+                top: 80,
+                left: 12,
+                maxWidth: 'min(630px,96vw)',
+                zIndex: 50,
+                boxShadow: '0 6px 28px #0002',
+              }
+            : {}
+        }
+        aria-live="polite"
+      >
         <strong>
           {!phonetic
             ? 'English'
@@ -1098,7 +1214,7 @@ export default function Studio() {
               }}
             >
               <option value="">
-                {hi ? '१३ कार्यालय प्रारूप' : '13 office templates'}
+                {hi ? '१९ कार्यालय प्रारूप' : '19 office templates'}
               </option>
               {Object.keys(letters).map((t) => (
                 <option key={t}>{t}</option>

@@ -1,3 +1,7 @@
+import { reject } from './feedback';
+import { revise } from '../transliteration/engine/smart';
+import { Coach } from '../intelligent-typing/Coach';
+import { writingMode } from '../intelligent-typing/domains';
 import { expansion } from '../studio/tools';
 import {
   useEffect,
@@ -157,7 +161,9 @@ export function Assistant({
         (!!prefix || ((afterChoice || /\s$/.test(left)) && !!context.trim()))));
   const composingRoman = !!comp;
   const base = comp ? candidates(raw, personal, context) : [];
+  const [coach, bump] = useState(0);
   const key = JSON.stringify([
+    coach,
     cursor,
     raw,
     context,
@@ -171,6 +177,7 @@ export function Assistant({
     const id = ++seq.current;
     if (!enabled) return;
     const q = {
+      domain: writingMode(),
       english,
       prefix,
       context,
@@ -231,7 +238,10 @@ export function Assistant({
   const options = comp
     ? [
         ...new Set([
-          ...base.filter((c) => c.source !== 'literal').map((c) => c.text),
+          ...base
+            .filter((c) => c.source !== 'literal')
+            .slice(0, 3)
+            .map((c) => c.text),
           ...ranked.filter((w) => w !== raw),
           raw,
         ]),
@@ -299,6 +309,14 @@ export function Assistant({
         message('Could not save mapping');
       }
     }
+    if (comp && space && selected === 0 && !Object.hasOwn(personal, 'kala')) {
+      const prev = value.slice(0, start),
+        fixed = revise(prev, w);
+      if (fixed !== prev) {
+        insert(fixed + w + ' ', 0, end, true);
+        return;
+      }
+    }
     insert(
       (afterChoice ? ' ' : '') +
         encode(w) +
@@ -332,6 +350,7 @@ export function Assistant({
       return;
     }
     if (chosen && e.key === 'Escape') {
+      if (comp) reject(raw, chosen);
       e.preventDefault();
       e.stopPropagation();
       pause(true);
@@ -378,6 +397,7 @@ export function Assistant({
   }
   return (
     <div style={{ minWidth: 0 }}>
+      <Coach refresh={() => bump((v) => v + 1)} />
       {phon && (
         <button
           aria-pressed={english}

@@ -1,3 +1,5 @@
+import { safePairs } from '../spellcheck/engine';
+import { enhance } from './enhance';
 import { checks } from './proof';
 import { fromPdf, fromWord } from './readOffice';
 import { unicodeToKrutiDev } from '../converter/engine';
@@ -6,10 +8,13 @@ import { word, download } from '../documents/export';
 import { useState, useRef, useEffect } from 'react';
 import type { Worker } from 'tesseract.js';
 export function Ocr({ insert }: { insert: (text: string) => void }) {
+  const [preprocess, adjust] = useState(false);
+  const [confidence, show] = useState<{ text: string; score: number }[][]>([]);
   const dialog = useRef<HTMLDialogElement>(null);
   const [pages, setPages] = useState<string[]>([]);
   const [page, go] = useState(0);
   const [office, layout] = useState(false);
+  const [batch, bundle] = useState<File[]>([]);
   const [file, pick] = useState<File>();
   const [force, setForce] = useState(false);
   const [font, choose] = useState('Kruti Dev 010');
@@ -38,6 +43,7 @@ export function Ocr({ insert }: { insert: (text: string) => void }) {
   async function scan() {
     const id = ++ticket.current;
     run(true);
+    show([]);
     setPages([]);
     go(0);
     review('');
@@ -50,8 +56,10 @@ export function Ocr({ insert }: { insert: (text: string) => void }) {
         stage = msg;
         if (msg) say(msg);
       };
+      let scanned = 0;
       const recognize = async (canvas: HTMLCanvasElement) => {
         progress(stage);
+        if (++scanned > 20) throw Error('Limit the batch to 20 scanned pages.');
         if (!worker.current) {
           const { createWorker } = await import('tesseract.js');
           const path = new URL('ocr/', document.baseURI).href;
@@ -91,10 +99,51 @@ export function Ocr({ insert }: { insert: (text: string) => void }) {
           .drawImage(canvas, 0, 0, preview.width, preview.height);
         const url = preview.toDataURL('image/jpeg', 0.88);
         setPages((old) => [...old, url]);
-        return (await worker.current.recognize(canvas)).data.text;
+        if (preprocess) enhance(canvas);
+        const { data } = await worker.current.recognize(
+          canvas,
+          { rotateAuto: preprocess },
+          { text: true, blocks: true },
+        );
+        progress(stage);
+        const words = (data.blocks ?? []).flatMap((b) =>
+          b.paragraphs.flatMap((p) =>
+            p.lines.flatMap((l) =>
+              l.words.map((w) => ({
+                text: w.text,
+                score: Math.round(w.confidence),
+              })),
+            ),
+          ),
+        );
+        show((old) => [...old, words]);
+        return data.text;
       };
       let value = '';
-      if (docx) value = await fromWord(file);
+      if (batch.length > 1) {
+        const files: Record<string, Uint8Array> = {};
+        const { zipSync } = await import('fflate');
+        for (const [i, item] of batch.entries()) {
+          progress('File ' + (i + 1) + ' / ' + batch.length);
+          const s = await fromPdf(item, force, recognize, (msg) =>
+            progress('File ' + (i + 1) + ' · ' + msg),
+          );
+          if (value.length + s.length > 200000)
+            throw Error('Reduce the batch size.');
+          value += s + '\n\n';
+          const d = createDoc('Scan', s);
+          const legacy = font === 'Kruti Dev 010';
+          d.format.font = legacy ? 'Arial' : font;
+          files['scan-' + (i + 1) + '.docx'] = new Uint8Array(
+            await (await word(d, legacy, office)).arrayBuffer(),
+          );
+        }
+        progress('Preparing download');
+        download(
+          new Blob([new Uint8Array(zipSync(files, { level: 0 }))]),
+          'unreviewed-scans.zip',
+        );
+      } else if (docx) value = await fromWord(file);
       else if (pdf) value = await fromPdf(file, force, recognize, progress);
       else {
         const image = new Image();
@@ -133,6 +182,16 @@ export function Ocr({ insert }: { insert: (text: string) => void }) {
     }
   }
   const flags = checks(result);
+  for (const hit of result.matchAll(/[ऀ-ॿ]+/gu)) {
+    if (flags.length >= 35) break;
+    if (Object.hasOwn(safePairs, hit[0]))
+      flags.push({
+        index: hit.index!,
+        value: hit[0],
+        fix: safePairs[hit[0]],
+        label: 'Possible spelling error',
+      });
+  }
   const warnings = flags.map(({ index, value, label, fix }) => (
     <div className="reviewWarning" key={label + index}>
       <strong>{label}</strong>
@@ -154,11 +213,13 @@ export function Ocr({ insert }: { insert: (text: string) => void }) {
   return (
     <div className="officeImport">
       <p>
-        PDF (20 pages), Word (.docx body text), JPG, PNG or WebP · 15 MB.
-        Processed locally. Save older .doc files as .docx first.
+        PDF (20 pages, up to 8 PDFs in a batch), Word (.docx body text), JPG,
+        PNG or WebP · 15 MB. Processed locally. Save older .doc files as .docx
+        first.
       </p>
       <input
         aria-label="Image for OCR"
+        multiple
         type="file"
         disabled={busy}
         accept=".pdf,.docx,image/png,image/jpeg,image/webp"
@@ -166,6 +227,7 @@ export function Ocr({ insert }: { insert: (text: string) => void }) {
           const f = e.target.files?.[0];
           if (!f) return;
           setPages([]);
+          bundle([]);
           go(0);
           pick(undefined);
           set('');
@@ -178,6 +240,18 @@ export function Ocr({ insert }: { insert: (text: string) => void }) {
             say('Maximum 15 MB');
             return;
           }
+          const group = Array.from(e.target.files ?? []);
+          if (group.length > 1) {
+            if (
+              group.length > 8 ||
+              group.some((x) => !x.name.toLowerCase().endsWith('.pdf')) ||
+              group.reduce((a, x) => a + x.size, 0) > 15000000
+            ) {
+              say('Choose up to eight PDFs totalling 15 MB.');
+              return;
+            }
+            bundle(group);
+          }
           pick(f);
           setForce(false);
           if (!/\.(pdf|docx)$/i.test(f.name)) set(URL.createObjectURL(f));
@@ -185,6 +259,29 @@ export function Ocr({ insert }: { insert: (text: string) => void }) {
           say('');
         }}
       />
+      {batch.length > 1 && (
+        <div>
+          <p>
+            Batch of {batch.length} PDFs · up to 20 scanned pages. ZIP contains
+            unreviewed text. Check every letter before use.
+          </p>
+          <select
+            aria-label="Batch font"
+            value={font}
+            onChange={(e) => choose(e.target.value)}
+          >
+            {[
+              'Kruti Dev 010',
+              'Mangal',
+              'Nirmala UI',
+              'Hind',
+              'Noto Sans Devanagari',
+            ].map((f) => (
+              <option key={f}>{f}</option>
+            ))}
+          </select>
+        </div>
+      )}
       {src && <img src={src} style={{ maxHeight: 160 }} alt="Selected page" />}
       {pdf && (
         <label>
@@ -208,8 +305,25 @@ export function Ocr({ insert }: { insert: (text: string) => void }) {
         <option value="hin+eng">Hindi + English</option>
         <option value="eng">English</option>
       </select>
+      {!docx && (
+        <label>
+          <input
+            type="checkbox"
+            checked={preprocess}
+            disabled={busy}
+            onChange={(e) => adjust(e.target.checked)}
+          />{' '}
+          Enhance scan · contrast, speck cleanup and automatic deskew
+        </label>
+      )}
       <button disabled={busy || !file} onClick={scan}>
-        {pdf ? 'Read PDF' : docx ? 'Read Word' : 'Read image'}
+        {batch.length > 1
+          ? 'Read PDFs and download ZIP'
+          : pdf
+            ? 'Read PDF'
+            : docx
+              ? 'Read Word'
+              : 'Read image'}
       </button>
       {busy && (
         <button
@@ -259,6 +373,43 @@ export function Ocr({ insert }: { insert: (text: string) => void }) {
                   value={result}
                   onChange={(e) => review(e.target.value)}
                 />
+                <details open>
+                  <summary>
+                    Original OCR confidence · {confidence[page]?.length ?? 0}{' '}
+                    words
+                  </summary>
+                  <p>
+                    Red under 60 · Yellow 60–84 · Green 85+. Click to locate a
+                    word. Verify numbers even when green.
+                  </p>
+                  {confidence[page]?.map(({ text, score }, i) => (
+                    <button
+                      key={i}
+                      title={score + '%'}
+                      style={{
+                        color: '#182b29',
+                        background:
+                          score < 60
+                            ? '#ffc6c4'
+                            : score < 85
+                              ? '#ffe49c'
+                              : '#b2ecd7',
+                        padding: 3,
+                        margin: 1,
+                      }}
+                      onClick={() => {
+                        const area = dialog.current?.querySelector('textarea');
+                        const start = result.indexOf(text);
+                        if (area && start >= 0) {
+                          area.focus();
+                          area.setSelectionRange(start, start + text.length);
+                        }
+                      }}
+                    >
+                      {text} <small style={{ color: '#253533' }}>{score}</small>
+                    </button>
+                  ))}
+                </details>
                 {warnings}
               </div>
             </div>

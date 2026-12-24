@@ -7,3 +7,4 @@ See package-lock.json for resolved versions and public/notices/dependencies.txt 
 - Tesseract.js and Tesseract.js-core from https://github.com/naptha/tesseract.js and https://github.com/naptha/tesseract.js-core under Apache-2.0. The worker and embedded WASM core are copied into public/ocr. See data/Tesseract-js-LICENSE.md and data/Tesseract-core-LICENSE.
 - Hindi and English LSTM language files from https://github.com/tesseract-ocr/tessdata_fast under Apache-2.0. See public/ocr/LICENSE.txt.
 - Mukta, Hind and Khand from https://github.com/google/fonts/tree/main/ofl with their respective SIL Open Font License files in public/fonts.
+- Papa Parse, read-excel-file and diff notices are bundled in public/notices/papaparse.txt, read-excel-file.txt and diff.txt.

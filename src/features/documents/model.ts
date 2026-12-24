@@ -1,3 +1,4 @@
+import { validateOffice, type Office } from '../studio/office';
 import type { Mode } from '../../types';
 export interface Format {
   font: string;
@@ -12,6 +13,7 @@ export interface Format {
   page: 'A4' | 'Letter';
 }
 export interface Doc {
+  office?: Office;
   rich?: import('@tiptap/react').JSONContent;
   id: string;
   title: string;
@@ -95,6 +97,7 @@ export function validateDoc(x: unknown): Doc {
     (d.legacy?.length ?? 0) > 2000000
   )
     throw Error('Document exceeds limits');
+  if (d.office !== undefined) validateOffice(d.office);
   if (d.rich) checkRich(d.rich);
   return { ...d, format: { ...f } };
 }

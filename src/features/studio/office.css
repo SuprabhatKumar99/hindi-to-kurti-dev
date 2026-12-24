@@ -1,0 +1,231 @@
+.officeSuite,
+.coach {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  margin: 5px 0;
+  padding: 8px 13px;
+  font-size: 14px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.officeSuite summary,
+.coach summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+.officeRow {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 8px 0;
+}
+.suiteGrid,
+.compareDoc {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.suiteGrid > section,
+.compareDoc > div {
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 14px;
+  min-width: 0;
+}
+.suiteGrid h3,
+.compareDoc h3 {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+.suiteGrid input:not([type='checkbox']),
+.suiteGrid textarea,
+.suiteGrid select {
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px;
+  background: var(--surface);
+  margin: 3px 0;
+}
+.suiteGrid label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: capitalize;
+}
+.suiteGrid label input {
+  min-width: 0;
+  flex: 1;
+}
+.suiteGrid input[type='checkbox'] {
+  flex: 0 0 auto;
+}
+.compareDoc {
+  white-space: pre-wrap;
+  max-height: 52vh;
+  overflow: auto;
+}
+.compareDoc del {
+  background: #f8d7d2;
+  color: #691a0f;
+}
+.compareDoc ins {
+  background: #b4efdc;
+  color: #0f553a;
+}
+.writer .paper .tiptap {
+  tab-size: var(--tabs);
+}
+.writer .paper .tiptap p {
+  text-indent: var(--indent);
+}
+.writer.ruled .paper {
+  border-top: 12px solid transparent;
+  border-left: 12px solid transparent;
+  position: relative;
+}
+.ruled .paper:before,
+.ruled .paper:after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+.ruled .paper:before {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--muted) 0 1px,
+    transparent 1px 5mm
+  );
+}
+.ruled .paper:after {
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  background: repeating-linear-gradient(
+    var(--muted) 0 1px,
+    transparent 1px 5mm
+  );
+}
+.writer.previewing > :not(.proofView) {
+  display: none !important;
+}
+.proofSheets {
+  overflow: auto;
+  background: #dce2e5;
+  padding: 14px;
+}
+.proofPage {
+  margin: 0 auto 16px;
+  position: relative;
+  background: white;
+  color: #111;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.proofHeader,
+.proofFooter,
+.proofMark {
+  position: absolute;
+  left: 5%;
+  width: 90%;
+  text-align: center;
+  white-space: pre-wrap;
+  font-size: 14px;
+}
+.proofHeader {
+  top: 10px;
+}
+.proofFooter {
+  bottom: 10px;
+}
+.proofMark {
+  top: 42%;
+  font-size: 60px;
+  opacity: 0.13;
+  transform: rotate(-32deg);
+  pointer-events: none;
+}
+.proofPage table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.proofPage :is(td, th) {
+  border: 1px solid #aaa;
+  padding: 5px;
+}
+.proofPage tr,
+.proofPage img {
+  break-inside: avoid;
+}
+@media screen {
+  .writer.focused {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: var(--bg);
+    padding: 12px;
+    overflow: auto;
+  }
+  .focused
+    :is(.writerHead, .saveStatus, .layoutMenu, .desk, .officeSuite, .coach) {
+    display: none;
+  }
+  .focused .writerGrid {
+    grid-template-columns: 1fr;
+    max-width: 920px;
+    margin: auto;
+  }
+}
+@media (max-width: 680px) {
+  .writer .ribbon,
+  .writer .writingControls {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    scrollbar-width: thin;
+  }
+  .writer .ribbon > *,
+  .writer .writingControls > * {
+    flex-shrink: 0;
+  }
+  .writer .footnote {
+    position: sticky;
+    bottom: 0;
+    background: var(--surface);
+    padding: 6px;
+  }
+}
+@media print {
+  .officeSuite,
+  .coach,
+  .ruled .paper:before,
+  .ruled .paper:after,
+  .proofView > .officeRow {
+    display: none !important;
+  }
+  .proofSheets,
+  .proofView {
+    display: block !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .proofPage {
+    margin: 0;
+    break-after: page;
+  }
+  .proofPage:last-child {
+    break-after: auto;
+  }
+  .proofSheets .tiptap {
+    color: #111 !important;
+  }
+}

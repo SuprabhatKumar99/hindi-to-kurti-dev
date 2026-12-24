@@ -5,3 +5,4 @@ See Roark et al. (2020), Processing South Asian Languages Written in the Latin S
 The original lexicons and the adapted Hindi spelling index are licensed CC BY-SA 4.0.
 https://creativecommons.org/licenses/by-sa/4.0/
 Changes include filtering, combining romanization variants, ranking by counts, grouping by prefix and compressing. No endorsement is implied.
+The 2.0 character model is adapted from the Hindi training lexicon using learned sequence alignments and contextual frequency counts. The model is distributed under CC BY-SA 4.0.

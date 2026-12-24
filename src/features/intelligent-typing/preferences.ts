@@ -1,3 +1,9 @@
+import {
+  feedback,
+  validateFeedback,
+  saveFeedback,
+  type Feedback,
+} from './feedback';
 export type TypingSettings = {
   autocomplete: boolean;
   prediction: boolean;
@@ -140,6 +146,7 @@ export function savePhrases(p: string[]) {
 export function validateProfile(input: unknown) {
   const x = input as {
     version: number;
+    feedback?: Feedback;
     config: TypingSettings;
     custom: string[];
     usage: Usage;
@@ -177,6 +184,8 @@ export function validateProfile(input: unknown) {
   return {
     version: 1,
     config: x.config,
+    feedback:
+      x.feedback === undefined ? undefined : validateFeedback(x.feedback),
     usage,
     custom: validatePhrases(x.custom),
     dictionary: validate(x.dictionary),
@@ -187,6 +196,7 @@ export async function profile() {
   return validateProfile({
     version: 1,
     config: settings(),
+    feedback: feedback(),
     custom: customPhrases(),
     usage: await readUsage(),
     dictionary: repository.load(),
@@ -208,6 +218,7 @@ export async function restore(input: unknown) {
       reject(t.error);
     };
   });
+  if (p.feedback) saveFeedback(p.feedback);
   saveSettings(p.config);
   savePhrases(p.custom);
   repository.save(p.dictionary);

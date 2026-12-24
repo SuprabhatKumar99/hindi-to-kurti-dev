@@ -12,7 +12,7 @@ import {
   PenLine,
   ShieldCheck,
 } from 'lucide-react';
-import { transliterate } from '../features/transliteration/engine';
+import { useEffect } from 'react';
 import { OfflineStatus } from './OfflineStatus';
 import './landing.css';
 
@@ -20,12 +20,30 @@ const examples = ['mera bharat mahan hai', 'aap kaise hain', 'namaste'];
 export function Landing({ hi, toggle }: { hi: boolean; toggle: () => void }) {
   const [input, write] = useState(examples[0]);
   const [copied, feedback] = useState('');
-  const output = transliterate(input);
+  const [output, render] = useState('मेरा भारत महान है');
+  useEffect(() => {
+    if (input === examples[0]) {
+      render('मेरा भारत महान है');
+      return;
+    }
+    let current = true;
+    void import('../features/transliteration/engine')
+      .then((m) => {
+        if (current) render(m.transliterate(input));
+      })
+      .catch(() => {
+        if (current) render('Try again after offline setup');
+      });
+    return () => {
+      current = false;
+    };
+  }, [input]);
   const result = useRef<HTMLOutputElement>(null);
   const tools = useRef<HTMLElement>(null),
     guide = useRef<HTMLElement>(null);
   const t = (english: string, hindi: string) => (hi ? hindi : english);
   function change(s: string) {
+    render('');
     write(s);
     feedback('');
   }
@@ -52,8 +70,8 @@ export function Landing({ hi, toggle }: { hi: boolean; toggle: () => void }) {
       '#/studio?panel=templates',
       'Letters & forms',
       'पत्र और आवेदन',
-      'Start with one of 13 editable office templates.',
-      '१३ कार्यालय प्रारूपों में से चुनें।',
+      'Start with one of 19 editable office templates.',
+      '१९ कार्यालय प्रारूपों में से चुनें।',
       FileText,
     ],
     [
@@ -236,8 +254,8 @@ export function Landing({ hi, toggle }: { hi: boolean; toggle: () => void }) {
         <details className="lpRelease">
           <summary>
             {t(
-              'Version 1.8 · Changes and limitations',
-              'संस्करण 1.8 · बदलाव और सीमाएँ',
+              'Version 2.0 Beta · Changes and limitations',
+              'संस्करण 2.0 Beta · बदलाव और सीमाएँ',
             )}
           </summary>
           <p>
@@ -254,7 +272,7 @@ export function Landing({ hi, toggle }: { hi: boolean; toggle: () => void }) {
           </p>
         </details>
         <div className="lpFooter">
-          <b>HindiType 1.8</b>
+          <b>HindiType 2.0 Beta</b>
           <a href="#/practice">{t('Typing practice', 'अभ्यास')}</a>
           <a href="#/help">{t('Help & privacy', 'सहायता और गोपनीयता')}</a>
         </div>

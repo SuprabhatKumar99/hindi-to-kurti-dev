@@ -17,14 +17,9 @@ export function romanAt(pos: ResolvedPos) {
 }
 export function optionsFor(word: string, left: string) {
   const prefs = repository.load();
-  const list = candidates(word, prefs).map((c) => c.text);
-  if (
-    word.toLowerCase() === 'hai' &&
-    !Object.hasOwn(prefs, 'hai') &&
-    /(?:^|\s)(?:हम|आप|वे)\s+$/u.test(left.slice(0, -word.length))
-  )
-    return ['हैं', ...list.filter((v) => v !== 'हैं')];
-  return list;
+  return candidates(word, prefs, left.slice(0, -word.length)).map(
+    (c) => c.text,
+  );
 }
 export function remember(word: string, choice: string, explicit: boolean) {
   if (!settings().learning || !choice || choice === word) return;

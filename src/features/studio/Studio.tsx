@@ -1,3 +1,4 @@
+import { KrutiPreview } from './KrutiPreview';
 import { Ghost, hintKey } from './Ghost';
 import { Layout, Size } from './Layout';
 import Table from '@tiptap/extension-table';
@@ -303,10 +304,36 @@ export default function Studio() {
           return false;
         const { state } = view,
           { $from, empty } = state.selection;
-        if (!mode.current) return false;
         if (e.key === 'Escape' && selection.current.length) {
           dismiss($from.pos);
           selection.current = [];
+          return true;
+        }
+        if (!mode.current) {
+          if (
+            e.key !== 'Tab' ||
+            !settings().tab ||
+            !empty ||
+            !selection.current.length
+          )
+            return false;
+          const word =
+            $from.parent
+              .textBetween(0, $from.parentOffset)
+              .match(/[a-z]+$/i)?.[0] ?? '';
+          const choice = selection.current[0];
+          view.dispatch(
+            state.tr.insertText(
+              choice + ' ',
+              $from.pos - word.length,
+              $from.pos,
+            ),
+          );
+          if (
+            settings().learning &&
+            !Object.hasOwn(Object.prototype, choice.toLowerCase())
+          )
+            void writeUsage(choice.toLowerCase()).catch(() => {});
           return true;
         }
         if (e.key === 'Tab' && !settings().tab) return false;
@@ -355,19 +382,20 @@ export default function Studio() {
   const left = pos?.parent.textBetween(0, pos.parentOffset) ?? '';
   const roman =
     phonetic && pos && editor?.state.selection.empty ? romanAt(pos) : null;
-  const prefix = roman ?? left.match(/[ऀ-ॣ]+$/u)?.[0] ?? '',
+  const prefix = !phonetic
+      ? (left.match(/(?:^|[\s(])([a-z]+)$/i)?.[1] ?? '')
+      : (roman ?? left.match(/[ऀ-ॣ]+$/u)?.[0] ?? ''),
     context =
       left
         .slice(0, left.length - prefix.length)
         .split(/[।!?]/)
         .at(-1) ?? '';
   const enabled =
-    phonetic &&
     editor?.state.selection.empty &&
     !!pos &&
     (roman || !pos.nodeAfter?.isText || /^\s/.test(pos.nodeAfter.text ?? '')) &&
     (!!prefix || (/\s$/.test(left) && !!context.trim()));
-  const id = JSON.stringify([prefix, context, enabled, roman]);
+  const id = JSON.stringify([prefix, context, enabled, roman, phonetic]);
   useEffect(() => {
     choose(0);
     skip.current = null;
@@ -381,7 +409,13 @@ export default function Studio() {
     enabled && dismissed !== pos?.pos
       ? answer.id === id
         ? roman
-          ? [...new Set([...exact, ...answer.items])].slice(0, settings().limit)
+          ? [
+              ...new Set([
+                ...exact.filter((w) => w !== roman),
+                ...answer.items.filter((w) => w !== roman),
+                roman,
+              ]),
+            ].slice(0, settings().limit)
           : answer.items
         : exact
       : [];
@@ -420,6 +454,7 @@ export default function Studio() {
     if (!enabled) return;
     let active = true;
     const q = {
+      english: !phonetic,
       prefix,
       context,
       usage: {},
@@ -444,7 +479,7 @@ export default function Studio() {
     return () => {
       active = false;
     };
-  }, [prefix, context, id, enabled, roman, left]);
+  }, [prefix, context, id, enabled, roman, left, phonetic]);
   useEffect(() => {
     if (!doc) return;
     try {
@@ -850,6 +885,7 @@ export default function Studio() {
           value={font}
           onChange={(e) => face(e.target.value)}
         >
+          <option>Kruti Dev 010</option>
           {fonts.map((f) => (
             <option key={f}>{f}</option>
           ))}
@@ -954,8 +990,12 @@ export default function Studio() {
                     return true;
                   })
                   .run();
-                if (!roman && settings().learning)
-                  void writeUsage(w).catch(() => {});
+                if (
+                  !roman &&
+                  settings().learning &&
+                  !Object.hasOwn(Object.prototype, w.toLowerCase())
+                )
+                  void writeUsage(w.toLowerCase()).catch(() => {});
               }}
             >
               {w}
@@ -965,17 +1005,30 @@ export default function Studio() {
           <small>
             {phonetic
               ? 'Type namaste + Space → नमस्ते · Esc keeps English'
-              : 'Type or paste English without conversion.'}
+              : 'English · Tab accepts a suggestion, Space keeps your spelling.'}
           </small>
         )}
       </div>
+      {font === 'Kruti Dev 010' && (
+        <KrutiPreview
+          text={
+            roman &&
+            suggestion &&
+            ed.state.selection.from === ed.state.doc.content.size - 1 &&
+            text.endsWith(roman)
+              ? text.slice(0, -roman.length) + suggestion
+              : text
+          }
+          size={size}
+        />
+      )}
       <div className={'writerGrid' + (tools ? '' : ' fullPage')}>
         <div>
           <div
             className="paper"
             onClick={() => ed.view.focus()}
             style={{
-              fontFamily: font,
+              fontFamily: font === 'Kruti Dev 010' ? 'Mukta' : font,
               fontSize: size,
               lineHeight: line,
               ...(preview ? { padding: margin + 'in' } : {}),
@@ -1086,7 +1139,9 @@ export default function Studio() {
           </details>
           <details open={panel === 'ocr'}>
             <summary>
-              {hi ? 'पीडीएफ, वर्ड और चित्र से हिंदी · OCR' : 'PDF, Word & Image to Hindi · OCR'}
+              {hi
+                ? 'पीडीएफ, वर्ड और चित्र से हिंदी · OCR'
+                : 'PDF, Word & Image to Hindi · OCR'}
             </summary>
             <Ocr insert={insert} />
           </details>

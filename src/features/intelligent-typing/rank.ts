@@ -1,8 +1,10 @@
+import { englishSuggestions, romanMatches } from './bilingual';
 import { complete, predict, phrases } from './engine';
 import { rankUsage, type Usage, type TypingSettings } from './preferences';
-import { fallback } from '../transliteration/engine';
+import { fallback } from '../transliteration/engine/fallback';
 export type Model = Record<string, Record<string, number>>;
 export type Query = {
+  english?: boolean;
   prefix: string;
   context: string;
   config: TypingSettings;
@@ -12,7 +14,14 @@ export type Query = {
   exact: string[];
   spelling: string[];
 };
-export function rank(words: string[], grams: Model, q: Query) {
+export function rank(
+  words: string[],
+  grams: Model,
+  q: Query,
+  english = '',
+  romanData = '',
+) {
+  if (q.english) return englishSuggestions(english, q);
   const { config: c, usage, personal, exact } = q;
   const prefix = q.prefix.normalize().toLowerCase();
   const roman = /^[a-z]+$/.test(prefix);
@@ -40,6 +49,8 @@ export function rank(words: string[], grams: Model, q: Query) {
     if (s > (scores.get(w) ?? -Infinity)) scores.set(w, s);
   }
   if (prefix && c.autocomplete) {
+    if (roman)
+      for (const w of romanMatches(romanData, words, prefix)) offer(w, 7, true);
     let l = 0,
       r = words.length;
     while (l < r) {
@@ -64,7 +75,7 @@ export function rank(words: string[], grams: Model, q: Query) {
     }
     if (c.learning)
       for (const w of Object.keys(usage))
-        if (!w.includes(' ') || c.phrases) offer(w);
+        if (/[ऀ-ॿ]/u.test(w) && (!w.includes(' ') || c.phrases)) offer(w);
   }
   if (c.phrases && (!prefix || c.autocomplete)) {
     for (const p of [...phrases, ...q.custom]) {
@@ -91,6 +102,15 @@ export function rank(words: string[], grams: Model, q: Query) {
       नमस्ते: ['आप', 'जी', 'मित्र'],
       कृपया: ['मुझे', 'इस', 'ध्यान'],
       'आप कैसे': ['हैं'],
+      सेवा: ['में'],
+      जिला: ['परिवहन', 'कार्यालय', 'अधिकारी'],
+      परिवहन: ['विभाग', 'पदाधिकारी', 'कार्यालय'],
+      वाहन: ['संख्या', 'पंजीकरण'],
+      आवेदन: ['पत्र', 'के', 'की'],
+      सविनय: ['निवेदन'],
+      प्रमाण: ['पत्र'],
+      निवेदन: ['है'],
+      आपके: ['द्वारा', 'लिए', 'साथ'],
       'मेरा नाम': ['है'],
       'मैं एक': ['छात्र', 'छात्रा'],
       'आज का': ['दिन', 'मौसम'],

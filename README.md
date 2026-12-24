@@ -1,4 +1,6 @@
-# HindiType 1.4 • Offline Hindi office MVP
+# HindiType 1.8 • Offline Hindi office MVP
+[Using Hindi and English suggestions](RELEASE.md)
+
 [PDF, Word and image import guide](IMPORT.md)
 
 

@@ -1,6 +1,7 @@
 import { expansion } from '../studio/tools';
 import {
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type RefObject,
@@ -121,19 +122,25 @@ export function Assistant({
   const afterChoice = accepted?.value === value && accepted.pos === cursor;
   const blocked =
     paused ||
-    english ||
     ime ||
     left.lastIndexOf('[[') > left.lastIndexOf(']]') ||
     cursor > value.length;
   const comp =
-    phon && !blocked && !afterChoice ? compositionAt(value, cursor) : null;
+    phon && !english && !blocked && !afterChoice
+      ? compositionAt(value, cursor)
+      : null;
   const raw = afterChoice
     ? ''
-    : (comp?.word ??
-      (phon
-        ? ''
-        : (left.match(legacy ? /\S+$/u : /[\p{Script=Devanagari}]+$/u)?.[0] ??
-          '')));
+    : english
+      ? (left
+          .match(/(?:^|[\s(])[a-z]+$/i)?.[0]
+          .trim()
+          .replace('(', '') ?? '')
+      : (comp?.word ??
+        (phon
+          ? ''
+          : (left.match(legacy ? /\S+$/u : /[\p{Script=Devanagari}]+$/u)?.[0] ??
+            '')));
   const start = comp?.start ?? cursor - raw.length,
     end = comp?.end ?? cursor;
   const decode = (s: string) => (legacy ? krutiDevToUnicode(s).text : s);
@@ -149,7 +156,7 @@ export function Assistant({
       ((!right || /^\s/.test(right)) &&
         (!!prefix || ((afterChoice || /\s$/.test(left)) && !!context.trim()))));
   const composingRoman = !!comp;
-  const base = comp ? candidates(raw, personal) : [];
+  const base = comp ? candidates(raw, personal, context) : [];
   const key = JSON.stringify([
     cursor,
     raw,
@@ -158,11 +165,13 @@ export function Assistant({
     config,
     custom,
     composingRoman,
+    english,
   ]);
   useEffect(() => {
     const id = ++seq.current;
     if (!enabled) return;
     const q = {
+      english,
       prefix,
       context,
       config,
@@ -170,7 +179,9 @@ export function Assistant({
       personal,
       usage,
       spelling,
-      exact: composingRoman ? candidates(raw, personal).map((c) => c.text) : [],
+      exact: composingRoman
+        ? candidates(raw, personal, context).map((c) => c.text)
+        : [],
     };
     const w = worker.current;
     if (!w || failed) {
@@ -195,8 +206,9 @@ export function Assistant({
     failed,
     raw,
     composingRoman,
+    english,
   ]);
-  const options =
+  const ranked =
     enabled && answer.key === key
       ? answer.list
       : enabled && !prefix
@@ -204,6 +216,7 @@ export function Assistant({
             [],
             {},
             {
+              english,
               prefix,
               context,
               config,
@@ -215,6 +228,15 @@ export function Assistant({
             },
           )
         : base.map((c) => c.text).slice(0, config.limit);
+  const options = comp
+    ? [
+        ...new Set([
+          ...base.filter((c) => c.source !== 'literal').map((c) => c.text),
+          ...ranked.filter((w) => w !== raw),
+          raw,
+        ]),
+      ].slice(0, config.limit)
+    : ranked;
   const chosen = options[selected] ?? options[0];
   useEffect(() => {
     if (phon)
@@ -226,24 +248,37 @@ export function Assistant({
       );
   }, [phon, value, chosen, start, end, composingRoman, onPreview]);
   function learn(w: string) {
+    if (english) {
+      if (config.learning && !Object.hasOwn(Object.prototype, w.toLowerCase()))
+        void writeUsage(w.toLowerCase())
+          .then(readUsage)
+          .then(setUsage)
+          .catch(() => {});
+      return;
+    }
     if (config.learning && w.length <= 200 && /^[\u0900-\u097f ]+$/u.test(w))
       void writeUsage(w)
         .then(readUsage)
         .then(setUsage)
         .catch(() => message('Could not save learning'));
   }
+  const restoreCaret = useRef<number | null>(null);
+  useLayoutEffect(() => {
+    const pos = restoreCaret.current;
+    if (pos === null) return;
+    restoreCaret.current = null;
+    ref.current?.focus();
+    ref.current?.setSelectionRange(pos, pos);
+  });
   function insert(text: string, a: number, b: number, chosenWord = false) {
     const pos = a + text.length;
     const next = value.slice(0, a) + text + value.slice(b);
     markAccepted(chosenWord && !/\s$/.test(text) ? { value: next, pos } : null);
+    restoreCaret.current = pos;
     change(next);
     setCursor(pos);
     select(0);
     pause(!chosenWord && !/\s$/.test(text));
-    requestAnimationFrame(() => {
-      ref.current?.focus();
-      ref.current?.setSelectionRange(pos, pos);
-    });
   }
   function accept(w: string, space = false) {
     const source = base.find((c) => c.text === w)?.source;
@@ -252,6 +287,7 @@ export function Assistant({
     if (source !== 'literal') learn(w);
     if (
       comp &&
+      (!space || selected > 0) &&
       config.learning &&
       source &&
       source !== 'literal' &&
@@ -284,7 +320,13 @@ export function Assistant({
       return;
     }
     const short = expansion(left);
-    if (!blocked && !legacy && short && [' ', 'Tab'].includes(e.key)) {
+    if (
+      !english &&
+      !blocked &&
+      !legacy &&
+      short &&
+      [' ', 'Tab'].includes(e.key)
+    ) {
       e.preventDefault();
       insert(short.text + ' ', cursor - short.key.length, cursor);
       return;
@@ -341,20 +383,28 @@ export function Assistant({
           aria-pressed={english}
           onClick={() => {
             toggle(!english);
+            markAccepted(null);
+            select(0);
             pause(false);
           }}
         >
-          {english ? 'English passthrough' : 'Hindi phonetic'} · toggle
+          {english ? 'English suggestions' : 'Hindi phonetic'} · toggle
         </button>
       )}
       {options.length > 0 && (
         <div
           role="listbox"
           aria-live="polite"
-          aria-label="Hindi candidates"
+          aria-label={english ? 'English candidates' : 'Hindi candidates'}
           className="choices"
         >
-          <strong>{prefix ? 'Complete' : 'Next word · अगला शब्द'}</strong>
+          <strong>
+            {prefix
+              ? 'Complete'
+              : english
+                ? 'Next word'
+                : 'Next word · अगला शब्द'}
+          </strong>
           {options.map((w) => (
             <button
               type="button"
@@ -409,8 +459,12 @@ export function Assistant({
         onKeyDown={keydown}
       />
       <small>
-        {phon ? 'Space commits · Enter selects · ' : ''}↑ ↓ choose · Tab accepts
-        · Esc dismisses
+        {english
+          ? 'Space keeps your spelling · '
+          : phon
+            ? 'Space commits · Enter selects · '
+            : ''}
+        ↑ ↓ choose · Tab accepts · Esc dismisses
       </small>
       {failed && <p>Language files unavailable. Using built-in suggestions.</p>}
       <details>

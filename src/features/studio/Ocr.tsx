@@ -1,3 +1,4 @@
+import { checks } from './proof';
 import { fromPdf, fromWord } from './readOffice';
 import { unicodeToKrutiDev } from '../converter/engine';
 import { createDoc } from '../documents/model';
@@ -5,6 +6,10 @@ import { word, download } from '../documents/export';
 import { useState, useRef, useEffect } from 'react';
 import type { Worker } from 'tesseract.js';
 export function Ocr({ insert }: { insert: (text: string) => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [pages, setPages] = useState<string[]>([]);
+  const [page, go] = useState(0);
+  const [office, layout] = useState(false);
   const [file, pick] = useState<File>();
   const [force, setForce] = useState(false);
   const [font, choose] = useState('Kruti Dev 010');
@@ -33,6 +38,9 @@ export function Ocr({ insert }: { insert: (text: string) => void }) {
   async function scan() {
     const id = ++ticket.current;
     run(true);
+    setPages([]);
+    go(0);
+    review('');
     say('Starting offline OCR…');
     try {
       if (!file) return;
@@ -72,6 +80,17 @@ export function Ocr({ insert }: { insert: (text: string) => void }) {
           }
           worker.current = w;
         }
+        const preview = document.createElement('canvas');
+        preview.width = Math.min(1500, canvas.width);
+        preview.height = Math.max(
+          1,
+          Math.round((preview.width * canvas.height) / canvas.width),
+        );
+        preview
+          .getContext('2d')!
+          .drawImage(canvas, 0, 0, preview.width, preview.height);
+        const url = preview.toDataURL('image/jpeg', 0.88);
+        setPages((old) => [...old, url]);
         return (await worker.current.recognize(canvas)).data.text;
       };
       let value = '';
@@ -113,6 +132,25 @@ export function Ocr({ insert }: { insert: (text: string) => void }) {
       }
     }
   }
+  const flags = checks(result);
+  const warnings = flags.map(({ index, value, label, fix }) => (
+    <div className="reviewWarning" key={label + index}>
+      <strong>{label}</strong>
+      <br />
+      {value.slice(0, 110)}
+      {fix && (
+        <button
+          onClick={() =>
+            review(
+              result.slice(0, index) + fix + result.slice(index + value.length),
+            )
+          }
+        >
+          Use {fix}
+        </button>
+      )}
+    </div>
+  ));
   return (
     <div className="officeImport">
       <p>
@@ -127,6 +165,8 @@ export function Ocr({ insert }: { insert: (text: string) => void }) {
         onChange={(e) => {
           const f = e.target.files?.[0];
           if (!f) return;
+          setPages([]);
+          go(0);
           pick(undefined);
           set('');
           review('');
@@ -185,6 +225,61 @@ export function Ocr({ insert }: { insert: (text: string) => void }) {
         </button>
       )}
       <p role="status">{status}</p>
+      {result && !busy && (
+        <>
+          {pages.length > 0 && (
+            <button onClick={() => dialog.current?.showModal()}>
+              Compare scan and text
+            </button>
+          )}
+          <dialog
+            ref={dialog}
+            className="compareScan"
+            aria-label="Compare scan and text"
+          >
+            <button onClick={() => dialog.current?.close()}>Done</button>
+            <select
+              aria-label="Scanned page"
+              value={page}
+              onChange={(e) => go(+e.target.value)}
+            >
+              {pages.map((_, i) => (
+                <option key={i} value={i}>
+                  Scan {i + 1}
+                </option>
+              ))}
+            </select>
+            <div className="reviewColumns">
+              <div>
+                {pages[page] && <img src={pages[page]} alt="Original scan" />}
+              </div>
+              <div>
+                <textarea
+                  aria-label="Correct text"
+                  value={result}
+                  onChange={(e) => review(e.target.value)}
+                />
+                {warnings}
+              </div>
+            </div>
+          </dialog>
+          {flags.length > 0 && (
+            <details open>
+              <summary>Review checks ({flags.length})</summary>
+              {warnings}
+            </details>
+          )}
+          <label>
+            <input
+              type="checkbox"
+              checked={office}
+              onChange={(e) => layout(e.target.checked)}
+            />{' '}
+            Office letter layout · join wrapped lines, center heading and align
+            closing in Word
+          </label>
+        </>
+      )}
       <textarea
         rows={10}
         disabled={busy}
@@ -234,7 +329,10 @@ export function Ocr({ insert }: { insert: (text: string) => void }) {
                 const doc = createDoc('Letter', result);
                 const legacy = font === 'Kruti Dev 010';
                 doc.format.font = legacy ? 'Arial' : font;
-                download(await word(doc, legacy), 'Letter-' + font + '.docx');
+                download(
+                  await word(doc, legacy, office),
+                  'Letter-' + font + '.docx',
+                );
               } catch (err) {
                 say(String(err));
               }

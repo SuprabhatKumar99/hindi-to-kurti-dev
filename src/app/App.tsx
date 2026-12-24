@@ -186,7 +186,7 @@ function Shell() {
             ))}
           </nav>
           <div className="side-bottom">
-            HindiType v1.4
+            HindiType v1.8
             <br />
             Private by design
           </div>

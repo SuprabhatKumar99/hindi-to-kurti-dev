@@ -73,7 +73,7 @@ export async function fromPdf(
       if (force || s.length < 30 || s.includes('�')) {
         const v = page.getViewport({ scale: 1 });
         const viewport = page.getViewport({
-          scale: 3000 / Math.max(v.width, v.height),
+          scale: 3900 / Math.max(v.width, v.height),
         });
         const canvas = document.createElement('canvas');
         canvas.width = Math.ceil(viewport.width);

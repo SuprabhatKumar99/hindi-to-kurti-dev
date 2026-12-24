@@ -1,3 +1,43 @@
+# HindiType 1.8 · Roman Hindi word formation
+
+Type sewa me shriman parwal wala kala and press Space after each word. Expected output is सेवा में श्रीमान परवल वाला काला. Try kalaa for कला, kal for कल and kaalaa or kala for काला. In a phrase such as lalit kala the intended sense is usually ललित कला. These defaults are choices for ambiguous spellings. Select a different suggestion to teach a preference. To remove an older learned entry, go to Settings → Personal dictionary and delete that entry. Existing preferences take priority and are not cleared by the update.
+
+### Engine
+
+Both editors share ranked word choices. The new lookup uses the Dakshina Hindi training lexicon and a separate Hindi dictionary index with alternate spellings, vowel lengths and omitted vowels. Prefix groups are decompressed locally on demand. No hosted service or key is required. The compiled word indexes add around 6 MB to the initial application download before transfer compression. The workspace no longer saves every Space-key conversion as an explicit personal mapping or restores a stale cursor position after a rapid keystroke.
+
+### Evaluation
+
+Run node_modules/.bin/vite-node scripts/word-evaluation.ts from the repository root. This counts one vote per Hindi test TSV row, exact NFC match, no context or user settings. The separate Hindi dictionary can contain test words. These results do not measure full sentences, all suggestions in the UI, or the OCR system.
+
+| Candidate metric on 4,502 Dakshina Hindi rows | 1.7 | 1.8 |
+|---|---:|---:|
+| First candidate correct | 546 (12.1%) | 1,541 (34.2%) |
+| Within first five candidates | 547 (12.2%) | 2,144 (47.6%) |
+
+Names, regional variants and ambiguous spellings can still be wrong. Review official documents. Use English mode for literal English. Deployment remains static. Save open work and install the updated service worker online before testing offline.
+# HindiType 1.7 • Offline bilingual suggestions
+
+Quick typing starts in Hindi phonetic mode. Click Hindi phonetic · toggle to switch to English. In Hindi Writer, choose English from the language buttons. In either editor, Space preserves English as typed. Click a suggestion or press Tab to accept. Escape dismisses suggestions. In Hindi phonetic mode Space still converts the current word. Try typing pustakal and choosing पुस्तकालय, or switch to English and type Appli for Application.
+
+The existing Hindi lexicon contains 371,134 entries including inflected forms. A new 593,782-row Latin spelling index covers 351,677 Hindi entries. It supplements the smaller hand-written dictionary. Roman spellings are approximate and can be ambiguous. For rare names choose a candidate or add a personal mapping. English has 274,932 entries, a priority list of common and office words, and short context rules for sequences like Thank you and Please find attached. The dictionaries provide suggestions, not definitions or translation. English prediction is limited to curated contexts. Review suggestions before using them in official letters.
+
+The updated offline cache needs about 12 MB more uncompressed space. Save work and accept the update while online. Wait for Offline assets ready. Settings control autocomplete, prediction, Tab acceptance and usage learning. See DICTIONARY-LICENSING.md for attribution. Run scripts/bilingual.mjs against a production server at 127.0.0.1:4382 to check both editors in Chromium.
+
+# HindiType 1.6 • Everyday Roman Hindi and Kruti Dev Word export
+
+Type bhagalpur sewa and press Space after each word in Quick typing or Hindi Writer. Both bhaagalapur and sewaa still work. The shared engine also recognizes spelling variants of office words, w/v and repeated vowels. Longer words can match one adjacent letter swap when the resulting dictionary choice is unique. Unknown words still use phonetic conversion. Personal mappings take priority. Use the personal dictionary for uncommon names.
+
+Choose Kruti Dev 010 in Hindi Writer under Page font. The live preview uses an installed font or a licensed font file you select locally. The editor, saved drafts, print and PDF stay Unicode. Word downloads convert Hindi runs to Kruti Dev 010 and preserve Latin text separately. Install Kruti Dev 010 in Word for display. The font is not bundled. The Chromium check verified the DOCX font labels and encoded text, not the appearance in desktop Word.
+
+# HindiType 1.5 • Scan review and Word layout
+
+Choose PDF, Word & Image to Hindi, then read a scan. Use Compare scan and text to edit beside a local preview. The selector lists OCR scans only. Force OCR for PDFs with a misleading text layer. Review checks highlight suspicious lines, invalid DD.MM.YYYY dates and possible letter–digit swaps in common registration numbers. Compare the original before accepting a suggestion. These rules cannot verify valid-looking errors, read arbitrary handwriting or resolve crossed-out text.
+
+Office letter layout is optional. It removes empty lines, joins likely wrapped body lines, centers the first heading and aligns a recognized closing to the right. Remove stray header text before exporting. Leave it unchecked to preserve line breaks. Review pagination in Word with the intended fonts installed.
+
+The private scan still produced a wrong date and vehicle code with increased resolution. Human review corrected them. Both reviewed exports matched the same transcription after decoding. 72 unit tests passed, along with offline scan and Word checks and the Pages subpath smoke test. This is a pilot release.
+
 # HindiType 1.4 • Offline office import
 
 See [IMPORT.md](IMPORT.md) for instructions. This version adds PDF text extraction and scanned-page OCR, DOCX body import, font selection and a transport office reply template. The static bundle is about 29 MB. Both CI jobs use Ubuntu 24.04. Enable Pages with GitHub Actions in the repository.

@@ -44,7 +44,7 @@ export function Landing({ hi, toggle }: { hi: boolean; toggle: () => void }) {
       '#/',
       'Quick typing',
       'त्वरित टाइपिंग',
-      'Write short messages and choose from Hindi suggestions.',
+      'Type with Hindi and English word suggestions.',
       'छोटे संदेश लिखें और हिंदी शब्द चुनें।',
       Keyboard,
     ],
@@ -236,14 +236,14 @@ export function Landing({ hi, toggle }: { hi: boolean; toggle: () => void }) {
         <details className="lpRelease">
           <summary>
             {t(
-              'Version 1.4 · Changes and limitations',
-              'संस्करण 1.4 · बदलाव और सीमाएँ',
+              'Version 1.8 · Changes and limitations',
+              'संस्करण 1.8 · बदलाव और सीमाएँ',
             )}
           </summary>
           <p>
             {t(
-              'Import PDF, Word and images locally, review Hindi text and download a Kruti Dev 010 or Unicode Word file.',
-              'पीडीएफ, वर्ड और चित्र से पाठ निकालें और कृति देव 010 या यूनिकोड में सहेजें।',
+              'Type kala for काला, kalaa for कला or kal for कल. Choose another spelling to remember it locally.',
+              'काला के लिए kala, कला के लिए kalaa और कल के लिए kal लिखें।',
             )}
           </p>
           <p>
@@ -254,7 +254,7 @@ export function Landing({ hi, toggle }: { hi: boolean; toggle: () => void }) {
           </p>
         </details>
         <div className="lpFooter">
-          <b>HindiType 1.4</b>
+          <b>HindiType 1.8</b>
           <a href="#/practice">{t('Typing practice', 'अभ्यास')}</a>
           <a href="#/help">{t('Help & privacy', 'सहायता और गोपनीयता')}</a>
         </div>

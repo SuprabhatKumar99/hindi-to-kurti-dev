@@ -1,3 +1,4 @@
+import { unicodeToKrutiDev } from '../converter/engine';
 import type { JSONContent } from '@tiptap/react';
 import {
   Table,
@@ -82,7 +83,7 @@ export async function exportWord(
             (typeof AlignmentType)[keyof typeof AlignmentType]
           >
         )[node.attrs?.textAlign] ?? AlignmentType.LEFT;
-      const runs = (node.content ?? []).map((n) => {
+      const runs = (node.content ?? []).flatMap((n) => {
         const has = (type: string) => n.marks?.some((m) => m.type === type);
         const style = n.marks?.find((m) => m.type === 'textStyle')?.attrs;
         const bold = heading || has('bold'),
@@ -90,21 +91,34 @@ export async function exportWord(
           points = Math.round(
             (parseInt(style?.fontSize) || (heading ? size * 1.45 : size)) * 1.5,
           );
-        return new TextRun({
-          text: n.text ?? '',
-          break: n.type === 'hardBreak' ? 1 : 0,
-          font: style?.fontFamily ?? font,
-          size: points,
-          sizeComplexScript: points,
-          bold,
-          boldComplexScript: bold,
-          italics,
-          italicsComplexScript: italics,
-          underline: has('underline') ? {} : undefined,
-          strike: has('strike'),
-          color: style?.color?.replace('#', ''),
-          highlight: has('highlight') ? 'yellow' : undefined,
-        });
+        const legacy = font === 'Kruti Dev 010';
+        const converted = legacy && n.text ? unicodeToKrutiDev(n.text) : null;
+        if (converted?.unsupportedCharacters.some((c) => /[ऀ-ॿ]/u.test(c)))
+          throw Error(
+            'Some Hindi characters cannot be encoded. Choose a Unicode font.',
+          );
+        return (converted?.runs ?? [{ text: n.text ?? '', font: 'plain' }]).map(
+          (run) =>
+            new TextRun({
+              text: run.text,
+              break: n.type === 'hardBreak' ? 1 : 0,
+              font: legacy
+                ? run.font === 'kruti'
+                  ? font
+                  : 'Arial'
+                : (style?.fontFamily ?? font),
+              size: points,
+              sizeComplexScript: points,
+              bold,
+              boldComplexScript: bold,
+              italics,
+              italicsComplexScript: italics,
+              underline: has('underline') ? {} : undefined,
+              strike: has('strike'),
+              color: style?.color?.replace('#', ''),
+              highlight: has('highlight') ? 'yellow' : undefined,
+            }),
+        );
       });
       children.push(
         new Paragraph({

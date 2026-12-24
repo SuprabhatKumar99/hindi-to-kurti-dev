@@ -422,3 +422,11 @@
 .officeImport{display:grid;min-width:0;gap:.65rem;overflow-wrap:anywhere}
 .officeImport :is(input[type=file],textarea,select){max-width:100%;min-width:0;width:100%}
 .officeImport textarea{padding:.65rem;line-height:1.6;font-size:17px}
+.officeImport .compareScan{position:fixed;margin:auto;width:96vw;max-width:1540px;padding:1rem;border-radius:14px;background:white;color:#12352e}
+.compareScan::backdrop{background:#132621ad}
+.reviewColumns{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:10px}
+.reviewColumns>div{min-width:0;height:71vh;overflow:auto}
+.officeImport .reviewColumns img{width:100%;min-width:680px;max-width:none;max-height:none}
+.officeImport .reviewColumns textarea{height:50vh}
+.reviewWarning{background:#fff3d3;color:#63380b;padding:10px;border-radius:6px;margin:6px 0;font-size:14px;overflow-wrap:anywhere}
+@media(max-width:760px){.reviewColumns{grid-template-columns:1fr}.reviewColumns>div{height:34vh}}

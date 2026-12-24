@@ -1,3 +1,5 @@
+let english = '',
+  romanData = '';
 import { rank, type Model, type Query } from './rank';
 let words: string[] = [],
   grams: Model = {};
@@ -17,8 +19,16 @@ self.onmessage = async ({
     ready = Promise.all([
       get('words.txt').then((r) => r.text()),
       get('grams.json').then((r) => r.json()),
+      get('english.txt')
+        .then((r) => r.text())
+        .catch(() => ''),
+      get('roman.txt')
+        .then((r) => r.text())
+        .catch(() => ''),
     ])
-      .then(([text, model]) => {
+      .then(([text, model, en, latin]) => {
+        english = en;
+        romanData = latin;
         words = text.split('\n');
         grams = model;
       })
@@ -28,5 +38,8 @@ self.onmessage = async ({
   latest = data.id;
   await ready;
   if (latest === data.id)
-    self.postMessage({ id: data.id, list: rank(words, grams, data.q) });
+    self.postMessage({
+      id: data.id,
+      list: rank(words, grams, data.q, english, romanData),
+    });
 };

@@ -1,3 +1,5 @@
+import { isKruti } from '../../lib/kruti';
+import { KrutiOptions, KrutiImport } from '../../components/KrutiFonts';
 import { safePairs } from '../spellcheck/engine';
 import { enhance } from './enhance';
 import { checks } from './proof';
@@ -132,10 +134,10 @@ export function Ocr({ insert }: { insert: (text: string) => void }) {
             throw Error('Reduce the batch size.');
           value += s + '\n\n';
           const d = createDoc('Scan', s);
-          const legacy = font === 'Kruti Dev 010';
+          const legacy = isKruti(font);
           d.format.font = legacy ? 'Arial' : font;
           files['scan-' + (i + 1) + '.docx'] = new Uint8Array(
-            await (await word(d, legacy, office)).arrayBuffer(),
+            await (await word(d, legacy, office, font)).arrayBuffer(),
           );
         }
         progress('Preparing download');
@@ -270,16 +272,14 @@ export function Ocr({ insert }: { insert: (text: string) => void }) {
             value={font}
             onChange={(e) => choose(e.target.value)}
           >
-            {[
-              'Kruti Dev 010',
-              'Mangal',
-              'Nirmala UI',
-              'Hind',
-              'Noto Sans Devanagari',
-            ].map((f) => (
-              <option key={f}>{f}</option>
-            ))}
+            <KrutiOptions value={font} />
+            {['Mangal', 'Nirmala UI', 'Hind', 'Noto Sans Devanagari'].map(
+              (f) => (
+                <option key={f}>{f}</option>
+              ),
+            )}
           </select>
+          {isKruti(font) && <KrutiImport choose={choose} />}
         </div>
       )}
       {src && <img src={src} style={{ maxHeight: 160 }} alt="Selected page" />}
@@ -447,7 +447,7 @@ export function Ocr({ insert }: { insert: (text: string) => void }) {
             Download font
             <select value={font} onChange={(e) => choose(e.target.value)}>
               <optgroup label="Kruti Dev">
-                <option>Kruti Dev 010</option>
+                <KrutiOptions value={font} />
               </optgroup>
               <optgroup label="Unicode">
                 {['Mangal', 'Nirmala UI', 'Hind', 'Noto Sans Devanagari'].map(
@@ -463,25 +463,28 @@ export function Ocr({ insert }: { insert: (text: string) => void }) {
             Kruti Dev applies only to Hindi. Scans do not reproduce signatures
             or original layout.
           </p>
-          {font === 'Kruti Dev 010' && (
-            <details>
-              <summary>Kruti Dev codes</summary>
-              <textarea
-                aria-label="Legacy output"
-                readOnly
-                value={unicodeToKrutiDev(result).text}
-              />
-            </details>
+          {isKruti(font) && (
+            <>
+              <KrutiImport choose={choose} />
+              <details>
+                <summary>Kruti Dev codes</summary>
+                <textarea
+                  aria-label="Legacy output"
+                  readOnly
+                  value={unicodeToKrutiDev(result).text}
+                />
+              </details>
+            </>
           )}
           <button
             disabled={busy}
             onClick={async () => {
               try {
                 const doc = createDoc('Letter', result);
-                const legacy = font === 'Kruti Dev 010';
+                const legacy = isKruti(font);
                 doc.format.font = legacy ? 'Arial' : font;
                 download(
-                  await word(doc, legacy, office),
+                  await word(doc, legacy, office, font),
                   'Letter-' + font + '.docx',
                 );
               } catch (err) {

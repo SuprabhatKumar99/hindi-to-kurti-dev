@@ -22,7 +22,7 @@ export async function fromWord(file: File) {
           const legacy =
             f &&
             Array.from(f.attributes).some((a) =>
-              /kruti\s*dev\s*0?10\b/i.test(a.value),
+              /kruti\s*dev\s*0?1[01]\b/i.test(a.value),
             );
           return Array.from(r.children)
             .map((c) => {

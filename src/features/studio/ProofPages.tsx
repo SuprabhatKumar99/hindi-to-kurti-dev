@@ -1,3 +1,4 @@
+import { isKruti } from '../../lib/kruti';
 import { useEffect, useRef, useState } from 'react';
 import type { Editor } from '@tiptap/react';
 import type { Office } from './office';
@@ -37,7 +38,7 @@ export function ProofPages({
         .querySelectorAll('.inlineHint,.ProseMirror-trailingBreak')
         .forEach((e) => e.remove());
       Object.assign(content.style, {
-        fontFamily: font === 'Kruti Dev 010' ? 'Mukta' : font,
+        fontFamily: isKruti(font) ? 'Mukta' : font,
         fontSize: size + 'px',
         lineHeight: String(line),
         width: w + 'px',

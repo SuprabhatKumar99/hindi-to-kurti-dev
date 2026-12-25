@@ -78,7 +78,7 @@ export function Landing({ hi, toggle }: { hi: boolean; toggle: () => void }) {
       '#/studio?panel=ocr',
       'PDF, Word & image OCR',
       'पीडीएफ, वर्ड और चित्र',
-      'Review text and export a Kruti Dev 010 Word file.',
+      'Review text and export a Kruti Dev 010 or 011 Word file.',
       'पाठ जाँचें और कृति देव 010 में सहेजें।',
       ScanText,
     ],
@@ -254,8 +254,8 @@ export function Landing({ hi, toggle }: { hi: boolean; toggle: () => void }) {
         <details className="lpRelease">
           <summary>
             {t(
-              'Version 2.0 Beta · Changes and limitations',
-              'संस्करण 2.0 Beta · बदलाव और सीमाएँ',
+              'Version 2.2 Beta · Changes and limitations',
+              'संस्करण 2.2 Beta · बदलाव और सीमाएँ',
             )}
           </summary>
           <p>
@@ -272,7 +272,7 @@ export function Landing({ hi, toggle }: { hi: boolean; toggle: () => void }) {
           </p>
         </details>
         <div className="lpFooter">
-          <b>HindiType 2.0 Beta</b>
+          <b>HindiType 2.2 Beta</b>
           <a href="#/practice">{t('Typing practice', 'अभ्यास')}</a>
           <a href="#/help">{t('Help & privacy', 'सहायता और गोपनीयता')}</a>
         </div>

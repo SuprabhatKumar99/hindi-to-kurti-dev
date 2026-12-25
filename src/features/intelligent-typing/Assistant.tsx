@@ -1,3 +1,4 @@
+import { PhraseHint } from './PhraseHint';
 import { reject } from './feedback';
 import { revise } from '../transliteration/engine/smart';
 import { Coach } from '../intelligent-typing/Coach';
@@ -410,6 +411,19 @@ export function Assistant({
         >
           {english ? 'English suggestions' : 'Hindi phonetic'} · toggle
         </button>
+      )}
+      {phon && !english && !ime && !right && (
+        <PhraseHint
+          left={left}
+          prefs={personal}
+          apply={(source, text) => {
+            if (
+              ref.current?.selectionStart === cursor &&
+              ref.current.selectionEnd === cursor
+            )
+              insert(text, cursor - source.length, cursor, true);
+          }}
+        />
       )}
       {options.length > 0 && (
         <div

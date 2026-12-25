@@ -128,3 +128,16 @@ body:has(.writer),body:has(.writer) :is(.shell,main,.writer,.writerGrid,.paper,.
 @media print{.inlineHint{display:none}}
 .writer .saveStatus{font-size:13px}
 #writer-tools{overflow-wrap:anywhere}
+.officePhrase{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;margin:8px 0;padding:8px 12px;background:var(--active);border-radius:9px;color:var(--accent);font-size:13px}
+.officePhrase button{border:1px solid var(--line);color:inherit;background:var(--surface);padding:5px 12px;border-radius:7px}
+.officePhrase button[lang]{grid-column:1/-1;white-space:normal;text-align:left;font-size:18px;line-height:1.55;height:auto;justify-content:flex-start}
+.officePhrase button:hover{border-color:var(--accent)}
+@media print{.officePhrase{display:none}}
+@font-face{font-family:"Kruti Dev 010";src:url("/fonts/krdev010.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Kruti Dev 011";src:url("/fonts/krdev011.ttf") format("truetype");font-display:swap}
+.krutiPicker{display:flex;flex-wrap:wrap;gap:12px;align-items:start;padding:12px}
+.krutiImport{display:grid;min-width:0;gap:4px;font-size:13px}
+.krutiImport label{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.krutiImport input{min-width:0;max-width:100%}
+.krutiImport ::file-selector-button{background:var(--active);color:var(--accent);border-radius:6px;padding:5px 8px;cursor:pointer}
+@media print{.krutiImport,.krutiPicker{display:none}}

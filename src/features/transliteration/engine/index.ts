@@ -1,3 +1,4 @@
+import { officeWord } from './office';
 import { feedback } from '../../intelligent-typing/feedback';
 import { settings } from '../../intelligent-typing/preferences';
 import { infer, fuzzy, revise } from './smart';
@@ -192,13 +193,15 @@ export function candidates(
     add('हैं', 'dictionary');
   if (
     ['main', 'mai', 'me', 'mein'].includes(key) &&
-    /(?:^|\s)(?:सेवा|कार्यालय|जिले|संबंध|विषय|विभाग|भारत|घर|स्कूल)\s+$/u.test(
+    /(?:^|\s)(?:सेवा|कार्यालय|जिले|संबंध|विषय|संदर्भ|विभाग|भारत|घर|स्कूल)\s+$/u.test(
       context,
     )
   )
     add('में', 'dictionary');
   if (key === 'ki' && /(?:कहना|कहा|है|था|बताया)\s+$/u.test(context))
     add('कि', 'dictionary');
+  const office = officeWord(key, context);
+  if (office) add(office, 'dictionary');
   for (const h of matches(key)) add(h, 'dictionary');
   const found = forms(key, relaxedKey(key));
   const predicted = infer(key);

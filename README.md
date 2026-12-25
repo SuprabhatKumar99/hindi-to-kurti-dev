@@ -1,4 +1,4 @@
-# HindiType 2.0 Beta • Offline Hindi office MVP
+# HindiType 2.2 Beta • Offline Hindi office MVP
 [Using Hindi and English suggestions](RELEASE.md)
 
 [PDF, Word and image import guide](IMPORT.md)

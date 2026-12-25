@@ -1,0 +1,62 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> hinditype@2.2.0-beta.1 test
+> vitest run
+
+
+ RUN  v3.2.0 /workspace/scratch/f695017c9d7a/HindiType
+
+stdout | src/features/converter/engine/benchmark.test.ts > reports conversion timings
+{
+  characters: 1000,
+  forwardMs: 4.460797000000184,
+  reverseMs: 12.075378999999884
+}
+{
+  characters: 10000,
+  forwardMs: 15.681653000000097,
+  reverseMs: 8.292789999999968
+}
+{
+  characters: 100000,
+  forwardMs: 238.46042399999988,
+  reverseMs: 205.5921699999999
+}
+
+ ✓ src/features/converter/engine/benchmark.test.ts (1 test) 508ms
+   ✓ reports conversion timings  506ms
+ ✓ src/features/transliteration/tests/engine.test.ts (5 tests) 280ms
+ ✓ src/features/transliteration/tests/word-forms.test.ts (2 tests) 363ms
+   ✓ keeps the intended vowel and common office honorifics  330ms
+ ✓ src/features/studio/phonetic.test.ts (2 tests) 182ms
+ ✓ src/features/transliteration/tests/office.test.ts (9 tests) 457ms
+stdout | scripts/accuracy.test.js > held-out next words and prefix completions
+{"prefixMode":false,"n":1298,"first":239,"hits":471,"top1":0.18412942989214176,"top5":0.3628659476117103,"p50ms":0.11117700000022523,"p95ms":0.8653989999997975}
+{"prefixMode":true,"n":939,"first":505,"hits":766,"top1":0.5378061767838126,"top5":0.8157614483493077,"p50ms":1.7113580000004731,"p95ms":11.882176000000072}
+
+ ✓ src/features/transliteration/tests/spellings.test.ts (2 tests) 173ms
+ ✓ scripts/accuracy.test.js (1 test) 3785ms
+   ✓ held-out next words and prefix completions  3775ms
+ ✓ src/features/studio/release.test.ts (4 tests) 443ms
+   ✓ applies context without changing protected text  438ms
+ ✓ src/features/keyboard/keys.test.ts (7 tests) 8ms
+ ✓ src/features/studio/tools.test.ts (4 tests) 66ms
+ ✓ src/features/intelligent-typing/bilingual.test.ts (3 tests) 8ms
+ ✓ src/features/converter/engine/conversion.test.ts (23 tests) 82ms
+ ✓ src/tests/security.test.ts (3 tests) 39ms
+ ✓ src/features/intelligent-typing/rank.test.ts (3 tests) 11ms
+ ✓ src/features/intelligent-typing/preferences.test.ts (2 tests) 13ms
+ ✓ src/features/spellcheck/engine.test.ts (6 tests) 12ms
+ ✓ src/features/studio/proof.test.ts (2 tests) 5ms
+ ✓ src/tests/app.test.tsx (7 tests) 2095ms
+   ✓ Phase 1 > renders demonstration and accessible source  612ms
+   ✓ Phase 1 > clears, undoes and redoes  413ms
+   ✓ Phase 1 > navigates and preserves input  549ms
+ ✓ src/features/intelligent-typing/engine.test.ts (2 tests) 6ms
+ ✓ src/features/documents/model.test.ts (4 tests) 6ms
+
+ Test Files  20 passed (20)
+      Tests  92 passed (92)
+   Start at  11:50:52
+   Duration  9.55s (transform 9.89s, setup 0ms, collect 26.78s, tests 8.54s, environment 18.40s, prepare 4.96s)
+

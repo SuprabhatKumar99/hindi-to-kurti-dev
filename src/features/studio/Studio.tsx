@@ -1,3 +1,6 @@
+import { isKruti } from '../../lib/kruti';
+import { KrutiOptions } from '../../components/KrutiFonts';
+import { PhraseHint } from '../intelligent-typing/PhraseHint';
 import { reject } from '../intelligent-typing/feedback';
 import './office.css';
 import { ProofPages } from './ProofPages';
@@ -965,7 +968,7 @@ export default function Studio() {
           value={font}
           onChange={(e) => face(e.target.value)}
         >
-          <option>Kruti Dev 010</option>
+          <KrutiOptions value={font} />
           {fonts.map((f) => (
             <option key={f}>{f}</option>
           ))}
@@ -1044,6 +1047,38 @@ export default function Studio() {
           ed.isActive('orderedList'),
         )}
       </div>
+      {phonetic &&
+        !preview &&
+        pos &&
+        !pos.nodeAfter &&
+        ed.state.selection.empty &&
+        !ed.view.composing && (
+          <PhraseHint
+            left={pos.parent.textBetween(0, pos.parentOffset, '', '\n')}
+            prefs={repository.load()}
+            apply={(source, text) => {
+              const { empty, $from, from } = ed.state.selection;
+              if (
+                !empty ||
+                $from.nodeAfter ||
+                $from.parentOffset < source.length ||
+                $from.parent.textBetween(
+                  $from.parentOffset - source.length,
+                  $from.parentOffset,
+                  '',
+                  '\n',
+                ) !== source
+              )
+                return;
+              ed.view.dispatch(
+                ed.state.tr
+                  .insertText(text, from - source.length, from)
+                  .scrollIntoView(),
+              );
+              ed.view.focus();
+            }}
+          />
+        )}
       <div
         className="choices writerHints"
         ref={(node) => {
@@ -1125,8 +1160,10 @@ export default function Studio() {
           </small>
         )}
       </div>
-      {font === 'Kruti Dev 010' && (
+      {isKruti(font) && (
         <KrutiPreview
+          font={font}
+          choose={face}
           text={
             roman &&
             suggestion &&
@@ -1144,7 +1181,7 @@ export default function Studio() {
             className="paper"
             onClick={() => ed.view.focus()}
             style={{
-              fontFamily: font === 'Kruti Dev 010' ? 'Mukta' : font,
+              fontFamily: isKruti(font) ? 'Mukta' : font,
               fontSize: size,
               lineHeight: line,
               ...(preview ? { padding: margin + 'in' } : {}),

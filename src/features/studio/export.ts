@@ -1,3 +1,4 @@
+import { isKruti } from '../../lib/kruti';
 import { blank } from './office';
 import { Header, Footer, PageNumber, PageOrientation } from 'docx';
 import { unicodeToKrutiDev } from '../converter/engine';
@@ -95,7 +96,7 @@ export async function exportWord(
           points = Math.round(
             (parseInt(style?.fontSize) || (heading ? size * 1.45 : size)) * 1.5,
           );
-        const legacy = font === 'Kruti Dev 010';
+        const legacy = isKruti(font);
         const converted = legacy && n.text ? unicodeToKrutiDev(n.text) : null;
         if (converted?.unsupportedCharacters.some((c) => /[ऀ-ॿ]/u.test(c)))
           throw Error(

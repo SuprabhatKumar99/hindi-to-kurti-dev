@@ -1,0 +1,6 @@
+PASS offline font Kruti Dev 010
+PASS offline font Kruti Dev 011
+PASS custom import control with renamed test font
+PASS preview + mixed DOCX Kruti Dev 011
+PASS preview + mixed DOCX Kruti Dev 010
+PASS preview + mixed DOCX Kruti Dev 012

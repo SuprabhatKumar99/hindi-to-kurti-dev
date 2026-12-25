@@ -1,3 +1,4 @@
+import { defaultKruti, isKruti, unicodeFont } from '../../lib/kruti';
 import { letterLines } from '../studio/proof';
 import { Document, Packer, Paragraph, TextRun, AlignmentType } from 'docx';
 import { unicodeToKrutiDev } from '../converter/engine';
@@ -14,6 +15,7 @@ export async function word(
   doc: Doc,
   legacy: boolean,
   office = false,
+  legacyFont = defaultKruti,
 ): Promise<Blob> {
   const f = doc.format;
   const lines = office ? letterLines(doc.text) : doc.text.split(/\r?\n/u);
@@ -48,7 +50,14 @@ export async function word(
         (r) =>
           new TextRun({
             text: r.text,
-            font: r.font === 'kruti' ? 'Kruti Dev 010' : f.font,
+            font:
+              r.font === 'kruti'
+                ? isKruti(legacyFont)
+                  ? legacyFont
+                  : defaultKruti
+                : legacy
+                  ? 'Arial'
+                  : unicodeFont(f.font),
             size: office
               ? heading
                 ? 34

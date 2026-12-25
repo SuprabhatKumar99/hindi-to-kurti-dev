@@ -1,3 +1,5 @@
+import { unicodeFont } from '../../lib/kruti';
+import { useKruti } from '../../components/KrutiFonts';
 import { restore, validateProfile } from '../intelligent-typing/preferences';
 import { savePersonal, validatePersonal } from '../spellcheck/personal';
 import { Review } from '../spellcheck/Review';
@@ -96,6 +98,7 @@ export function Documents() {
     const timer = setTimeout(() => void persist(draft), 700);
     return () => clearTimeout(timer);
   }, [auto, dirty, draft, busy, persist]);
+  const { font: legacyFont, picker } = useKruti();
   function open(d: Doc) {
     if (dirty && !confirm('Discard unsaved changes?')) return;
     localStorage.removeItem(recovery);
@@ -115,7 +118,7 @@ export function Documents() {
         await exportWord(
           draft.rich,
           name,
-          draft.format.font,
+          unicodeFont(draft.format.font),
           draft.format.size,
           draft.format.line,
           draft.format.margin,
@@ -123,7 +126,10 @@ export function Documents() {
         return;
       }
       if (kind === 'word' || kind === 'legacyWord')
-        download(await word(draft, kind === 'legacyWord'), name + '.docx');
+        download(
+          await word(draft, kind === 'legacyWord', false, legacyFont),
+          name + '.docx',
+        );
       else if (kind === 'json')
         download(
           new Blob(
@@ -432,7 +438,7 @@ export function Documents() {
             rows={15}
             style={{
               width: '100%',
-              fontFamily: draft.format.font,
+              fontFamily: unicodeFont(draft.format.font),
               fontSize: draft.format.size + 'pt',
               fontWeight: draft.format.bold ? 'bold' : 'normal',
               fontStyle: draft.format.italic ? 'italic' : 'normal',
@@ -458,8 +464,9 @@ export function Documents() {
               </button>
             ))}
           </div>
+          {picker}
           <p>
-            Kruti Dev DOCX requires Kruti Dev 010 on the recipient’s device.
+            Kruti Dev DOCX requires {legacyFont} on the recipient’s device.
             Legacy TXT loses font boundaries. Review conversion before use.
           </p>
         </fieldset>

@@ -1,0 +1,60 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> hinditype@2.1.0-beta.1 test
+> vitest run
+
+
+ RUN  v3.2.0 /workspace/scratch/f695017c9d7a/HindiType
+
+stdout | src/features/converter/engine/benchmark.test.ts > reports conversion timings
+{
+  characters: 1000,
+  forwardMs: 2.9816390000000865,
+  reverseMs: 4.875980999999911
+}
+{
+  characters: 10000,
+  forwardMs: 17.30895899999996,
+  reverseMs: 27.57333399999993
+}
+{
+  characters: 100000,
+  forwardMs: 81.14023800000018,
+  reverseMs: 21.705248999999867
+}
+
+ ✓ src/features/converter/engine/benchmark.test.ts (1 test) 172ms
+ ✓ src/features/studio/tools.test.ts (4 tests) 65ms
+ ✓ src/features/studio/phonetic.test.ts (2 tests) 121ms
+ ✓ src/features/studio/release.test.ts (4 tests) 212ms
+ ✓ src/features/transliteration/tests/spellings.test.ts (2 tests) 236ms
+ ✓ src/features/transliteration/tests/engine.test.ts (5 tests) 152ms
+ ✓ src/features/transliteration/tests/word-forms.test.ts (2 tests) 590ms
+   ✓ keeps the intended vowel and common office honorifics  576ms
+ ✓ src/features/transliteration/tests/office.test.ts (9 tests) 660ms
+   ✓ converts upyukt bisay me kahana hai  453ms
+ ✓ src/features/documents/model.test.ts (4 tests) 32ms
+ ✓ src/features/converter/engine/conversion.test.ts (23 tests) 17ms
+ ✓ src/features/spellcheck/engine.test.ts (6 tests) 16ms
+ ✓ src/features/keyboard/keys.test.ts (7 tests) 20ms
+ ✓ src/features/intelligent-typing/bilingual.test.ts (3 tests) 13ms
+ ✓ src/features/intelligent-typing/rank.test.ts (3 tests) 18ms
+ ✓ src/tests/security.test.ts (3 tests) 14ms
+ ✓ src/features/intelligent-typing/engine.test.ts (2 tests) 16ms
+ ✓ src/features/intelligent-typing/preferences.test.ts (2 tests) 5ms
+ ✓ src/features/studio/proof.test.ts (2 tests) 6ms
+ ✓ src/tests/app.test.tsx (7 tests) 1394ms
+   ✓ Phase 1 > renders demonstration and accessible source  425ms
+   ✓ Phase 1 > navigates and preserves input  468ms
+stdout | scripts/accuracy.test.js > held-out next words and prefix completions
+{"prefixMode":false,"n":1298,"first":239,"hits":471,"top1":0.18412942989214176,"top5":0.3628659476117103,"p50ms":0.10035100000004604,"p95ms":0.8589629999999033}
+{"prefixMode":true,"n":939,"first":505,"hits":766,"top1":0.5378061767838126,"top5":0.8157614483493077,"p50ms":1.0769110000001092,"p95ms":4.890771000000086}
+
+ ✓ scripts/accuracy.test.js (1 test) 2246ms
+   ✓ held-out next words and prefix completions  2244ms
+
+ Test Files  20 passed (20)
+      Tests  92 passed (92)
+   Start at  15:26:36
+   Duration  12.67s (transform 7.57s, setup 0ms, collect 48.78s, tests 6.01s, environment 17.89s, prepare 2.98s)
+

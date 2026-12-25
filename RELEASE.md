@@ -1,3 +1,25 @@
+# HindiType 2.2 Beta
+
+The supplied Kruti Dev 010 and 011 fonts are included in the web app and cached for offline use. Wait for Offline assets ready on the first visit. No installation or import is needed for browser previews.
+
+- Workspace and Keyboard Reference use Preview font. Kruti Dev 010 is the default.
+- In Hindi Writer select 010 or 011 under Page font. Word uses that font for encoded Hindi and Arial for English. The editable text, PDF and print remain Unicode.
+- To use another version, choose Import another Kruti Dev version in the preview. Use a three-digit version in the filename or enter it when prompted. Imports are tab-local until reload. Choose a version compatible with the 010 encoding and check the preview.
+- The OCR panel supports 010 and 011 for single and batch Word downloads. Word import recognizes explicitly tagged 010 and 011 runs.
+- The fonts are included in the website, not embedded in exported DOCX files. Desktop recipients need the matching font installed. Confirm permission for public web distribution before publishing the supplied fonts.
+
+# HindiType 2.1 Beta
+
+In Hindi phonetic mode, type or paste upyukt bisay me kahana hai at the end of a paragraph. Choose a sentence under पत्र सुझाव before or after pressing Space on the last word. Space alone keeps उपयुक्त विषय में कहना है. Tap × to leave the text as typed. The preview adds words only on acceptance.
+
+- उपयुक्त विषय के संबंध में कहना है कि refers to a suitable subject.
+- उपर्युक्त विषय के संबंध में कहना है कि refers to the subject mentioned above. Type uparyukt for that spelling.
+- Try savinay nivedan hai, aapse anurodh hai and is sandarbh me suchit kiya jata hai.
+
+The shared engine adds spelling variants and context-limited typo matching for common office vocabulary. Personal mappings still come first. This is a local set of language rules. It cannot rewrite arbitrary sentences. Suggestions replace the matched phrase as one text run, so check any mixed formatting. Review names and intended meaning before sending.
+
+On the same isolated 4,502 Dakshina rows, 2,152 first choices and 3,137 top-five choices matched. This is one more first choice than 2.0 and no change in top five. The new tests cover the targeted examples separately. Use npm test, then npm run build. Run npm run preview -- --host 127.0.0.1 --port 4382 and node scripts/phrase-check.mjs in separate terminals with Playwright Chromium installed.
+
 # HindiType 2.0 Beta
 
 Back up your documents before upgrading. Open the site online once and wait for “Offline assets ready” before disconnecting. Clearing browser data can remove documents and learned preferences.

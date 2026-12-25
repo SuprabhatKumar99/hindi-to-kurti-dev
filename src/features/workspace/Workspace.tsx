@@ -1,3 +1,4 @@
+import { useKruti } from '../../components/KrutiFonts';
 import { Assistant } from '../intelligent-typing/Assistant';
 import { Review } from '../spellcheck/Review';
 import { autoCorrect, type Mode as SpellMode } from '../spellcheck/engine';
@@ -66,7 +67,7 @@ export function Workspace({
       setNotice('Draft not saved. Export before closing.');
     }
   }, [mode, title, history.value]);
-  const [font, setFont] = useState(false);
+  const { font, picker } = useKruti();
   const sourceRef = useRef<HTMLTextAreaElement>(null);
   const [keyboardOpen, setKeyboardOpen] = useState(false);
   const activeMode = routeMode ?? mode;
@@ -100,43 +101,6 @@ export function Workspace({
             text.startsWith('[[') && text.endsWith(']]') ? 'plain' : 'kruti',
         }))
       : result.runs;
-  const importFont = async (file: File) => {
-    try {
-      if (file.size > 10000000) throw Error('Font too large');
-      const face = await new FontFace(
-        'KrutiImported',
-        await file.arrayBuffer(),
-      ).load();
-      document.fonts.add(face);
-      setFont(true);
-      setImported(true);
-      setNotice('Font loaded; verify it is Kruti Dev 010.');
-    } catch {
-      setNotice('Unable to load font file.');
-    }
-  };
-  const [imported, setImported] = useState(false);
-  useEffect(() => {
-    let active = true;
-    if ('fonts' in document) {
-      const face = new FontFace(
-        'KrutiLocal',
-        'local("Kruti Dev 010"), local("Kruti Dev 010 Regular")',
-      );
-      face
-        .load()
-        .then((f) => {
-          if (active) {
-            document.fonts.add(f);
-            setFont(true);
-          }
-        })
-        .catch(() => {});
-    }
-    return () => {
-      active = false;
-    };
-  }, []);
   useEffect(() => {
     const escape = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setFull(false);
@@ -399,39 +363,23 @@ export function Workspace({
         </Panel>
         <Panel
           title="Kruti Dev preview"
-          detail={font ? 'Kruti Dev font loaded' : 'Required font unavailable'}
+          detail={font}
           value={encoded}
           copy={copy}
         >
-          <label>
-            Import your Kruti Dev 010 font{' '}
-            <input
-              type="file"
-              accept=".ttf,.otf,.woff,.woff2"
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                if (file) void importFont(file);
-              }}
-            />
-          </label>
+          {picker}
           <div className="preview" style={{ fontSize: size }}>
-            {font
-              ? previewRuns.map((run, i) => (
-                  <span
-                    key={i}
-                    style={{
-                      fontFamily:
-                        run.font === 'kruti'
-                          ? imported
-                            ? 'KrutiImported'
-                            : 'KrutiLocal'
-                          : undefined,
-                    }}
-                  >
-                    {run.text}
-                  </span>
-                ))
-              : 'Install or import Kruti Dev 010 to see the rendered preview.'}
+            {previewRuns.map((run, i) => (
+              <span
+                key={i}
+                style={{
+                  fontFamily:
+                    run.font === 'kruti' ? JSON.stringify(font) : undefined,
+                }}
+              >
+                {run.text}
+              </span>
+            ))}
           </div>
         </Panel>
       </div>
@@ -446,9 +394,7 @@ export function Workspace({
           </button>
           {keyboardOpen && (
             <Keyboard
-              fontFamily={
-                font ? (imported ? 'KrutiImported' : 'KrutiLocal') : undefined
-              }
+              fontFamily={JSON.stringify(font)}
               insert={(key) => {
                 const el = sourceRef.current;
                 if (!el) return;
@@ -476,8 +422,8 @@ export function Workspace({
             ...result.unsupportedCharacters.map((c) => `Unverified: ${c}`),
           ].join(' · ')}
         <p>
-          Word: paste encoded Hindi as plain text, select it and apply Kruti Dev
-          010. Apply a normal font to English runs separately.
+          Word: paste encoded Hindi as plain text, select it and apply {font}.
+          Apply a normal font to English runs separately.
         </p>
       </div>
       <footer className="editor-footer">

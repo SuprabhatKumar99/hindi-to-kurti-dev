@@ -1,36 +1,16 @@
-import { useEffect, useState } from 'react';
+import { available, KrutiImport } from '../../components/KrutiFonts';
 import { unicodeToKrutiDev } from '../converter/engine';
-export function KrutiPreview({ text, size }: { text: string; size: number }) {
-  const [ready, set] = useState(false);
-  const [error, report] = useState('');
-  useEffect(() => {
-    if (!document.fonts) return;
-    const face = new FontFace(
-      'WriterLocal',
-      'local("Kruti Dev 010"), local("Kruti Dev 010 Regular")',
-    );
-    let live = true;
-    void face
-      .load()
-      .then((f) => {
-        if (live) {
-          document.fonts.add(f);
-          set(true);
-        }
-      })
-      .catch(() => {});
-    return () => {
-      live = false;
-      document.fonts.delete(face);
-    };
-  }, []);
-  const [imported, choose] = useState<FontFace>();
-  useEffect(
-    () => () => {
-      if (imported) document.fonts.delete(imported);
-    },
-    [imported],
-  );
+export function KrutiPreview({
+  text,
+  size,
+  font,
+  choose,
+}: {
+  text: string;
+  size: number;
+  font: string;
+  choose: (f: string) => void;
+}) {
   return (
     <section
       style={{
@@ -40,12 +20,13 @@ export function KrutiPreview({ text, size }: { text: string; size: number }) {
         marginBottom: 10,
       }}
     >
-      <strong>Kruti Dev 010 · Word export</strong>
+      <strong>{font} · Word export</strong>
       <p>
-        Type in Unicode below. Word converts Hindi to Kruti Dev 010 and keeps
-        English in Arial. PDF and print use Unicode.
+        Write in Unicode. Word uses {font} for Hindi and Arial for English.
+        Install {font} on the computer opening Word. PDF and print use Unicode.
       </p>
-      {ready || imported ? (
+      <KrutiImport choose={choose} />
+      {available(font) ? (
         <div
           aria-label="Kruti Dev preview"
           style={{
@@ -62,11 +43,7 @@ export function KrutiPreview({ text, size }: { text: string; size: number }) {
                   key={i}
                   style={{
                     fontFamily:
-                      r.font === 'kruti'
-                        ? imported
-                          ? 'WriterImported'
-                          : 'WriterLocal'
-                        : 'Arial',
+                      r.font === 'kruti' ? JSON.stringify(font) : 'Arial',
                   }}
                 >
                   {r.text}
@@ -75,33 +52,8 @@ export function KrutiPreview({ text, size }: { text: string; size: number }) {
             : 'Start typing to preview…'}
         </div>
       ) : (
-        <label>
-          Preview with your licensed Kruti Dev 010 font. Install it on the
-          computer opening Word.
-          <input
-            style={{ maxWidth: '100%' }}
-            type="file"
-            accept=".ttf,.otf,.woff,.woff2"
-            onChange={async (e) => {
-              const file = e.target.files?.[0];
-              if (!file) return;
-              try {
-                if (file.size > 10000000) throw Error();
-                const face = await new FontFace(
-                  'WriterImported',
-                  await file.arrayBuffer(),
-                ).load();
-                document.fonts.add(face);
-                choose(face);
-                report('');
-              } catch {
-                report('Choose a valid Kruti Dev 010 font under 10 MB.');
-              }
-            }}
-          />
-        </label>
+        <p role="status">Import {font} again to preview this saved document.</p>
       )}
-      {error && <p role="alert">{error}</p>}
     </section>
   );
 }
